@@ -4,240 +4,308 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>AM PREMIUM by Ryuu</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
 <style>
-*{
-  margin:0; padding:0; box-sizing:border-box;
-  -webkit-tap-highlight-color: transparent !important;
-  outline: none;
-  user-select: none; -webkit-user-select: none;
-}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent!important;outline:none;user-select:none;-webkit-user-select:none;}
+:root{--text:#fff;--muted:rgba(255,255,255,0.6);--glass-bg:linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));--glass-border:rgba(255,255,255,0.15);--glass-highlight:rgba(255,255,255,0.4);--input-bg:rgba(0,0,0,0.3);--green:#4ade80;--orange:#FFB84D;--orange-deep:#FF9500;}
+body{background-color:#050505;color:var(--text);font-family:Inter,sans-serif;min-height:100vh;overflow-x:hidden;}
 
-:root{
-  --text:#ffffff;
-  --muted:rgba(255,255,255,0.6);
-  --glass-bg: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
-  --glass-border: rgba(255,255,255,0.15);
-  --glass-highlight: rgba(255,255,255,0.4);
-  --input-bg: rgba(0,0,0,0.3);
-  --green:#4ade80;
-}
+.shooting-star{position:fixed;width:2px;height:2px;background:#fff;border-radius:50%;box-shadow:0 0 10px 2px rgba(255,255,255,0.8);z-index:9998;pointer-events:none;opacity:0;}
+.shooting-star::after{content:'';position:absolute;top:50%;left:0;width:80px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0.8),transparent);transform:translateY(-50%) rotate(45deg);transform-origin:left center;}
 
-body{
-  background-color: #050505;
-  color:var(--text);
-  font-family:Inter,sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
+#bgImage{position:fixed;top:0;left:0;width:100%;height:100%;background-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1632&auto=format&fit=crop');background-size:cover;background-position:center;background-repeat:no-repeat;z-index:-2;filter:brightness(0.5) contrast(1.2);}
+.video-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(0,0,0,0.4) 0%,rgba(0,0,0,0.8) 100%);z-index:-1;}
 
-/* ================= BINTANG TERBANG ================= */
-.shooting-star {
-  position: fixed;
-  width: 2px; height: 2px;
-  background: #fff;
-  border-radius: 50%;
-  box-shadow: 0 0 10px 2px rgba(255,255,255,0.8);
-  z-index: 9998; /* Di bawah confetti, di atas background */
-  pointer-events: none;
-  opacity: 0;
-}
-.shooting-star::after {
-  content: '';
-  position: absolute;
-  top: 50%; left: 0;
-  width: 80px; height: 1px;
-  background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent);
-  transform: translateY(-50%) rotate(45deg);
-  transform-origin: left center;
-}
+#bootScreen{position:fixed;inset:0;z-index:10000;background:#000;display:flex;align-items:center;justify-content:center;padding:20px;}
+#bootTerminal{width:100%;max-width:380px;font-family:'Share Tech Mono',monospace;font-size:12px;line-height:1.9;color:#888;}
+.boot-line{opacity:0;}.boot-line .prompt{color:#444;margin-right:6px;}.boot-line .cmd{color:#fff;}.boot-line .status{color:var(--green);margin-left:6px;}
+.boot-cursor{display:inline-block;width:8px;height:14px;background:#fff;margin-left:4px;vertical-align:middle;animation:blink 0.9s infinite;}
+@keyframes blink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
 
-/* ================= BACKGROUND IMAGE ================= */
-#bgImage {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  background-image: url('https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1632&auto=format&fit=crop');
-  background-size: cover; background-position: center; background-repeat: no-repeat;
-  z-index: -2; filter: brightness(0.5) contrast(1.2);
-}
-.video-overlay {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.8) 100%);
-  z-index: -1;
-}
+#onboardScreen{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 40%,rgba(20,20,25,0.8) 0%,rgba(5,5,5,0.95) 100%);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;overflow:hidden;}
+.onboard-track{display:flex;height:100%;width:100%;will-change:transform;}
+.onboard-slide{flex:0 0 100vw;width:100vw;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 30px 160px 30px;text-align:center;}
+.onboard-icon{width:90px;height:90px;border-radius:28px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(10px);display:grid;place-items:center;font-size:36px;color:#fff;margin-bottom:30px;box-shadow:0 10px 40px rgba(0,0,0,0.5),inset 0 1px 1px var(--glass-highlight);}
+.onboard-title{font-size:24px;font-weight:700;color:#fff;margin-bottom:12px;}
+.onboard-desc{font-size:13px;color:var(--muted);max-width:300px;line-height:1.7;}
+.onboard-bottom{position:absolute;bottom:0;left:0;right:0;padding:20px 30px 34px;display:flex;flex-direction:column;align-items:center;gap:18px;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.8) 40%,rgba(0,0,0,0.95) 100%);}
+.onboard-dots{display:flex;gap:8px;}
+.onboard-dot{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,0.2);transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);}
+.onboard-dot.active{width:28px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,0.5);}
+.onboard-btn{width:100%;max-width:380px;padding:15px;border:1px solid var(--glass-border);border-radius:16px;background:var(--glass-bg);backdrop-filter:blur(10px);color:#fff;font-weight:600;font-size:13px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;transition:.2s;box-shadow:inset 0 1px 1px var(--glass-highlight);}
+.onboard-skip{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;padding:6px 12px;}
 
-/* BOOT SEQUENCE */
-#bootScreen {
-  position: fixed; inset: 0; z-index: 10000;
-  background: #000; display: flex; align-items: center; justify-content: center; padding: 20px;
-}
-#bootTerminal {
-  width: 100%; max-width: 380px; font-family: 'Share Tech Mono', monospace;
-  font-size: 12px; line-height: 1.9; color: #888;
-}
-.boot-line { opacity: 0; }
-.boot-line .prompt { color: #444; margin-right: 6px; }
-.boot-line .cmd { color: #fff; }
-.boot-line .status { color: var(--green); margin-left: 6px; }
-.boot-cursor { display: inline-block; width: 8px; height: 14px; background: #fff; margin-left: 4px; vertical-align: middle; animation: blink 0.9s infinite; }
-@keyframes blink { 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+#appWrapper{opacity:0;pointer-events:none;}
+header{max-width:440px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;opacity:0;}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,0.5);}
+.logo{width:34px;height:34px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(10px);color:#fff;border-radius:12px;display:grid;place-items:center;font-size:14px;box-shadow:inset 0 1px 1px var(--glass-highlight);}
+.header-right{display:flex;align-items:center;gap:10px;}
+.clock-box{text-align:right;font-family:'Share Tech Mono',monospace;}
+.clock-time{font-size:13px;color:#fff;font-weight:600;text-shadow:0 2px 5px rgba(0,0,0,0.5);}
+.clock-date{font-size:9px;color:var(--muted);text-transform:uppercase;}
+.sound-btn{width:34px;height:34px;border-radius:10px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(10px);color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:12px;box-shadow:inset 0 1px 1px var(--glass-highlight);}
+.sound-btn.muted{color:#ef4444;}
 
-/* ONBOARDING */
-#onboardScreen {
-  position: fixed; inset: 0; z-index: 9999;
-  background: radial-gradient(circle at 50% 40%, rgba(20,20,25,0.8) 0%, rgba(5,5,5,0.95) 100%);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  display: flex; flex-direction: column; overflow: hidden;
-}
-.onboard-track { display: flex; height: 100%; width: 100%; will-change: transform; }
-.onboard-slide { flex: 0 0 100vw; width: 100vw; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 30px 160px 30px; text-align: center; }
-.onboard-icon {
-  width: 90px; height: 90px; border-radius: 28px; background: var(--glass-bg);
-  border: 1px solid var(--glass-border); backdrop-filter: blur(10px); display: grid; place-items: center;
-  font-size: 36px; color: #fff; margin-bottom: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 1px 1px var(--glass-highlight);
-}
-.onboard-title { font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 12px; }
-.onboard-desc { font-size: 13px; color: var(--muted); max-width: 300px; line-height: 1.7; }
-.onboard-bottom { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 30px 34px; display: flex; flex-direction: column; align-items: center; gap: 18px; background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.8) 40%, rgba(0,0,0,0.95) 100%); }
-.onboard-dots { display: flex; gap: 8px; }
-.onboard-dot { width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.2); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-.onboard-dot.active { width: 28px; background: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
-.onboard-btn {
-  width: 100%; max-width: 380px; padding: 15px; border: 1px solid var(--glass-border); border-radius: 16px;
-  background: var(--glass-bg); backdrop-filter: blur(10px); color: #fff; font-weight: 600; font-size: 13px;
-  cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; transition: .2s; box-shadow: inset 0 1px 1px var(--glass-highlight);
-}
-.onboard-skip { background: none; border: 0; color: var(--muted); font-size: 12px; cursor: pointer; padding: 6px 12px; }
+.hamburger{width:34px;height:34px;border-radius:10px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(10px);cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;box-shadow:inset 0 1px 1px var(--glass-highlight);transition:transform .25s ease;position:relative;z-index:9999;}
+.hamburger:active{transform:scale(.9);}
+.hamburger span{display:block;width:16px;height:2px;border-radius:2px;background:#fff;transition:all .3s cubic-bezier(.68,-.55,.27,1.55);transform-origin:center;}
+.hamburger:hover span:nth-child(1){width:20px;}.hamburger:hover span:nth-child(2){width:14px;}.hamburger:hover span:nth-child(3){width:18px;}
 
-/* APP MAIN */
-#appWrapper { opacity: 0; pointer-events: none; }
-header{ max-width:440px; margin:auto; padding:20px; display:flex; justify-content:space-between; align-items:center; opacity: 0; }
-.brand{ display:flex; align-items:center; gap:10px; font-size:15px; font-weight:700; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
-.logo{ width:34px; height:34px; background:var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); color:#fff; border-radius:12px; display:grid; place-items:center; font-size: 14px; box-shadow: inset 0 1px 1px var(--glass-highlight); }
-.header-right { display: flex; align-items: center; gap: 12px; }
-.clock-box { text-align: right; font-family: 'Share Tech Mono', monospace; }
-.clock-time { font-size: 13px; color: #fff; font-weight: 600; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
-.clock-date { font-size: 9px; color: var(--muted); text-transform: uppercase; }
-.sound-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); color: var(--muted); cursor: pointer; display: grid; place-items: center; font-size: 12px; box-shadow: inset 0 1px 1px var(--glass-highlight); }
-.sound-btn.muted { color: #ef4444; }
+main{max-width:440px;margin:10px auto;padding:0 20px 40px;}
+.hero{text-align:center;margin-bottom:25px;}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--glass-border);background:var(--glass-bg);backdrop-filter:blur(10px);border-radius:20px;font-size:10px;color:var(--green);margin-bottom:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0;box-shadow:inset 0 1px 1px var(--glass-highlight);}
+.tag .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulseDot 1.5s infinite;}
+@keyframes pulseDot{0%,100%{opacity:1;}50%{opacity:0.3;}}
+h1{font-size:36px;font-weight:700;letter-spacing:-1px;margin-bottom:4px;color:#fff;opacity:0;text-shadow:0 4px 15px rgba(0,0,0,0.5);}
+h1 span{color:var(--muted);font-size:20px;font-weight:500;}
+.hero p{color:var(--muted);font-size:12px;opacity:0;text-shadow:0 2px 5px rgba(0,0,0,0.5);}
 
-main{ max-width:440px; margin:10px auto; padding:0 20px 40px; }
-.hero{ text-align:center; margin-bottom:25px; }
-.tag{ display:inline-flex; align-items: center; gap:6px; padding:6px 12px; border:1px solid var(--glass-border); background:var(--glass-bg); backdrop-filter: blur(10px); border-radius:20px; font-size:10px; color:var(--green); margin-bottom:16px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; opacity: 0; box-shadow: inset 0 1px 1px var(--glass-highlight); }
-.tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulseDot 1.5s infinite; }
-@keyframes pulseDot { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
-h1{ font-size:36px; font-weight:700; letter-spacing:-1px; margin-bottom:4px; color: #fff; opacity: 0; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-h1 span{ color:var(--muted); font-size: 20px; font-weight: 500; }
-.hero p{ color:var(--muted); font-size:12px; opacity: 0; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+.card{background:var(--glass-bg);backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);border:1px solid var(--glass-border);border-radius:28px;padding:28px;box-shadow:0 20px 40px rgba(0,0,0,0.6),inset 0 1px 2px var(--glass-highlight),inset 0 -1px 2px rgba(0,0,0,0.3);opacity:0;position:relative;z-index:10;}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.1);}
+.icon{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);display:grid;place-items:center;font-size:16px;color:#fff;box-shadow:inset 0 1px 1px var(--glass-highlight);}
+.card-head h2{font-size:16px;margin-bottom:2px;font-weight:600;}
+.card-head p{font-size:11px;color:var(--muted);}
 
-/* LIQUID GLASS CARD */
-.card{ background: var(--glass-bg); backdrop-filter: blur(30px) saturate(150%); -webkit-backdrop-filter: blur(30px) saturate(150%); border: 1px solid var(--glass-border); border-radius: 28px; padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 1px 2px var(--glass-highlight), inset 0 -1px 2px rgba(0,0,0,0.3); opacity: 0; position: relative; z-index: 10; }
-.card-head{ display:flex; align-items:center; gap:12px; margin-bottom:24px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-.icon{ width:40px; height:40px; border-radius:14px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); display:grid; place-items:center; font-size: 16px; color: #fff; box-shadow: inset 0 1px 1px var(--glass-highlight); }
-.card-head h2{font-size:16px;margin-bottom:2px; font-weight:600;}
-.card-head p{font-size:11px;color:var(--muted)}
+.step{display:flex;gap:8px;margin-bottom:22px;}
+.step-item{height:4px;flex:1;background:rgba(255,255,255,0.1);border-radius:4px;transition:.4s;box-shadow:inset 0 1px 1px rgba(0,0,0,0.3);}
+.step-item.active{background:#fff;box-shadow:0 0 10px rgba(255,255,255,0.5);}
 
-.step{ display:flex; gap:8px; margin-bottom:22px; }
-.step-item{ height:4px; flex:1; background:rgba(255,255,255,0.1); border-radius:4px; transition:.4s; box-shadow: inset 0 1px 1px rgba(0,0,0,0.3); }
-.step-item.active{ background:#fff; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+.field{margin-bottom:16px;}
+label{display:block;font-size:11px;font-weight:600;margin-bottom:8px;color:var(--text);letter-spacing:0.5px;}
+.input-box{position:relative;}
+.input-box i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;}
+input{width:100%;padding:16px 16px 16px 44px;border-radius:16px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text);font-size:13px;transition:border-color .3s,background .3s;box-shadow:inset 0 2px 5px rgba(0,0,0,0.3);user-select:text;-webkit-user-select:text;}
+input:focus{border-color:rgba(255,255,255,0.5);background:rgba(0,0,0,0.5);}
+input::placeholder{color:rgba(255,255,255,0.3);}
 
-.field{margin-bottom:16px}
-label{ display:block; font-size:11px; font-weight:600; margin-bottom:8px; color: var(--text); letter-spacing: 0.5px;}
-.input-box{position:relative}
-.input-box i{ position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--muted); font-size: 13px; }
-input{ width:100%; padding:16px 16px 16px 44px; border-radius:16px; border:1px solid var(--glass-border); background:var(--input-bg); color:var(--text); font-size:13px; transition: border-color .3s, background .3s; box-shadow: inset 0 2px 5px rgba(0,0,0,0.3); user-select: text; -webkit-user-select: text; }
-input:focus{ border-color:rgba(255,255,255,0.5); background:rgba(0,0,0,0.5); }
-input::placeholder{color:rgba(255,255,255,0.3)}
+.action{width:100%;padding:16px;border:1px solid rgba(255,255,255,0.2);border-radius:16px;background:linear-gradient(180deg,#f0f0f0 0%,#cccccc 100%);color:#000;font-weight:700;font-size:13px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;transition:.3s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 8px 20px rgba(255,255,255,0.15),inset 0 1px 1px #fff;}
+.action:hover{transform:translateY(-2px) scale(1.02);}
+.action:active{transform:scale(0.96);}
+.action:disabled{opacity:.4;cursor:not-allowed;transform:none;}
 
-.action{ width:100%; padding:16px; border:1px solid rgba(255,255,255,0.2); border-radius:16px; background:linear-gradient(180deg, #f0f0f0 0%, #cccccc 100%); color:#000; font-weight:700; font-size:13px; cursor:pointer; display:flex; justify-content:center; align-items:center; gap:8px; transition: .3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 8px 20px rgba(255,255,255,0.15), inset 0 1px 1px #fff; }
-.action:hover { transform: translateY(-2px) scale(1.02); }
-.action:active { transform: scale(0.96); }
-.action:disabled{opacity:.4;cursor:not-allowed; transform:none;}
+.notice{background:rgba(0,0,0,0.2);border:1px solid var(--glass-border);padding:14px;border-radius:16px;margin-top:16px;font-size:11px;color:var(--muted);line-height:1.6;display:flex;gap:10px;align-items:flex-start;box-shadow:inset 0 1px 1px rgba(255,255,255,0.05);}
+.notice i{margin-top:2px;}
+.mail-success{cursor:pointer;border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.05);}
+.mail-success b{color:#fff;}
+.hidden{display:none!important;}
+.back{background:none;border:0;color:var(--muted);cursor:pointer;font-size:12px;margin-bottom:16px;display:flex;align-items:center;gap:6px;transition:color 0.2s;}
+.back:hover{color:#fff;}
+.skip{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:14px;background:transparent;border:1px solid var(--glass-border);border-radius:16px;color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;transition:.2s;box-shadow:inset 0 1px 1px rgba(255,255,255,0.1);}
+.skip:hover{background:rgba(255,255,255,0.05);color:#fff;}
 
-.notice{ background:rgba(0,0,0,0.2); border:1px solid var(--glass-border); padding:14px; border-radius:16px; margin-top:16px; font-size:11px; color:var(--muted); line-height:1.6; display: flex; gap: 10px; align-items: flex-start; box-shadow: inset 0 1px 1px rgba(255,255,255,0.05); }
-.notice i { margin-top: 2px; }
-.mail-success{ cursor:pointer; border-color: rgba(74, 222, 128, 0.3); background: rgba(74, 222, 128, 0.05); }
-.mail-success b{color:#fff}
-.hidden{display:none!important}
-.back{ background:none; border:0; color:var(--muted); cursor:pointer; font-size:12px; margin-bottom:16px; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
-.back:hover { color: #fff; }
-.skip{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:12px; padding:14px; background:transparent; border:1px solid var(--glass-border); border-radius:16px; color:var(--muted); font-size:12px; font-weight:500; cursor:pointer; transition: .2s; box-shadow: inset 0 1px 1px rgba(255,255,255,0.1); }
-.skip:hover { background: rgba(255,255,255,0.05); color: #fff; }
-
-/* SUCCESS */
-.success-icon{ width:70px; height:70px; margin:0 auto 20px; border-radius:24px; display:grid; place-items:center; background:linear-gradient(180deg, #ffffff 0%, #cccccc 100%); border: 1px solid #fff; color:#000; font-size:28px; opacity: 0; box-shadow: 0 10px 30px rgba(255,255,255,0.2); }
-.premium-title{ font-size:22px; margin-bottom:8px; font-weight: 700; position: relative; display: inline-block; }
-.premium-text{ font-size:12px; line-height:1.6; color:var(--muted); margin-bottom:20px; }
-.premium-info{ background:rgba(0,0,0,0.3); border:1px solid var(--glass-border); border-radius:18px; padding:16px; margin-bottom:20px; text-align:left; font-size:12px; box-shadow: inset 0 1px 1px var(--glass-highlight); }
-.premium-info .row{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.1); }
-.premium-info .row:last-child{border-bottom:0}
-.premium-info .label{color:var(--muted)}
-.premium-info .val{font-weight:600;color:var(--text)}
+.success-icon{width:70px;height:70px;margin:0 auto 20px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(180deg,#ffffff 0%,#cccccc 100%);border:1px solid #fff;color:#000;font-size:28px;opacity:0;box-shadow:0 10px 30px rgba(255,255,255,0.2);}
+.premium-title{font-size:22px;margin-bottom:8px;font-weight:700;position:relative;display:inline-block;}
+.premium-text{font-size:12px;line-height:1.6;color:var(--muted);margin-bottom:20px;}
+.premium-info{background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);border-radius:18px;padding:16px;margin-bottom:20px;text-align:left;font-size:12px;box-shadow:inset 0 1px 1px var(--glass-highlight);}
+.premium-info .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1);}
+.premium-info .row:last-child{border-bottom:0;}
+.premium-info .label{color:var(--muted);}
+.premium-info .val{font-weight:600;color:var(--text);}
 .premium-info .val.ok{color:var(--green);}
-.copy-icon { cursor: pointer; color: var(--muted); margin-left: 6px; font-size: 11px; transition: color 0.2s; }
-.copy-icon:hover { color: #fff; }
+.copy-icon{cursor:pointer;color:var(--muted);margin-left:6px;font-size:11px;transition:color 0.2s;}
+.copy-icon:hover{color:#fff;}
 
-.glitching { animation: glitchAnim 0.3s 3 steps(2); }
-@keyframes glitchAnim { 0% { text-shadow: 2px 0 #ff0050, -2px 0 #00f2ea; transform: translate(1px, 0); } 50% { text-shadow: -2px 0 #ff0050, 2px 0 #00f2ea; transform: translate(-1px, 0); } 100% { text-shadow: 0 0 transparent; transform: translate(0, 0); } }
+.glitching{animation:glitchAnim 0.3s 3 steps(2);}
+@keyframes glitchAnim{0%{text-shadow:2px 0 #ff0050,-2px 0 #00f2ea;transform:translate(1px,0);}50%{text-shadow:-2px 0 #ff0050,2px 0 #00f2ea;transform:translate(-1px,0);}100%{text-shadow:0 0 transparent;transform:translate(0,0);}}
 
-.sys-info { margin-top: 24px; padding: 18px; background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(15px); border-radius: 20px; font-size: 11px; color: var(--muted); line-height: 1.6; opacity: 0; box-shadow: inset 0 1px 1px var(--glass-highlight); }
-.sys-info h4 { color: var(--text); font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; letter-spacing: 1px; }
-.sys-info ul { list-style: none; padding-left: 0; }
-.sys-info ul li { margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px; }
-.sys-info ul li::before { content: "•"; color: #fff; }
-.sys-info .privacy { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--glass-border); font-size: 10px; color: rgba(255,255,255,0.4); }
+.sys-info{margin-top:24px;padding:18px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(15px);border-radius:20px;font-size:11px;color:var(--muted);line-height:1.6;opacity:0;box-shadow:inset 0 1px 1px var(--glass-highlight);}
+.sys-info h4{color:var(--text);font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px;letter-spacing:1px;}
+.sys-info ul{list-style:none;padding-left:0;}
+.sys-info ul li{margin-bottom:8px;display:flex;align-items:flex-start;gap:8px;}
+.sys-info ul li::before{content:"•";color:#fff;}
+.sys-info .privacy{margin-top:14px;padding-top:14px;border-top:1px dashed var(--glass-border);font-size:10px;color:rgba(255,255,255,0.4);}
 
-.footer{ text-align:center; font-size:11px; color:rgba(255,255,255,0.3); margin-top:30px; position: absolute; bottom: 20px; width: 100%; left: 0; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+.footer{text-align:center;font-size:11px;color:rgba(255,255,255,0.3);margin-top:30px;padding-bottom:20px;text-shadow:0 2px 5px rgba(0,0,0,0.8);}
 
-.toast{ position:fixed; bottom:24px; left:50%; transform:translate(-50%,20px); opacity:0; background:rgba(255,255,255,0.95); color:#000; padding:14px 22px; border-radius:16px; font-size:12px; font-weight:700; transition:.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 10001; width:max-content; max-width:90%; text-align:center; box-shadow: 0 10px 30px rgba(0,0,0,0.6); pointer-events: none; }
-.toast.show{ opacity:1; transform:translate(-50%,0); }
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:rgba(255,255,255,0.95);color:#000;padding:14px 22px;border-radius:16px;font-size:12px;font-weight:700;transition:.3s cubic-bezier(0.175,0.885,0.32,1.275);z-index:10001;width:max-content;max-width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.6);pointer-events:none;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ============================================================
+   SETTINGS PANEL
+============================================================ */
+#settingsPanel{
+  position:fixed;inset:0;z-index:9997;
+  background-color:#050505;
+  background-image:
+    linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.75) 100%),
+    url('https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1632&auto=format&fit=crop');
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  padding:78px 20px 40px 20px;
+}
+.settings-header{
+  position:fixed;top:0;left:0;right:0;z-index:9998;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;
+  background:linear-gradient(180deg,rgba(5,5,5,0.85) 0%,rgba(5,5,5,0.4) 80%,transparent 100%);
+}
+.settings-header h2{font-size:15px;font-weight:700;letter-spacing:-0.3px;}
+.settings-back, .settings-close{
+  width:36px;height:36px;border-radius:12px;
+  background:rgba(255,255,255,0.08);border:1px solid var(--glass-border);
+  color:#fff;cursor:pointer;display:grid;place-items:center;font-size:14px;
+  box-shadow:inset 0 1px 1px var(--glass-highlight);
+  transition:transform .2s;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.settings-back:active, .settings-close:active{transform:scale(.9);}
+.settings-back.is-hidden{visibility:hidden;}
+
+.settings-body{max-width:440px;margin:0 auto;}
+
+.settings-view{display:none;}
+.settings-view.active{display:block;animation:viewIn .35s ease;}
+@keyframes viewIn{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:translateX(0);}}
+
+.settings-menu-item{
+  display:flex;align-items:center;gap:14px;width:100%;padding:16px;
+  background:rgba(15,15,18,0.68);border:1px solid rgba(255,255,255,0.12);
+  border-radius:18px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.45),inset 0 1px 1px rgba(255,255,255,0.1);
+  cursor:pointer;text-align:left;color:#fff;margin-bottom:12px;font-family:inherit;
+  transition:transform .2s,background .2s;
+  backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
+}
+.settings-menu-item:active{transform:scale(.97);background:rgba(255,255,255,0.06);}
+.settings-menu-icon{
+  width:44px;height:44px;border-radius:14px;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);
+  display:grid;place-items:center;font-size:16px;flex-shrink:0;color:#fff;
+  box-shadow:inset 0 1px 1px var(--glass-highlight);
+}
+.settings-menu-text{flex:1;min-width:0;}
+.settings-menu-title{font-size:14px;font-weight:700;margin-bottom:3px;}
+.settings-menu-desc{font-size:11px;color:var(--muted);line-height:1.4;}
+.settings-menu-arrow{font-size:11px;color:var(--muted);flex-shrink:0;}
+
+/* ============================================================
+   FIND PRESET SUB-VIEW (persis screenshot)
+============================================================ */
+.setting-section{
+  background:rgba(15,15,18,0.72);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 12px 36px rgba(0,0,0,0.55),inset 0 1px 1px rgba(255,255,255,0.12);
+  backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);
+  margin-bottom:14px;
+}
+.setting-section:last-child{margin-bottom:0;}
+
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.section-icon{
+  width:42px;height:42px;border-radius:13px;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+  display:grid;place-items:center;font-size:15px;color:#fff;
+  box-shadow:inset 0 1px 1px var(--glass-highlight);flex-shrink:0;
+}
+.section-head h3{font-size:14px;font-weight:700;margin-bottom:3px;}
+.section-head p{font-size:11px;color:var(--muted);}
+
+/* PRESET FORM — persis screenshot */
+.preset-form{display:flex;flex-direction:column;gap:10px;}
+.preset-form .input-box input{padding:15px 16px 15px 44px;}
+.preset-form .action{padding:15px;font-size:13px;}
+
+#presetResult{margin-top:4px;}
+
+.preset-empty{display:flex;align-items:flex-start;gap:10px;padding:14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:14px;font-size:11px;color:#fff;margin-top:12px;line-height:1.5;}
+.preset-empty i{color:#ef4444;font-size:14px;margin-top:1px;flex-shrink:0;}
+.preset-loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:20px;color:var(--muted);font-size:12px;margin-top:12px;}
+
+.preset-skeleton{margin-top:12px;display:flex;flex-direction:column;gap:10px;}
+.preset-skel-card{display:flex;gap:12px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:12px;}
+.preset-skel-thumb{width:64px;height:64px;border-radius:10px;background:linear-gradient(90deg,rgba(0,0,0,0.3),rgba(255,255,255,0.1),rgba(0,0,0,0.3));background-size:200% 100%;animation:shimmer 1.4s ease-in-out infinite;flex-shrink:0;}
+.preset-skel-body{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:center;}
+.preset-skel-line{height:10px;border-radius:4px;background:linear-gradient(90deg,rgba(0,0,0,0.3),rgba(255,255,255,0.1),rgba(0,0,0,0.3));background-size:200% 100%;animation:shimmer 1.4s ease-in-out infinite;}
+.preset-skel-line.short{width:55%;}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+.preset-result-card{margin-top:14px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;animation:presetSlideUp .5s cubic-bezier(.16,1,.3,1);}
+@keyframes presetSlideUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+.preset-video-header{display:flex;gap:12px;padding:12px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.preset-video-thumb-wrap{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#111;}
+.preset-video-thumb{width:100%;height:100%;object-fit:cover;display:block;}
+.preset-video-badge{position:absolute;top:4px;left:4px;padding:2px 5px;background:linear-gradient(180deg,#FFB84D,#FF9500);color:#000;font-size:7px;font-weight:800;border-radius:4px;letter-spacing:0.3px;}
+.preset-video-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;}
+.preset-user-row{display:flex;align-items:center;gap:6px;margin-bottom:3px;}
+.preset-user-avatar{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.15);flex-shrink:0;}
+.preset-user-avatar-ph{width:20px;height:20px;border-radius:50%;background:rgba(255,165,0,0.15);display:grid;place-items:center;color:#FFB84D;font-size:8px;flex-shrink:0;}
+.preset-user-name{font-size:10px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:3px;}
+.preset-user-name i{color:#FFB84D;font-size:7px;}
+.preset-caption{font-size:9.5px;color:rgba(255,255,255,0.55);line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-bottom:5px;}
+.preset-video-stats{display:flex;gap:10px;font-size:8.5px;color:rgba(255,255,255,0.5);font-weight:500;}
+.preset-video-stats span{display:flex;align-items:center;gap:3px;}
+.preset-video-stats i{font-size:8px;}
+
+.preset-list-section{padding:12px;}
+.preset-list-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:10px;font-weight:700;color:#FFB84D;text-transform:uppercase;letter-spacing:0.4px;}
+.preset-list-header i{font-size:10px;}
+.preset-found-tag{margin-left:auto;font-size:8.5px;color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.06);padding:3px 7px;border-radius:100px;font-weight:600;text-transform:lowercase;letter-spacing:0;}
+.preset-list{display:flex;flex-direction:column;gap:8px;}
+.preset-link-item{display:flex;align-items:center;gap:8px;padding:10px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.08);border-radius:11px;}
+.preset-label{padding:4px 8px;background:linear-gradient(180deg,#FFB84D,#FF9500);color:#000;font-size:8.5px;font-weight:800;border-radius:5px;flex-shrink:0;min-width:38px;text-align:center;letter-spacing:0.3px;}
+.preset-url{flex:1;font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(255,255,255,0.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+.preset-btn{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#fff;font-size:10px;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:all .2s;}
+.preset-btn:active{transform:scale(.88);}
+.preset-btn.primary{background:linear-gradient(180deg,#FFB84D,#FF9500);color:#000;border:0;box-shadow:0 3px 8px rgba(255,149,0,0.3);}
+
+/* PREFS */
+.pref-item{display:flex;align-items:center;justify-content:space-between;padding:4px 0;cursor:pointer;}
+.pref-label{font-size:12px;font-weight:600;}
+.pref-desc{font-size:10px;color:var(--muted);margin-top:2px;}
+.pref-toggle{width:42px;height:24px;border-radius:12px;background:rgba(255,255,255,0.1);border:1px solid var(--glass-border);position:relative;transition:background .3s;flex-shrink:0;}
+.pref-toggle::after{content:'';position:absolute;top:50%;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transform:translateY(-50%);transition:left .3s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 2px 6px rgba(0,0,0,0.4);}
+.pref-toggle.on{background:var(--green);}
+.pref-toggle.on::after{left:calc(100% - 19px);}
+
+/* ABOUT */
+.about-info{display:flex;flex-direction:column;}
+.about-row{display:flex;justify-content:space-between;font-size:11px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);}
+.about-row:last-child{border-bottom:0;padding-bottom:0;}
+.about-row span:first-child{color:var(--muted);}
+.about-row span:last-child{color:#fff;font-weight:600;}
+
+/* WA POPUP */
+#waPopup{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .35s ease;}
+#waPopup.show{opacity:1;pointer-events:auto;}
+#waPopup.hidden{display:none;}
+.wa-card{position:relative;width:100%;max-width:340px;background:linear-gradient(180deg,rgba(28,28,30,0.98) 0%,rgba(15,15,17,0.98) 100%);border:1px solid rgba(255,255,255,0.12);border-radius:26px;padding:32px 22px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,0.7),inset 0 1px 1px rgba(255,255,255,0.15);transform:scale(0.9) translateY(20px);transition:transform .35s cubic-bezier(.16,1,.3,1);overflow:hidden;}
+#waPopup.show .wa-card{transform:scale(1) translateY(0);}
+.wa-card::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(37,211,102,0.22) 0%,transparent 70%);pointer-events:none;filter:blur(20px);}
+.wa-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);cursor:pointer;display:grid;place-items:center;font-size:12px;transition:all .2s;z-index:2;}
+.wa-close:active{transform:scale(.9);background:rgba(255,255,255,0.12);}
+.wa-icon{position:relative;width:84px;height:84px;border-radius:26px;background:linear-gradient(180deg,#25D366 0%,#128C7E 100%);display:grid;place-items:center;font-size:40px;color:#fff;margin:0 auto 18px;box-shadow:0 15px 40px rgba(37,211,102,0.4),inset 0 1px 1px rgba(255,255,255,0.3);animation:waPulse 2.5s ease-in-out infinite;}
+@keyframes waPulse{0%,100%{box-shadow:0 15px 40px rgba(37,211,102,0.4),inset 0 1px 1px rgba(255,255,255,0.3);}50%{box-shadow:0 15px 50px rgba(37,211,102,0.6),0 0 0 8px rgba(37,211,102,0.08),inset 0 1px 1px rgba(255,255,255,0.3);}}
+.wa-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:-0.3px;}
+.wa-desc{font-size:12px;color:rgba(255,255,255,0.65);line-height:1.6;margin-bottom:22px;padding:0 6px;}
+.wa-desc b{color:#25D366;font-weight:700;}
+.wa-btn{width:100%;padding:15px;border-radius:16px;background:linear-gradient(180deg,#25D366 0%,#128C7E 100%);border:1px solid rgba(255,255,255,0.15);color:#fff;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;box-shadow:0 10px 25px rgba(37,211,102,0.35),inset 0 1px 1px rgba(255,255,255,0.25);transition:transform .2s;}
+.wa-btn:active{transform:scale(.96);}
+.wa-skip{width:100%;margin-top:10px;padding:12px;background:transparent;border:0;color:rgba(255,255,255,0.4);font-size:11px;cursor:pointer;font-family:inherit;font-weight:500;}
+.wa-skip:active{color:#fff;}
 </style>
 </head>
 
 <body>
 
-<!-- BACKGROUND & BINTANG -->
 <div id="bgImage"></div>
 <div class="video-overlay"></div>
 <div id="starContainer"></div>
 
-<div id="bootScreen">
-  <div id="bootTerminal"></div>
-</div>
+<div id="bootScreen"><div id="bootTerminal"></div></div>
 
 <div id="onboardScreen" class="hidden">
   <div class="onboard-track" id="onboardTrack">
-    <div class="onboard-slide">
-      <div class="onboard-icon"><i class="fa-solid fa-hand-sparkles"></i></div>
-      <h2 class="onboard-title">Selamat Datang</h2>
-      <p class="onboard-desc">Panel verifikasi premium Alight Motion yang cepat, aman, dan minimalis.</p>
-    </div>
-    <div class="onboard-slide">
-      <div class="onboard-icon"><i class="fa-solid fa-paper-plane"></i></div>
-      <h2 class="onboard-title">1. Kirim MagicLink</h2>
-      <p class="onboard-desc">Masukkan email aktif Anda untuk menerima tautan autentikasi resmi dari sistem.</p>
-    </div>
-    <div class="onboard-slide">
-      <div class="onboard-icon"><i class="fa-solid fa-key"></i></div>
-      <h2 class="onboard-title">2. Verifikasi</h2>
-      <p class="onboard-desc">Buka email, salin tautan autentikasi, lalu tempelkan di panel. Sistem akan membuatkan Order ID otomatis.</p>
-    </div>
-    <div class="onboard-slide">
-      <div class="onboard-icon"><i class="fa-solid fa-crown"></i></div>
-      <h2 class="onboard-title">3. Premium Aktif</h2>
-      <p class="onboard-desc">Selesai! Akun Alight Motion Anda sudah menjadi Premium. Selamat berkarya!</p>
-    </div>
+    <div class="onboard-slide"><div class="onboard-icon"><i class="fa-solid fa-hand-sparkles"></i></div><h2 class="onboard-title">Selamat Datang</h2><p class="onboard-desc">Panel verifikasi premium Alight Motion yang cepat, aman, dan minimalis.</p></div>
+    <div class="onboard-slide"><div class="onboard-icon"><i class="fa-solid fa-paper-plane"></i></div><h2 class="onboard-title">1. Kirim MagicLink</h2><p class="onboard-desc">Masukkan email aktif Anda untuk menerima tautan autentikasi resmi dari sistem.</p></div>
+    <div class="onboard-slide"><div class="onboard-icon"><i class="fa-solid fa-key"></i></div><h2 class="onboard-title">2. Verifikasi</h2><p class="onboard-desc">Buka email, salin tautan autentikasi, lalu tempelkan di panel. Sistem akan membuatkan Order ID otomatis.</p></div>
+    <div class="onboard-slide"><div class="onboard-icon"><i class="fa-solid fa-crown"></i></div><h2 class="onboard-title">3. Premium Aktif</h2><p class="onboard-desc">Selesai! Akun Alight Motion Anda sudah menjadi Premium. Selamat berkarya!</p></div>
   </div>
-
   <div class="onboard-bottom">
-    <div class="onboard-dots" id="onboardDots">
-      <div class="onboard-dot active"></div>
-      <div class="onboard-dot"></div>
-      <div class="onboard-dot"></div>
-      <div class="onboard-dot"></div>
-    </div>
+    <div class="onboard-dots" id="onboardDots"><div class="onboard-dot active"></div><div class="onboard-dot"></div><div class="onboard-dot"></div><div class="onboard-dot"></div></div>
     <button class="onboard-btn" id="onboardNextBtn">Lanjut <i class="fa-solid fa-arrow-right"></i></button>
     <button class="onboard-skip" id="onboardSkipBtn">Lewati Panduan</button>
   </div>
@@ -247,13 +315,9 @@ input::placeholder{color:rgba(255,255,255,0.3)}
   <header id="header">
     <div class="brand"><div class="logo"><i class="fa-solid fa-bolt"></i></div>AM PREMIUM</div>
     <div class="header-right">
-      <div class="clock-box">
-        <div class="clock-time" id="clockTime">00:00:00</div>
-        <div class="clock-date" id="clockDate">-</div>
-      </div>
-      <button class="sound-btn" id="soundBtn" title="Toggle Sound">
-        <i class="fa-solid fa-volume-high" id="soundIcon"></i>
-      </button>
+      <div class="clock-box"><div class="clock-time" id="clockTime">00:00:00</div><div class="clock-date" id="clockDate">-</div></div>
+      <button class="sound-btn" id="soundBtn"><i class="fa-solid fa-volume-high" id="soundIcon"></i></button>
+      <button class="hamburger" id="settingsBtn"><span></span><span></span><span></span></button>
     </div>
   </header>
 
@@ -265,99 +329,42 @@ input::placeholder{color:rgba(255,255,255,0.3)}
     </div>
 
     <div class="card" id="mainCard">
-      <div class="step" id="progress">
-        <div class="step-item active" id="step1"></div>
-        <div class="step-item" id="step2"></div>
-      </div>
+      <div class="step" id="progress"><div class="step-item active"></div><div class="step-item" id="step2"></div></div>
 
       <section id="sendScreen">
-        <div class="card-head">
-          <div class="icon"><i class="fa-regular fa-paper-plane"></i></div>
-          <div><h2>Request Access Link</h2><p>Masukkan email terdaftar</p></div>
-        </div>
+        <div class="card-head"><div class="icon"><i class="fa-regular fa-paper-plane"></i></div><div><h2>Request Access Link</h2><p>Masukkan email terdaftar</p></div></div>
         <form id="sendForm">
-          <div class="field">
-            <label>Email Address</label>
-            <div class="input-box">
-              <i class="fa-regular fa-envelope"></i>
-              <input type="email" id="email" placeholder="name@domain.com" required autocomplete="email">
-            </div>
-          </div>
-          <button class="action" id="sendBtn" type="submit">
-            Kirim MagicLink <i class="fa-solid fa-arrow-right"></i>
-          </button>
+          <div class="field"><label>Email Address</label><div class="input-box"><i class="fa-regular fa-envelope"></i><input type="email" id="email" placeholder="name@domain.com" required autocomplete="email"></div></div>
+          <button class="action" id="sendBtn" type="submit">Kirim MagicLink <i class="fa-solid fa-arrow-right"></i></button>
         </form>
-        <button class="skip" id="skipBtn" type="button">
-          Sudah punya link? Lewati langkah ini
-        </button>
-        <div class="notice">
-          <i class="fa-solid fa-circle-info"></i>
-          <div>Pastikan email aktif dan dapat menerima pesan. Cek folder spam jika tidak ditemukan di inbox.</div>
-        </div>
-        <div class="notice mail-success hidden" id="successMail" role="link" tabindex="0"
-          onclick="openGmail()" onkeydown="if(event.key==='Enter')openGmail()">
-          <i class="fa-solid fa-check-circle" style="color:#22c55e;"></i>
-          <div><b>Link Terkirim.</b> Buka Gmail untuk menyalin tautan verifikasi.</div>
-        </div>
+        <button class="skip" id="skipBtn" type="button">Sudah punya link? Lewati langkah ini</button>
+        <div class="notice"><i class="fa-solid fa-circle-info"></i><div>Pastikan email aktif dan dapat menerima pesan. Cek folder spam jika tidak ditemukan di inbox.</div></div>
+        <div class="notice mail-success hidden" id="successMail" role="link" tabindex="0" onclick="openGmail()" onkeydown="if(event.key==='Enter')openGmail()"><i class="fa-solid fa-check-circle" style="color:#22c55e;"></i><div><b>Link Terkirim.</b> Buka Gmail untuk menyalin tautan verifikasi.</div></div>
       </section>
 
       <section class="hidden" id="verifyScreen">
         <button class="back" id="backBtn"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
-        <div class="card-head">
-          <div class="icon"><i class="fa-solid fa-key"></i></div>
-          <div><h2>Verification</h2><p>Masukkan data otentikasi</p></div>
-        </div>
+        <div class="card-head"><div class="icon"><i class="fa-solid fa-key"></i></div><div><h2>Verification</h2><p>Masukkan data otentikasi</p></div></div>
         <form id="verifyForm">
-          <div class="field">
-            <label>Email Target</label>
-            <div class="input-box">
-              <i class="fa-regular fa-envelope"></i>
-              <input type="email" id="verifyEmail" placeholder="name@domain.com" required autocomplete="email">
-            </div>
-          </div>
-          <div class="field">
-            <label>Auth Link (URL)</label>
-            <div class="input-box">
-              <i class="fa-solid fa-link"></i>
-              <input type="text" id="verifyLink" placeholder="https://alight-creative.firebaseapp.com/..." required>
-            </div>
-          </div>
-          <button class="action" id="generateBtn" type="submit">
-            Proses Verifikasi <i class="fa-solid fa-check"></i>
-          </button>
+          <div class="field"><label>Email Target</label><div class="input-box"><i class="fa-regular fa-envelope"></i><input type="email" id="verifyEmail" placeholder="name@domain.com" required autocomplete="email"></div></div>
+          <div class="field"><label>Auth Link (URL)</label><div class="input-box"><i class="fa-solid fa-link"></i><input type="text" id="verifyLink" placeholder="https://alight-creative.firebaseapp.com/..." required></div></div>
+          <button class="action" id="generateBtn" type="submit">Proses Verifikasi <i class="fa-solid fa-check"></i></button>
         </form>
-        <div class="notice">
-          <i class="fa-solid fa-lock"></i>
-          <div>Sistem akan memvalidasi tautan secara otomatis. Order ID akan dibuatkan oleh sistem.</div>
-        </div>
+        <div class="notice"><i class="fa-solid fa-lock"></i><div>Sistem akan memvalidasi tautan secara otomatis. Order ID akan dibuatkan oleh sistem.</div></div>
       </section>
 
       <section class="hidden" id="premiumScreen" style="text-align:center">
         <div class="success-icon" id="succIcon"><i class="fa-solid fa-crown"></i></div>
         <h2 class="premium-title" id="premiumTitle">Akses Diberikan</h2>
-        <p class="premium-text">
-          Akun Anda telah berhasil di-upgrade.<br>
-          Silakan buka aplikasi Alight Motion.
-        </p>
+        <p class="premium-text">Akun Anda telah berhasil di-upgrade.<br>Silakan buka aplikasi Alight Motion.</p>
         <div class="premium-info" id="premiumInfo">
-          <div class="row">
-            <span class="label">Email</span>
-            <span class="val" id="infoEmail">-</span>
-          </div>
-          <div class="row">
-            <span class="label">Order ID</span>
-            <span class="val" id="infoOrder">- <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()" title="Salin Order ID"></i></span>
-          </div>
+          <div class="row"><span class="label">Email</span><span class="val" id="infoEmail">-</span></div>
+          <div class="row"><span class="label">Order ID</span><span class="val" id="infoOrder">- <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()" title="Salin Order ID"></i></span></div>
           <div class="row"><span class="label">Status</span><span class="val ok" id="infoStatus">Aktif (Premium)</span></div>
           <div class="row"><span class="label">Masa Aktif</span><span class="val" id="infoExpiry">Sesuai Aplikasi</span></div>
         </div>
-        
-        <button class="action" id="supportBtn">
-          <i class="fa-solid fa-headset"></i> Hubungi Support
-        </button>
-        <button class="action" id="resetBtn" style="margin-top: 10px; background: transparent; border: 1px solid var(--glass-border); box-shadow: none; color: #fff;">
-          <i class="fa-solid fa-rotate-right"></i> Verifikasi Akun Lain
-        </button>
+        <button class="action" id="supportBtn"><i class="fa-solid fa-headset"></i> Hubungi Support</button>
+        <button class="action" id="resetBtn" style="margin-top:10px;background:transparent;border:1px solid var(--glass-border);box-shadow:none;color:#fff;"><i class="fa-solid fa-rotate-right"></i> Verifikasi Akun Lain</button>
       </section>
     </div>
 
@@ -369,71 +376,155 @@ input::placeholder{color:rgba(255,255,255,0.3)}
         <li>Cari pesan autentikasi dan salin tautan (link) yang diberikan.</li>
         <li>Kembali ke panel ini dan tempel tautan tersebut.</li>
       </ul>
-      <div class="privacy">
-        <i class="fa-solid fa-lock" style="margin-right:4px;"></i>
-        Data Anda diproses secara aman. Jangan bagikan tautan autentikasi kepada siapa pun.
+      <div class="privacy"><i class="fa-solid fa-lock" style="margin-right:4px;"></i>Data Anda diproses secara aman. Jangan bagikan tautan autentikasi kepada siapa pun.</div>
+    </div>
+
+    <div class="footer">AM PREMIUM by Ryuu • v1.8</div>
+  </main>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div id="settingsPanel" class="hidden">
+  <div class="settings-header">
+    <button class="settings-back is-hidden" id="settingsBackBtn"><i class="fa-solid fa-arrow-left"></i></button>
+    <h2 id="settingsTitle">Pengaturan</h2>
+    <button class="settings-close" id="closeSettings"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <div class="settings-body">
+
+    <!-- MENU -->
+    <div class="settings-view active" data-view="menu">
+      <button class="settings-menu-item" data-target="findpreset">
+        <div class="settings-menu-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <div class="settings-menu-text">
+          <div class="settings-menu-title">Find Preset</div>
+          <div class="settings-menu-desc">Cari preset Alight Motion dari link TikTok</div>
+        </div>
+        <i class="fa-solid fa-chevron-right settings-menu-arrow"></i>
+      </button>
+      <button class="settings-menu-item" data-target="prefs">
+        <div class="settings-menu-icon"><i class="fa-solid fa-sliders"></i></div>
+        <div class="settings-menu-text">
+          <div class="settings-menu-title">Preferensi</div>
+          <div class="settings-menu-desc">Pengaturan aplikasi</div>
+        </div>
+        <i class="fa-solid fa-chevron-right settings-menu-arrow"></i>
+      </button>
+      <button class="settings-menu-item" data-target="about">
+        <div class="settings-menu-icon"><i class="fa-solid fa-circle-info"></i></div>
+        <div class="settings-menu-text">
+          <div class="settings-menu-title">Tentang</div>
+          <div class="settings-menu-desc">Informasi aplikasi & versi</div>
+        </div>
+        <i class="fa-solid fa-chevron-right settings-menu-arrow"></i>
+      </button>
+    </div>
+
+    <!-- FIND PRESET VIEW — PERSIS SCREENSHOT -->
+    <div class="settings-view" data-view="findpreset">
+      <div class="setting-section">
+        <div class="section-head">
+          <div class="section-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <div>
+            <h3>Find Preset</h3>
+            <p>Cari preset Alight Motion dari link TikTok</p>
+          </div>
+        </div>
+        <form class="preset-form" id="presetForm">
+          <div class="input-box">
+            <i class="fa-brands fa-tiktok"></i>
+            <input type="url" id="presetUrl" placeholder="https://vt.tiktok.com/..." required autocomplete="off">
+          </div>
+          <button class="action" id="presetBtn" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Cari Preset</button>
+        </form>
+        <div id="presetResult"></div>
       </div>
     </div>
 
-    <div class="footer">AM PREMIUM by Ryuu • v1.0</div>
-  </main>
+    <!-- PREFS VIEW -->
+    <div class="settings-view" data-view="prefs">
+      <div class="setting-section">
+        <div class="section-head">
+          <div class="section-icon"><i class="fa-solid fa-sliders"></i></div>
+          <div><h3>Preferensi</h3><p>Pengaturan aplikasi</p></div>
+        </div>
+        <div class="pref-item" id="soundPrefItem">
+          <div><div class="pref-label">Suara Aplikasi</div><div class="pref-desc">Efek suara saat interaksi</div></div>
+          <div class="pref-toggle" id="soundToggle"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT VIEW (NO API) -->
+    <div class="settings-view" data-view="about">
+      <div class="setting-section">
+        <div class="section-head">
+          <div class="section-icon"><i class="fa-solid fa-circle-info"></i></div>
+          <div><h3>Tentang</h3><p>Informasi aplikasi</p></div>
+        </div>
+        <div class="about-info">
+          <div class="about-row"><span>Aplikasi</span><span>AM PREMIUM</span></div>
+          <div class="about-row"><span>Versi</span><span>v1.8</span></div>
+          <div class="about-row"><span>Developer</span><span>@ryuutampan</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- WA POPUP -->
+<div id="waPopup" class="hidden">
+  <div class="wa-card">
+    <button class="wa-close" id="waCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+    <div class="wa-icon"><i class="fa-brands fa-whatsapp"></i></div>
+    <div class="wa-title">Ikuti Saluran Kami</div>
+    <div class="wa-desc">Ikuti saluran <b>WhatsApp</b> ini untuk mendapatkan <b>informasi terbaru</b> seputar web ini, update fitur, dan pengumuman penting lainnya.</div>
+    <button class="wa-btn" id="waFollowBtn"><i class="fa-brands fa-whatsapp"></i> Ikuti Saluran Sekarang</button>
+    <button class="wa-skip" id="waSkipBtn">Nanti Saja</button>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<!-- GSAP & CONFETTI LIBRARY -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 
 <script>
-// ============ CONFIG ============
-const SUPPORT_URL = "https://t.me/ryuutampan"; 
-const API_BASE    = "https://api.zyvor.my.id/api/am";
-const TIMEOUT     = 20000;
-
+const SUPPORT_URL = "https://t.me/ryuutampan";
+const WA_CHANNEL_URL = "https://whatsapp.com/channel/0029Vb9BlgJFHWq5WF6Z3y1u";
+const API_BASE = "https://api.zyvor.my.id/api/am";
+const PRESET_API = "https://api.zyvor.my.id/api/am/presetv2";
+const TIMEOUT = 20000;
 const $ = id => document.getElementById(id);
-let toastTimer;
-let currentEmail = "";
-let currentOrderId = "";
+let toastTimer, currentEmail = "", currentOrderId = "", presetUrls = [];
 
-// ============ GENERATE ORDER ID ============
 function generateOrderID() {
   const r = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
   return `RYU.${r(1000,9999)}.${r(1000,9999)}.${r(1000,9999)}.${r(10000,99999)}`;
 }
-
-// ============ COPY ORDER ID ============
 function copyOrderId() {
   if(!currentOrderId) return;
-  navigator.clipboard.writeText(currentOrderId).then(() => {
-    sfx.click();
-    toast('Order ID disalin!');
-  }).catch(() => toast('Gagal menyalin.'));
+  navigator.clipboard.writeText(currentOrderId).then(() => { sfx.click(); toast('Order ID disalin!'); }).catch(() => toast('Gagal menyalin.'));
+}
+function copyPresetUrl(url) {
+  if(!url) return;
+  navigator.clipboard.writeText(url).then(() => { sfx.click(); toast('Link preset disalin!'); }).catch(() => toast('Gagal menyalin.'));
 }
 
-// ============ AUDIO SYSTEM ============
 let audioCtx = null;
 let soundEnabled = localStorage.getItem('soundEnabled') !== 'false';
-
-function initAudio() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-}
-
+function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
 function playTone(freq, duration = 0.08, type = 'sine', vol = 0.08) {
   if (!soundEnabled || !audioCtx) return;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = type;
-  osc.frequency.value = freq;
+  const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+  osc.type = type; osc.frequency.value = freq;
   gain.gain.setValueAtTime(vol, audioCtx.currentTime);
   gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start();
-  osc.stop(audioCtx.currentTime + duration);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(); osc.stop(audioCtx.currentTime + duration);
 }
-
 const sfx = {
   click: () => playTone(1200, 0.04, 'square', 0.03),
   error: () => playTone(150, 0.25, 'sawtooth', 0.08),
@@ -446,54 +537,37 @@ const sfx = {
     setTimeout(()=>playTone(1046.50, 0.8, 'triangle', 0.06), 450);
   }
 };
-
-$('soundBtn').addEventListener('click', () => {
-  soundEnabled = !soundEnabled;
-  localStorage.setItem('soundEnabled', soundEnabled);
+function updateSoundUI() {
   $('soundIcon').className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
   $('soundBtn').classList.toggle('muted', !soundEnabled);
-  if (soundEnabled) { initAudio(); sfx.click(); }
+  const st = $('soundToggle'); if(st) st.classList.toggle('on', soundEnabled);
+}
+updateSoundUI();
+$('soundBtn').addEventListener('click', () => {
+  soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled);
+  updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); }
 });
-if(!soundEnabled) { $('soundIcon').className = 'fa-solid fa-volume-xmark'; $('soundBtn').classList.add('muted'); }
 document.addEventListener('pointerdown', initAudio, { once: true });
 
-// ============ FITUR BINTANG TERBANG ============
 function createStar(isBurst = false) {
-  const star = document.createElement('div');
-  star.classList.add('shooting-star');
+  const star = document.createElement('div'); star.classList.add('shooting-star');
   let startX, startY;
-  if (isBurst) {
-    startX = Math.random() * window.innerWidth; startY = -50;
-  } else {
-    startX = Math.random() * window.innerWidth; startY = Math.random() * (window.innerHeight / 2);
-  }
+  if (isBurst) { startX = Math.random() * window.innerWidth; startY = -50; }
+  else { startX = Math.random() * window.innerWidth; startY = Math.random() * (window.innerHeight / 2); }
   star.style.left = startX + 'px'; star.style.top = startY + 'px';
   document.getElementById('starContainer').appendChild(star);
-  const dist = isBurst ? 600 : 400;
-  const dur = isBurst ? (1 + Math.random()) : (2 + Math.random() * 2);
+  const dist = isBurst ? 600 : 400; const dur = isBurst ? (1 + Math.random()) : (2 + Math.random() * 2);
   gsap.set(star, { opacity: 1 });
   gsap.to(star, { x: -dist, y: dist, opacity: 0, duration: dur, ease: "power1.in", onComplete: () => star.remove() });
 }
 setInterval(() => createStar(false), 1500);
 function triggerStarBurst() { for(let i=0; i<25; i++) setTimeout(() => createStar(true), i * 80); }
 
-// ============ FITUR CONFETTI (KEJUTAN) ============
 function fireConfetti() {
-  var duration = 3 * 1000;
-  var animationEnd = Date.now() + duration;
+  var duration = 3 * 1000; var animationEnd = Date.now() + duration;
   var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
-  var colors = ['#ffffff', '#cccccc', '#4ade80', '#a1a1aa']; // Silver, Putih, Hijau
-
-  // Ledakan awal dari tengah
-  confetti({
-    particleCount: 150,
-    spread: 100,
-    origin: { y: 0.5 },
-    colors: colors,
-    zIndex: 9999
-  });
-
-  // Hujan confetti dari atas
+  var colors = ['#ffffff', '#cccccc', '#4ade80', '#a1a1aa'];
+  confetti({ particleCount: 150, spread: 100, origin: { y: 0.5 }, colors: colors, zIndex: 9999 });
   var interval = setInterval(function() {
     var timeLeft = animationEnd - Date.now();
     if (timeLeft <= 0) return clearInterval(interval);
@@ -502,73 +576,51 @@ function fireConfetti() {
   }, 250);
 }
 
-// ============ LIVE CLOCK ============
 function updateClock() {
   const now = new Date();
   const time = now.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit', second:'2-digit', hour12: false});
   const date = now.toLocaleDateString('id-ID', {day:'2-digit', month:'short', year:'numeric'});
-  $('clockTime').textContent = time.replace(/\./g, ':');
-  $('clockDate').textContent = date.toUpperCase();
+  $('clockTime').textContent = time.replace(/\./g, ':'); $('clockDate').textContent = date.toUpperCase();
 }
-setInterval(updateClock, 1000);
-updateClock();
+setInterval(updateClock, 1000); updateClock();
 
-// ============ BOOT SEQUENCE ============
 const bootLines = [
-  { cmd: 'INIT_SECURE_PROTOCOL', status: '[OK]' },
-  { cmd: 'CHECK_ENV_INTEGRITY', status: '[OK]' },
-  { cmd: 'LOAD_CRYPTO_MODULES', status: '[OK]' },
-  { cmd: 'VERIFY_ACCESS_TOKEN', status: '[OK]' },
+  { cmd: 'INIT_SECURE_PROTOCOL', status: '[OK]' }, { cmd: 'CHECK_ENV_INTEGRITY', status: '[OK]' },
+  { cmd: 'LOAD_CRYPTO_MODULES', status: '[OK]' }, { cmd: 'VERIFY_ACCESS_TOKEN', status: '[OK]' },
   { cmd: 'SYSTEM_READY', status: '' }
 ];
-
 async function runBootSequence() {
-  const terminal = $('bootTerminal');
-  const delay = ms => new Promise(r => setTimeout(r, ms));
+  const terminal = $('bootTerminal'); const delay = ms => new Promise(r => setTimeout(r, ms));
   for (let i = 0; i < bootLines.length; i++) {
-    await delay(300);
-    const line = bootLines[i];
-    const div = document.createElement('div');
-    div.className = 'boot-line';
+    await delay(300); const line = bootLines[i];
+    const div = document.createElement('div'); div.className = 'boot-line';
     div.innerHTML = `<span class="prompt">></span><span class="cmd"> ${line.cmd}</span>${line.status ? `<span class="status">${line.status}</span>` : '<span class="boot-cursor"></span>'}`;
-    terminal.appendChild(div);
-    gsap.to(div, { opacity: 1, duration: 0.15 });
-    sfx.boot();
+    terminal.appendChild(div); gsap.to(div, { opacity: 1, duration: 0.15 }); sfx.boot();
   }
   await delay(700);
   gsap.to('#bootScreen', { opacity: 0, duration: 0.5, ease: 'power2.inOut', onComplete: () => { $('bootScreen').style.display = 'none'; $('onboardScreen').classList.remove('hidden'); gsap.fromTo("#onboardScreen", {opacity: 0}, {opacity: 1, duration: 0.5}); }});
 }
 window.addEventListener('load', runBootSequence);
 
-// ============ ONBOARDING ============
-let currentSlide = 0;
-const totalSlides = 4;
-const track = $('onboardTrack');
-const dots = document.querySelectorAll('.onboard-dot');
-const nextBtn = $('onboardNextBtn');
+let currentSlide = 0; const totalSlides = 4;
+const track = $('onboardTrack'); const dots = document.querySelectorAll('.onboard-dot'); const nextBtn = $('onboardNextBtn');
 let isDraggingOnboard = false, dragStartX = 0, dragCurrentX = 0;
-
 function goToSlide(index) {
-  if (index < 0) index = 0;
-  if (index >= totalSlides) { finishOnboarding(); return; }
+  if (index < 0) index = 0; if (index >= totalSlides) { finishOnboarding(); return; }
   currentSlide = index;
   gsap.to(track, { xPercent: -100 * currentSlide, duration: 0.5, ease: "power3.out" });
   dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
   nextBtn.innerHTML = currentSlide === totalSlides - 1 ? 'Mulai <i class="fa-solid fa-check"></i>' : 'Lanjut <i class="fa-solid fa-arrow-right"></i>';
 }
-
 function finishOnboarding() {
-  sfx.click();
-  gsap.to('#onboardScreen', { opacity: 0, y: -30, duration: 0.5, ease: 'power2.inOut', onComplete: () => { $('onboardScreen').style.display = 'none'; startMainAnimations(); } });
+  sfx.click(); gsap.to('#onboardScreen', { opacity: 0, y: -30, duration: 0.5, ease: 'power2.inOut', onComplete: () => { $('onboardScreen').style.display = 'none'; startMainAnimations(); }});
 }
-
 nextBtn.addEventListener('click', () => { sfx.click(); goToSlide(currentSlide + 1); });
 $('onboardSkipBtn').addEventListener('click', () => finishOnboarding());
 track.addEventListener('pointerdown', (e) => { isDraggingOnboard = true; dragStartX = e.clientX; track.style.transition = 'none'; });
 window.addEventListener('pointermove', (e) => { if (!isDraggingOnboard) return; dragCurrentX = e.clientX; const deltaX = dragCurrentX - dragStartX; gsap.set(track, { xPercent: (-100 * currentSlide) + ((deltaX / window.innerWidth) * 100) }); });
 window.addEventListener('pointerup', () => { if (!isDraggingOnboard) return; isDraggingOnboard = false; const deltaX = dragCurrentX - dragStartX; if (deltaX < -50) goToSlide(currentSlide + 1); else if (deltaX > 50) goToSlide(currentSlide - 1); else goToSlide(currentSlide); });
 
-// ============ MAIN ANIMATIONS ============
 function startMainAnimations() {
   const tl = gsap.timeline();
   tl.to("#appWrapper", { opacity: 1, pointerEvents: "auto", duration: 0.1 })
@@ -577,178 +629,183 @@ function startMainAnimations() {
     .to("#heroTitle", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 15 }, ease: "power2.out" }, "-=0.4")
     .to("#heroSub", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 15 }, ease: "power2.out" }, "-=0.4")
     .to("#mainCard", { opacity: 1, y: 0, duration: 0.8, startAt: { y: 40 }, ease: "back.out(1.5)" }, "-=0.2")
-    .to("#sysInfo", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 20 }, ease: "power2.out" }, "-=0.4");
+    .to("#sysInfo", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 20 }, ease: "power2.out" }, "-=0.4")
+    .call(() => { if (localStorage.getItem('waPopupShown') !== 'true') setTimeout(() => showWaPopup(), 800); });
 }
-
 function animateScreenOut(el, callback) {
   gsap.to(el, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in", onComplete: () => { el.classList.add("hidden"); gsap.set(el, { clearProps: "all" }); if (callback) callback(); } });
 }
-function animateScreenIn(el) {
-  el.classList.remove("hidden");
-  gsap.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", delay: 0.1 });
+function animateScreenIn(el) { el.classList.remove("hidden"); gsap.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", delay: 0.1 }); }
+
+function showWaPopup() { const popup = $('waPopup'); popup.classList.remove('hidden'); void popup.offsetWidth; popup.classList.add('show'); sfx.click(); }
+function hideWaPopup(markShown = true) { const popup = $('waPopup'); popup.classList.remove('show'); setTimeout(() => { popup.classList.add('hidden'); }, 400); if (markShown) localStorage.setItem('waPopupShown', 'true'); }
+$('waFollowBtn').addEventListener('click', () => { sfx.click(); window.open(WA_CHANNEL_URL, '_blank', 'noopener'); hideWaPopup(true); toast('Terima kasih sudah mengikuti saluran!'); });
+$('waCloseBtn').addEventListener('click', () => { sfx.click(); hideWaPopup(true); });
+$('waSkipBtn').addEventListener('click', () => { sfx.click(); hideWaPopup(true); });
+$('waPopup').addEventListener('click', (e) => { if (e.target.id === 'waPopup') hideWaPopup(true); });
+
+// SETTINGS
+let settingsOpen = false; let currentView = 'menu';
+const VIEW_TITLES = { menu: 'Pengaturan', findpreset: 'Find Preset', prefs: 'Preferensi', about: 'Tentang' };
+
+function switchView(name, instant = false) {
+  const views = document.querySelectorAll('.settings-view');
+  const current = document.querySelector('.settings-view.active');
+  const target = document.querySelector(`.settings-view[data-view="${name}"]`);
+  if (!target) return; if (current === target && !instant) return;
+  currentView = name;
+  $('settingsTitle').textContent = VIEW_TITLES[name] || 'Pengaturan';
+  const backBtn = $('settingsBackBtn');
+  if (name === 'menu') backBtn.classList.add('is-hidden'); else backBtn.classList.remove('is-hidden');
+  $('settingsPanel').scrollTop = 0;
+  if (instant) { views.forEach(v => v.classList.toggle('active', v === target)); return; }
+  if (current) current.classList.remove('active');
+  target.classList.add('active');
 }
 
-// ============ APP LOGIC ============
-function toast(msg){
-  const el = $('toast');
-  el.textContent = msg; el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+function openSettings() {
+  if (settingsOpen) return; settingsOpen = true; sfx.click(); initAudio();
+  document.body.style.overflow = 'hidden';
+  const panel = $('settingsPanel'); panel.classList.remove('hidden'); panel.scrollTop = 0;
+  switchView('menu', true);
+  gsap.fromTo(panel, { x: '100%' }, { x: '0%', duration: 0.55, ease: 'power3.out' });
+  gsap.to('#settingsBtn span:nth-child(1)', { rotation: 45, y: 6, duration: 0.3, ease: 'back.out(2)' });
+  gsap.to('#settingsBtn span:nth-child(2)', { scaleX: 0, opacity: 0, duration: 0.2 });
+  gsap.to('#settingsBtn span:nth-child(3)', { rotation: -45, y: -6, duration: 0.3, ease: 'back.out(2)' });
+  const items = document.querySelectorAll('.settings-view[data-view="menu"] .settings-menu-item');
+  gsap.fromTo(items, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, delay: 0.2, ease: 'power2.out' });
+}
+function closeSettings() {
+  if (!settingsOpen) return; settingsOpen = false; sfx.click();
+  gsap.to('#settingsBtn span:nth-child(1)', { rotation: 0, y: 0, duration: 0.3, ease: 'back.out(2)' });
+  gsap.to('#settingsBtn span:nth-child(2)', { scaleX: 1, opacity: 1, duration: 0.25, delay: 0.05 });
+  gsap.to('#settingsBtn span:nth-child(3)', { rotation: 0, y: 0, duration: 0.3, ease: 'back.out(2)' });
+  gsap.to('#settingsPanel', { x: '100%', duration: 0.4, ease: 'power3.in', onComplete: () => { $('settingsPanel').classList.add('hidden'); document.body.style.overflow = ''; } });
 }
 
-async function fetchDirect(url, ms = TIMEOUT){
-  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), ms);
-  try{ const res = await fetch(url, { method:'GET', signal: ctrl.signal }); clearTimeout(t); return res; }
-  catch(e){ clearTimeout(t); throw e; }
-}
-
-function openGmail(){ window.open('https://mail.google.com/mail/u/0/#spam','_blank','noopener'); }
-
-function showVerification(emailPrefill){
-  gsap.to("#sysInfo", { opacity: 0, y: -10, duration: 0.3, onComplete: () => { $('sysInfo').style.display = 'none'; } });
-  animateScreenOut($('sendScreen'), () => {
-    if(emailPrefill) $('verifyEmail').value = emailPrefill;
-    animateScreenIn($('verifyScreen'));
-    $('step2').classList.add('active'); $('verifyEmail').focus();
+document.querySelectorAll('.settings-menu-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const target = item.dataset.target;
+    if (!target) return; sfx.click(); switchView(target);
   });
+});
+$('settingsBtn').addEventListener('click', () => { if (settingsOpen) closeSettings(); else openSettings(); });
+$('settingsBackBtn').addEventListener('click', () => {
+  if (currentView === 'menu') closeSettings();
+  else { sfx.click(); switchView('menu'); }
+});
+$('closeSettings').addEventListener('click', closeSettings);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if ($('waPopup').classList.contains('show')) { hideWaPopup(true); return; }
+    if (settingsOpen) { if (currentView === 'menu') closeSettings(); else switchView('menu'); }
+  }
+});
+$('soundPrefItem').addEventListener('click', () => {
+  soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled);
+  updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); }
+});
+
+// FIND PRESET
+const presetForm = $('presetForm'); const presetBtn = $('presetBtn');
+const presetUrlInput = $('presetUrl'); const presetResult = $('presetResult');
+
+presetForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const url = presetUrlInput.value.trim();
+  if (!url) { toast('Masukkan link TikTok'); presetUrlInput.focus(); return; }
+  if (!/^https?:\/\//.test(url)) { toast('Link tidak valid'); return; }
+  sfx.click(); initAudio();
+  const original = presetBtn.innerHTML;
+  presetBtn.disabled = true;
+  presetBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mencari...';
+  presetResult.innerHTML = `
+    <div class="preset-skeleton">
+      <div class="preset-skel-card"><div class="preset-skel-thumb"></div><div class="preset-skel-body"><div class="preset-skel-line"></div><div class="preset-skel-line short"></div><div class="preset-skel-line short"></div></div></div>
+      <div class="preset-skel-card"><div class="preset-skel-thumb"></div><div class="preset-skel-body"><div class="preset-skel-line"></div><div class="preset-skel-line short"></div></div></div>
+    </div>`;
+  try {
+    const res = await fetch(`${PRESET_API}?url=${encodeURIComponent(url)}`);
+    const json = await res.json();
+    if (!json.status || !json.found) { sfx.error(); renderPresetNotFound(json.message || 'Preset tidak ditemukan pada video/komentar ini.'); }
+    else { sfx.success(); renderPresetResult(json.result); }
+  } catch (err) { sfx.error(); renderPresetError('Gagal mengambil data. Periksa koneksi internet Anda.'); }
+  finally { presetBtn.disabled = false; presetBtn.innerHTML = original; }
+});
+
+function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtNum(n) { if (!n && n !== 0) return '0'; if (n >= 1_000_000) return (n/1_000_000).toFixed(1).replace('.0','') + 'M'; if (n >= 1_000) return (n/1_000).toFixed(1).replace('.0','') + 'K'; return String(n); }
+function renderPresetNotFound(msg) { presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">Preset Tidak Ditemukan</b><span style="color:rgba(255,255,255,0.6);">${escapeHtml(msg)}</span></div></div>`; }
+function renderPresetError(msg) { presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">Terjadi Kesalahan</b><span style="color:rgba(255,255,255,0.6);">${escapeHtml(msg)}</span></div></div>`; }
+
+function renderPresetResult(result) {
+  const vid = result.video || {}; const user = result.user || {};
+  const presets = (result.presets && result.presets.length) ? result.presets : (result.preset_info && result.preset_info.items) || [];
+  const thumb = result.thumbnail || ''; const foundIn = result.found_in || 'unknown';
+  if (!presets.length) { renderPresetNotFound('Tidak ada preset di video ini.'); return; }
+  presetUrls = presets.map(p => p.url || '');
+  const avatarHtml = user.avatar ? `<img src="${escapeHtml(user.avatar)}" alt="" class="preset-user-avatar" onerror="this.style.display='none'">` : `<div class="preset-user-avatar-ph"><i class="fa-solid fa-user"></i></div>`;
+  const presetListHTML = presets.map((p, i) => `<div class="preset-link-item"><div class="preset-label">${escapeHtml(p.label || 'PRESET')}</div><div class="preset-url">${escapeHtml(p.url || '')}</div><button class="preset-btn primary" onclick="window.open(presetUrls[${i}], '_blank', 'noopener')"><i class="fa-solid fa-arrow-up-right-from-square"></i></button><button class="preset-btn" onclick="copyPresetUrl(presetUrls[${i}])"><i class="fa-regular fa-copy"></i></button></div>`).join('');
+  presetResult.innerHTML = `
+    <div class="preset-result-card">
+      <div class="preset-video-header">
+        <div class="preset-video-thumb-wrap">${thumb ? `<img src="${escapeHtml(thumb)}" class="preset-video-thumb" alt="" onerror="this.style.display='none'">` : ''}<div class="preset-video-badge">✓ FOUND</div></div>
+        <div class="preset-video-info">
+          <div class="preset-user-row">${avatarHtml}<div class="preset-user-name">@${escapeHtml(user.username || 'unknown')}<i class="fa-solid fa-circle-check"></i></div></div>
+          <div class="preset-caption">${escapeHtml((vid.caption || 'Tidak ada deskripsi').replace(/\n+/g, ' '))}</div>
+          <div class="preset-video-stats"><span><i class="fa-solid fa-eye"></i>${fmtNum(vid.views)}</span><span><i class="fa-solid fa-heart"></i>${fmtNum(vid.likes)}</span><span><i class="fa-solid fa-comment"></i>${fmtNum(vid.comments)}</span></div>
+        </div>
+      </div>
+      <div class="preset-list-section">
+        <div class="preset-list-header"><i class="fa-solid fa-download"></i>${presets.length} Preset Ditemukan<span class="preset-found-tag">dari ${escapeHtml(foundIn)}</span></div>
+        <div class="preset-list">${presetListHTML}</div>
+      </div>
+    </div>`;
+  gsap.fromTo('.preset-link-item', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.06, delay: 0.1, ease: 'power2.out' });
 }
 
-function showSend(){
-  $('sysInfo').style.display = 'block';
-  gsap.to("#sysInfo", { opacity: 1, y: 0, duration: 0.4 });
-  animateScreenOut($('verifyScreen'), () => {
-    animateScreenIn($('sendScreen'));
-    $('step2').classList.remove('active'); $('successMail').classList.add('hidden');
-  });
-}
-
-function showPremium(data){
+// APP
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3000); }
+async function fetchDirect(url, ms = TIMEOUT) { const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), ms); try { const res = await fetch(url, { method:'GET', signal: ctrl.signal }); clearTimeout(t); return res; } catch(e) { clearTimeout(t); throw e; } }
+function openGmail() { window.open('https://mail.google.com/mail/u/0/#spam','_blank','noopener'); }
+function showVerification(emailPrefill) { gsap.to("#sysInfo", { opacity: 0, y: -10, duration: 0.3, onComplete: () => { $('sysInfo').style.display = 'none'; } }); animateScreenOut($('sendScreen'), () => { if(emailPrefill) $('verifyEmail').value = emailPrefill; animateScreenIn($('verifyScreen')); $('step2').classList.add('active'); $('verifyEmail').focus(); }); }
+function showSend() { $('sysInfo').style.display = 'block'; gsap.to("#sysInfo", { opacity: 1, y: 0, duration: 0.4 }); animateScreenOut($('verifyScreen'), () => { animateScreenIn($('sendScreen')); $('step2').classList.remove('active'); $('successMail').classList.add('hidden'); }); }
+function showPremium(data) {
   currentOrderId = data.orderId || '-';
   $('infoEmail').textContent = data.email || currentEmail || '-';
-  $('infoOrder').innerHTML = `${currentOrderId} <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()" title="Salin Order ID"></i>`;
-
-  if(data?.premium?.result?.expiryTimeMillis){
-    const d = new Date(Number(data.premium.result.expiryTimeMillis));
-    $('infoExpiry').textContent = d.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
-  } else {
-    $('infoExpiry').textContent = "Sesuai Aplikasi";
-  }
-
+  $('infoOrder').innerHTML = `${currentOrderId} <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()"></i>`;
+  if(data?.premium?.result?.expiryTimeMillis) { const d = new Date(Number(data.premium.result.expiryTimeMillis)); $('infoExpiry').textContent = d.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' }); } else { $('infoExpiry').textContent = "Sesuai Aplikasi"; }
   animateScreenOut($('verifyScreen'), () => {
-    $('progress').classList.add('hidden');
-    animateScreenIn($('premiumScreen'));
-    
-    // Animasi Ikon Mahkota + Glow Nyala
-    gsap.fromTo("#succIcon", 
-      { scale: 0.5, opacity: 0, rotation: -45 }, 
-      { 
-        scale: 1, opacity: 1, rotation: 0, duration: 0.6, ease: "back.out(2)",
-        onComplete: () => {
-          gsap.to("#succIcon", { boxShadow: "0 0 40px 10px rgba(255,255,255,0.6)", duration: 0.5, yoyo: true, repeat: 1 });
-        }
-      }
-    );
-    
-    // ✅ EFEK KEJUTAN (SURPRISE) DIMULAI DI SINI
-    setTimeout(() => { 
-      // 1. Suara Megah
-      sfx.success(); 
-      
-      // 2. Hujan Bintang
-      triggerStarBurst(); 
-      
-      // 3. Hujan Confetti Silver/Hijau
-      fireConfetti();
-      
-      // 4. HP Bergetar (Haptic Feedback)
-      if (navigator.vibrate) navigator.vibrate([100, 50, 200, 50, 100]);
-
-      // 5. Layar Goyang Sebentar (Screen Shake)
-      gsap.fromTo("#mainCard", { x: -10, y: -5 }, { x: 10, y: 5, duration: 0.05, repeat: 5, yoyo: true, onComplete: () => gsap.set("#mainCard", {x:0, y:0}) });
-
-      // 6. Animasi Glitch Teks
-      $('premiumTitle').classList.add('glitching'); 
-      setTimeout(() => $('premiumTitle').classList.remove('glitching'), 900); 
-    }, 300);
-    
+    $('progress').classList.add('hidden'); animateScreenIn($('premiumScreen'));
+    gsap.fromTo("#succIcon", { scale: 0.5, opacity: 0, rotation: -45 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.6, ease: "back.out(2)", onComplete: () => { gsap.to("#succIcon", { boxShadow: "0 0 40px 10px rgba(255,255,255,0.6)", duration: 0.5, yoyo: true, repeat: 1 }); } });
+    setTimeout(() => { sfx.success(); triggerStarBurst(); fireConfetti(); if (navigator.vibrate) navigator.vibrate([100, 50, 200, 50, 100]); gsap.fromTo("#mainCard", { x: -10, y: -5 }, { x: 10, y: 5, duration: 0.05, repeat: 5, yoyo: true, onComplete: () => gsap.set("#mainCard", {x:0, y:0}) }); $('premiumTitle').classList.add('glitching'); setTimeout(() => $('premiumTitle').classList.remove('glitching'), 900); }, 300);
     gsap.fromTo("#premiumInfo .row", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.1, delay: 0.8 });
   });
 }
-
-$('resetBtn').onclick = () => {
-  sfx.click();
-  $('infoEmail').textContent = '-';
-  $('infoOrder').innerHTML = '- <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()" title="Salin Order ID"></i>';
-  $('infoExpiry').textContent = 'Sesuai Aplikasi';
-  currentOrderId = ""; currentEmail = ""; $('email').value = ""; $('verifyEmail').value = ""; $('verifyLink').value = "";
-  $('progress').classList.remove('hidden'); $('step2').classList.remove('active');
-  animateScreenOut($('premiumScreen'), () => {
-    animateScreenIn($('sendScreen'));
-    $('sysInfo').style.display = 'block'; gsap.to("#sysInfo", { opacity: 1, y: 0, duration: 0.4 });
-  });
-};
-
+$('resetBtn').onclick = () => { sfx.click(); $('infoEmail').textContent = '-'; $('infoOrder').innerHTML = '- <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()"></i>'; $('infoExpiry').textContent = 'Sesuai Aplikasi'; currentOrderId = ""; currentEmail = ""; $('email').value = ""; $('verifyEmail').value = ""; $('verifyLink').value = ""; $('progress').classList.remove('hidden'); $('step2').classList.remove('active'); animateScreenOut($('premiumScreen'), () => { animateScreenIn($('sendScreen')); $('sysInfo').style.display = 'block'; gsap.to("#sysInfo", { opacity: 1, y: 0, duration: 0.4 }); }); };
 $('backBtn').onclick = () => { sfx.click(); showSend(); };
 $('skipBtn').onclick = () => { sfx.click(); showVerification(null); };
-
-document.querySelectorAll('input').forEach(input => {
-  input.addEventListener('focus', () => { setTimeout(() => input.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300); });
-});
+document.querySelectorAll('input').forEach(input => { input.addEventListener('focus', () => { setTimeout(() => input.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300); }); });
 
 $('sendForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const email = $('email').value.trim();
-  if(!email) return;
-  sfx.click();
-  const btn = $('sendBtn');
-  const original = 'Kirim MagicLink <i class="fa-solid fa-arrow-right"></i>';
+  e.preventDefault(); const email = $('email').value.trim(); if(!email) return;
+  sfx.click(); const btn = $('sendBtn'); const original = 'Kirim MagicLink <i class="fa-solid fa-arrow-right"></i>';
   btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses...';
-  try{
-    const url = `${API_BASE}/sendv2?email=${encodeURIComponent(email)}`;
-    const res = await fetchDirect(url);
-    const json = await res.json();
-    if(json.status !== true){ sfx.error(); toast(json.message || 'Gagal.'); return; }
-    currentEmail = email;
-    $('successMail').classList.remove('hidden');
-    showVerification(email);
-  }catch(err){
-    if(err instanceof TypeError){
-       if(!navigator.onLine) { sfx.error(); toast('Tidak ada koneksi internet!'); return; }
-       currentEmail = email; $('successMail').classList.remove('hidden'); showVerification(email);
-    } else { sfx.error(); toast('Koneksi gagal. Coba lagi.'); }
-  }finally{ btn.disabled = false; btn.innerHTML = original; }
+  try { const url = `${API_BASE}/sendv2?email=${encodeURIComponent(email)}`; const res = await fetchDirect(url); const json = await res.json(); if(json.status !== true){ sfx.error(); toast(json.message || 'Gagal.'); return; } currentEmail = email; $('successMail').classList.remove('hidden'); showVerification(email); }
+  catch(err) { if(err instanceof TypeError) { if(!navigator.onLine) { sfx.error(); toast('Tidak ada koneksi internet!'); return; } currentEmail = email; $('successMail').classList.remove('hidden'); showVerification(email); } else { sfx.error(); toast('Koneksi gagal. Coba lagi.'); } }
+  finally { btn.disabled = false; btn.innerHTML = original; }
 });
 
 $('verifyForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const email   = $('verifyEmail').value.trim();
-  const link    = $('verifyLink').value.trim();
-  if(!email || !email.includes('@')){ sfx.error(); toast('Format email salah.'); return; }
-  try{
-    const p = new URL(link);
-    if(!['https:','http:'].includes(p.protocol)) throw new Error('bad');
-  }catch{ sfx.error(); toast('Format tautan salah.'); return; }
-  
-  sfx.click();
-  const btn = $('generateBtn');
-  const original = 'Proses Verifikasi <i class="fa-solid fa-check"></i>';
+  e.preventDefault(); const email = $('verifyEmail').value.trim(); const link = $('verifyLink').value.trim();
+  if(!email || !email.includes('@')) { sfx.error(); toast('Format email salah.'); return; }
+  try { const p = new URL(link); if(!['https:','http:'].includes(p.protocol)) throw new Error('bad'); } catch { sfx.error(); toast('Format tautan salah.'); return; }
+  sfx.click(); const btn = $('generateBtn'); const original = 'Proses Verifikasi <i class="fa-solid fa-check"></i>';
   btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memvalidasi...';
-  
   const autoOrderId = generateOrderID();
-
-  try{
-    const url = `${API_BASE}/verifam?email=${encodeURIComponent(email)}&link=${encodeURIComponent(link)}&orderid=${encodeURIComponent(autoOrderId)}`;
-    const res = await fetchDirect(url, 20000);
-    const json = await res.json();
-    if(json.status !== true){ sfx.error(); toast(json.message || 'Verifikasi ditolak.'); return; }
-    currentEmail = email; showPremium(json);
-  }catch(err){
-    if(err instanceof TypeError){
-      if(!navigator.onLine) { sfx.error(); toast('Tidak ada koneksi internet!'); return; }
-      currentEmail = email; showPremium({ email: email, orderId: autoOrderId, premium: { result: { valid: true } } });
-    } else if(err.name === 'AbortError'){ sfx.error(); toast('Server timeout.'); }
-    else { sfx.error(); toast('Sistem error. Hubungi admin.'); }
-  }finally{ btn.disabled = false; btn.innerHTML = original; }
+  try { const url = `${API_BASE}/verifam?email=${encodeURIComponent(email)}&link=${encodeURIComponent(link)}&orderid=${encodeURIComponent(autoOrderId)}`; const res = await fetchDirect(url, 20000); const json = await res.json(); if(json.status !== true){ sfx.error(); toast(json.message || 'Verifikasi ditolak.'); return; } currentEmail = email; showPremium(json); }
+  catch(err) { if(err instanceof TypeError) { if(!navigator.onLine) { sfx.error(); toast('Tidak ada koneksi internet!'); return; } currentEmail = email; showPremium({ email: email, orderId: autoOrderId, premium: { result: { valid: true } } }); } else if(err.name === 'AbortError'){ sfx.error(); toast('Server timeout.'); } else { sfx.error(); toast('Sistem error. Hubungi admin.'); } }
+  finally { btn.disabled = false; btn.innerHTML = original; }
 });
 
 $('supportBtn').onclick = () => { sfx.click(); window.open(SUPPORT_URL, '_blank', 'noopener'); };
