@@ -121,99 +121,39 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:rgba(255,255,255,0.95);color:#000;padding:14px 22px;border-radius:16px;font-size:12px;font-weight:700;transition:.3s cubic-bezier(0.175,0.885,0.32,1.275);z-index:10001;width:max-content;max-width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.6);pointer-events:none;}
 .toast.show{opacity:1;transform:translate(-50%,0);}
 
-/* ============================================================
-   SETTINGS PANEL
-============================================================ */
-#settingsPanel{
-  position:fixed;inset:0;z-index:9997;
-  background-color:#050505;
-  background-image:
-    linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.75) 100%),
-    url('https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1632&auto=format&fit=crop');
-  background-size:cover;background-position:center;background-repeat:no-repeat;
-  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
-  padding:78px 20px 40px 20px;
-}
-.settings-header{
-  position:fixed;top:0;left:0;right:0;z-index:9998;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:16px 20px;
-  background:linear-gradient(180deg,rgba(5,5,5,0.85) 0%,rgba(5,5,5,0.4) 80%,transparent 100%);
-}
+#settingsPanel{position:fixed;inset:0;z-index:9997;background-color:#050505;background-image:linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.75) 100%),url('https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1632&auto=format&fit=crop');background-size:cover;background-position:center;background-repeat:no-repeat;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:78px 20px 40px 20px;}
+.settings-header{position:fixed;top:0;left:0;right:0;z-index:9998;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:linear-gradient(180deg,rgba(5,5,5,0.85) 0%,rgba(5,5,5,0.4) 80%,transparent 100%);}
 .settings-header h2{font-size:15px;font-weight:700;letter-spacing:-0.3px;}
-.settings-back, .settings-close{
-  width:36px;height:36px;border-radius:12px;
-  background:rgba(255,255,255,0.08);border:1px solid var(--glass-border);
-  color:#fff;cursor:pointer;display:grid;place-items:center;font-size:14px;
-  box-shadow:inset 0 1px 1px var(--glass-highlight);
-  transition:transform .2s;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-}
+.settings-back, .settings-close{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,0.08);border:1px solid var(--glass-border);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:14px;box-shadow:inset 0 1px 1px var(--glass-highlight);transition:transform .2s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
 .settings-back:active, .settings-close:active{transform:scale(.9);}
 .settings-back.is-hidden{visibility:hidden;}
-
 .settings-body{max-width:440px;margin:0 auto;}
-
 .settings-view{display:none;}
 .settings-view.active{display:block;animation:viewIn .35s ease;}
 @keyframes viewIn{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:translateX(0);}}
 
-.settings-menu-item{
-  display:flex;align-items:center;gap:14px;width:100%;padding:16px;
-  background:rgba(15,15,18,0.68);border:1px solid rgba(255,255,255,0.12);
-  border-radius:18px;
-  box-shadow:0 8px 24px rgba(0,0,0,0.45),inset 0 1px 1px rgba(255,255,255,0.1);
-  cursor:pointer;text-align:left;color:#fff;margin-bottom:12px;font-family:inherit;
-  transition:transform .2s,background .2s;
-  backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
-}
+.settings-menu-item{display:flex;align-items:center;gap:14px;width:100%;padding:16px;background:rgba(15,15,18,0.68);border:1px solid rgba(255,255,255,0.12);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,0.45),inset 0 1px 1px rgba(255,255,255,0.1);cursor:pointer;text-align:left;color:#fff;margin-bottom:12px;font-family:inherit;transition:transform .2s,background .2s;backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);}
 .settings-menu-item:active{transform:scale(.97);background:rgba(255,255,255,0.06);}
-.settings-menu-icon{
-  width:44px;height:44px;border-radius:14px;
-  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);
-  display:grid;place-items:center;font-size:16px;flex-shrink:0;color:#fff;
-  box-shadow:inset 0 1px 1px var(--glass-highlight);
-}
+.settings-menu-icon{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);display:grid;place-items:center;font-size:16px;flex-shrink:0;color:#fff;box-shadow:inset 0 1px 1px var(--glass-highlight);}
 .settings-menu-text{flex:1;min-width:0;}
 .settings-menu-title{font-size:14px;font-weight:700;margin-bottom:3px;}
 .settings-menu-desc{font-size:11px;color:var(--muted);line-height:1.4;}
 .settings-menu-arrow{font-size:11px;color:var(--muted);flex-shrink:0;}
 
-/* ============================================================
-   FIND PRESET SUB-VIEW (persis screenshot)
-============================================================ */
-.setting-section{
-  background:rgba(15,15,18,0.72);
-  border:1px solid rgba(255,255,255,0.12);
-  border-radius:22px;
-  padding:20px;
-  box-shadow:0 12px 36px rgba(0,0,0,0.55),inset 0 1px 1px rgba(255,255,255,0.12);
-  backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);
-  margin-bottom:14px;
-}
+.setting-section{background:rgba(15,15,18,0.72);border:1px solid rgba(255,255,255,0.12);border-radius:22px;padding:20px;box-shadow:0 12px 36px rgba(0,0,0,0.55),inset 0 1px 1px rgba(255,255,255,0.12);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);margin-bottom:14px;}
 .setting-section:last-child{margin-bottom:0;}
-
 .section-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
-.section-icon{
-  width:42px;height:42px;border-radius:13px;
-  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
-  display:grid;place-items:center;font-size:15px;color:#fff;
-  box-shadow:inset 0 1px 1px var(--glass-highlight);flex-shrink:0;
-}
+.section-icon{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-size:15px;color:#fff;box-shadow:inset 0 1px 1px var(--glass-highlight);flex-shrink:0;}
 .section-head h3{font-size:14px;font-weight:700;margin-bottom:3px;}
 .section-head p{font-size:11px;color:var(--muted);}
 
-/* PRESET FORM — persis screenshot */
 .preset-form{display:flex;flex-direction:column;gap:10px;}
 .preset-form .input-box input{padding:15px 16px 15px 44px;}
 .preset-form .action{padding:15px;font-size:13px;}
-
 #presetResult{margin-top:4px;}
-
 .preset-empty{display:flex;align-items:flex-start;gap:10px;padding:14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:14px;font-size:11px;color:#fff;margin-top:12px;line-height:1.5;}
 .preset-empty i{color:#ef4444;font-size:14px;margin-top:1px;flex-shrink:0;}
-.preset-loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:20px;color:var(--muted);font-size:12px;margin-top:12px;}
-
+.preset-empty .detail{margin-top:6px;font-size:10px;color:rgba(255,255,255,0.45);white-space:pre-line;font-family:'Share Tech Mono',monospace;line-height:1.5;}
 .preset-skeleton{margin-top:12px;display:flex;flex-direction:column;gap:10px;}
 .preset-skel-card{display:flex;gap:12px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:12px;}
 .preset-skel-thumb{width:64px;height:64px;border-radius:10px;background:linear-gradient(90deg,rgba(0,0,0,0.3),rgba(255,255,255,0.1),rgba(0,0,0,0.3));background-size:200% 100%;animation:shimmer 1.4s ease-in-out infinite;flex-shrink:0;}
@@ -224,7 +164,6 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 
 .preset-result-card{margin-top:14px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;animation:presetSlideUp .5s cubic-bezier(.16,1,.3,1);}
 @keyframes presetSlideUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
-
 .preset-video-header{display:flex;gap:12px;padding:12px;border-bottom:1px solid rgba(255,255,255,0.06);}
 .preset-video-thumb-wrap{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#111;}
 .preset-video-thumb{width:100%;height:100%;object-fit:cover;display:block;}
@@ -239,7 +178,6 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .preset-video-stats{display:flex;gap:10px;font-size:8.5px;color:rgba(255,255,255,0.5);font-weight:500;}
 .preset-video-stats span{display:flex;align-items:center;gap:3px;}
 .preset-video-stats i{font-size:8px;}
-
 .preset-list-section{padding:12px;}
 .preset-list-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:10px;font-weight:700;color:#FFB84D;text-transform:uppercase;letter-spacing:0.4px;}
 .preset-list-header i{font-size:10px;}
@@ -252,7 +190,6 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .preset-btn:active{transform:scale(.88);}
 .preset-btn.primary{background:linear-gradient(180deg,#FFB84D,#FF9500);color:#000;border:0;box-shadow:0 3px 8px rgba(255,149,0,0.3);}
 
-/* PREFS */
 .pref-item{display:flex;align-items:center;justify-content:space-between;padding:4px 0;cursor:pointer;}
 .pref-label{font-size:12px;font-weight:600;}
 .pref-desc{font-size:10px;color:var(--muted);margin-top:2px;}
@@ -261,14 +198,12 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .pref-toggle.on{background:var(--green);}
 .pref-toggle.on::after{left:calc(100% - 19px);}
 
-/* ABOUT */
 .about-info{display:flex;flex-direction:column;}
 .about-row{display:flex;justify-content:space-between;font-size:11px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);}
 .about-row:last-child{border-bottom:0;padding-bottom:0;}
 .about-row span:first-child{color:var(--muted);}
 .about-row span:last-child{color:#fff;font-weight:600;}
 
-/* WA POPUP */
 #waPopup{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .35s ease;}
 #waPopup.show{opacity:1;pointer-events:auto;}
 #waPopup.hidden{display:none;}
@@ -379,11 +314,10 @@ input::placeholder{color:rgba(255,255,255,0.3);}
       <div class="privacy"><i class="fa-solid fa-lock" style="margin-right:4px;"></i>Data Anda diproses secara aman. Jangan bagikan tautan autentikasi kepada siapa pun.</div>
     </div>
 
-    <div class="footer">AM PREMIUM by Ryuu • v1.8</div>
+    <div class="footer">AM PREMIUM by Ryuu • v2.0</div>
   </main>
 </div>
 
-<!-- SETTINGS PANEL -->
 <div id="settingsPanel" class="hidden">
   <div class="settings-header">
     <button class="settings-back is-hidden" id="settingsBackBtn"><i class="fa-solid fa-arrow-left"></i></button>
@@ -392,89 +326,46 @@ input::placeholder{color:rgba(255,255,255,0.3);}
   </div>
 
   <div class="settings-body">
-
-    <!-- MENU -->
     <div class="settings-view active" data-view="menu">
-      <button class="settings-menu-item" data-target="findpreset">
-        <div class="settings-menu-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-        <div class="settings-menu-text">
-          <div class="settings-menu-title">Find Preset</div>
-          <div class="settings-menu-desc">Cari preset Alight Motion dari link TikTok</div>
-        </div>
-        <i class="fa-solid fa-chevron-right settings-menu-arrow"></i>
-      </button>
-      <button class="settings-menu-item" data-target="prefs">
-        <div class="settings-menu-icon"><i class="fa-solid fa-sliders"></i></div>
-        <div class="settings-menu-text">
-          <div class="settings-menu-title">Preferensi</div>
-          <div class="settings-menu-desc">Pengaturan aplikasi</div>
-        </div>
-        <i class="fa-solid fa-chevron-right settings-menu-arrow"></i>
-      </button>
-      <button class="settings-menu-item" data-target="about">
-        <div class="settings-menu-icon"><i class="fa-solid fa-circle-info"></i></div>
-        <div class="settings-menu-text">
-          <div class="settings-menu-title">Tentang</div>
-          <div class="settings-menu-desc">Informasi aplikasi & versi</div>
-        </div>
-        <i class="fa-solid fa-chevron-right settings-menu-arrow"></i>
-      </button>
+      <button class="settings-menu-item" data-target="findpreset"><div class="settings-menu-icon"><i class="fa-solid fa-magnifying-glass"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Find Preset</div><div class="settings-menu-desc">Cari preset Alight Motion dari link TikTok</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
+      <button class="settings-menu-item" data-target="prefs"><div class="settings-menu-icon"><i class="fa-solid fa-sliders"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Preferensi</div><div class="settings-menu-desc">Pengaturan aplikasi</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
+      <button class="settings-menu-item" data-target="about"><div class="settings-menu-icon"><i class="fa-solid fa-circle-info"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Tentang</div><div class="settings-menu-desc">Informasi aplikasi & versi</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
     </div>
 
-    <!-- FIND PRESET VIEW — PERSIS SCREENSHOT -->
     <div class="settings-view" data-view="findpreset">
       <div class="setting-section">
         <div class="section-head">
           <div class="section-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-          <div>
-            <h3>Find Preset</h3>
-            <p>Cari preset Alight Motion dari link TikTok</p>
-          </div>
+          <div><h3>Find Preset</h3><p>Cari preset Alight Motion dari link TikTok</p></div>
         </div>
         <form class="preset-form" id="presetForm">
-          <div class="input-box">
-            <i class="fa-brands fa-tiktok"></i>
-            <input type="url" id="presetUrl" placeholder="https://vt.tiktok.com/..." required autocomplete="off">
-          </div>
+          <div class="input-box"><i class="fa-brands fa-tiktok"></i><input type="url" id="presetUrl" placeholder="https://vt.tiktok.com/..." required autocomplete="off"></div>
           <button class="action" id="presetBtn" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Cari Preset</button>
         </form>
         <div id="presetResult"></div>
       </div>
     </div>
 
-    <!-- PREFS VIEW -->
     <div class="settings-view" data-view="prefs">
       <div class="setting-section">
-        <div class="section-head">
-          <div class="section-icon"><i class="fa-solid fa-sliders"></i></div>
-          <div><h3>Preferensi</h3><p>Pengaturan aplikasi</p></div>
-        </div>
-        <div class="pref-item" id="soundPrefItem">
-          <div><div class="pref-label">Suara Aplikasi</div><div class="pref-desc">Efek suara saat interaksi</div></div>
-          <div class="pref-toggle" id="soundToggle"></div>
-        </div>
+        <div class="section-head"><div class="section-icon"><i class="fa-solid fa-sliders"></i></div><div><h3>Preferensi</h3><p>Pengaturan aplikasi</p></div></div>
+        <div class="pref-item" id="soundPrefItem"><div><div class="pref-label">Suara Aplikasi</div><div class="pref-desc">Efek suara saat interaksi</div></div><div class="pref-toggle" id="soundToggle"></div></div>
       </div>
     </div>
 
-    <!-- ABOUT VIEW (NO API) -->
     <div class="settings-view" data-view="about">
       <div class="setting-section">
-        <div class="section-head">
-          <div class="section-icon"><i class="fa-solid fa-circle-info"></i></div>
-          <div><h3>Tentang</h3><p>Informasi aplikasi</p></div>
-        </div>
+        <div class="section-head"><div class="section-icon"><i class="fa-solid fa-circle-info"></i></div><div><h3>Tentang</h3><p>Informasi aplikasi</p></div></div>
         <div class="about-info">
           <div class="about-row"><span>Aplikasi</span><span>AM PREMIUM</span></div>
-          <div class="about-row"><span>Versi</span><span>v1.8</span></div>
+          <div class="about-row"><span>Versi</span><span>v2.0</span></div>
           <div class="about-row"><span>Developer</span><span>@ryuutampan</span></div>
         </div>
       </div>
     </div>
-
   </div>
 </div>
 
-<!-- WA POPUP -->
 <div id="waPopup" class="hidden">
   <div class="wa-card">
     <button class="wa-close" id="waCloseBtn"><i class="fa-solid fa-xmark"></i></button>
@@ -497,6 +388,7 @@ const WA_CHANNEL_URL = "https://whatsapp.com/channel/0029Vb9BlgJFHWq5WF6Z3y1u";
 const API_BASE = "https://api.zyvor.my.id/api/am";
 const PRESET_API = "https://api.zyvor.my.id/api/am/presetv2";
 const TIMEOUT = 20000;
+const PRESET_TIMEOUT = 45000; // 45 detik per attempt
 const $ = id => document.getElementById(id);
 let toastTimer, currentEmail = "", currentOrderId = "", presetUrls = [];
 
@@ -504,14 +396,8 @@ function generateOrderID() {
   const r = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
   return `RYU.${r(1000,9999)}.${r(1000,9999)}.${r(1000,9999)}.${r(10000,99999)}`;
 }
-function copyOrderId() {
-  if(!currentOrderId) return;
-  navigator.clipboard.writeText(currentOrderId).then(() => { sfx.click(); toast('Order ID disalin!'); }).catch(() => toast('Gagal menyalin.'));
-}
-function copyPresetUrl(url) {
-  if(!url) return;
-  navigator.clipboard.writeText(url).then(() => { sfx.click(); toast('Link preset disalin!'); }).catch(() => toast('Gagal menyalin.'));
-}
+function copyOrderId() { if(!currentOrderId) return; navigator.clipboard.writeText(currentOrderId).then(() => { sfx.click(); toast('Order ID disalin!'); }).catch(() => toast('Gagal menyalin.')); }
+function copyPresetUrl(url) { if(!url) return; navigator.clipboard.writeText(url).then(() => { sfx.click(); toast('Link preset disalin!'); }).catch(() => toast('Gagal menyalin.')); }
 
 let audioCtx = null;
 let soundEnabled = localStorage.getItem('soundEnabled') !== 'false';
@@ -529,13 +415,7 @@ const sfx = {
   click: () => playTone(1200, 0.04, 'square', 0.03),
   error: () => playTone(150, 0.25, 'sawtooth', 0.08),
   boot: () => playTone(2000, 0.02, 'square', 0.02),
-  success: () => {
-    playTone(261.63, 0.6, 'sine', 0.1);
-    setTimeout(()=>playTone(329.63, 0.6, 'sine', 0.1), 100);
-    setTimeout(()=>playTone(392.00, 0.6, 'sine', 0.1), 200);
-    setTimeout(()=>playTone(523.25, 1.0, 'sine', 0.12), 300);
-    setTimeout(()=>playTone(1046.50, 0.8, 'triangle', 0.06), 450);
-  }
+  success: () => { playTone(261.63, 0.6, 'sine', 0.1); setTimeout(()=>playTone(329.63, 0.6, 'sine', 0.1), 100); setTimeout(()=>playTone(392.00, 0.6, 'sine', 0.1), 200); setTimeout(()=>playTone(523.25, 1.0, 'sine', 0.12), 300); setTimeout(()=>playTone(1046.50, 0.8, 'triangle', 0.06), 450); }
 };
 function updateSoundUI() {
   $('soundIcon').className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
@@ -543,10 +423,7 @@ function updateSoundUI() {
   const st = $('soundToggle'); if(st) st.classList.toggle('on', soundEnabled);
 }
 updateSoundUI();
-$('soundBtn').addEventListener('click', () => {
-  soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled);
-  updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); }
-});
+$('soundBtn').addEventListener('click', () => { soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled); updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); } });
 document.addEventListener('pointerdown', initAudio, { once: true });
 
 function createStar(isBurst = false) {
@@ -612,9 +489,7 @@ function goToSlide(index) {
   dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
   nextBtn.innerHTML = currentSlide === totalSlides - 1 ? 'Mulai <i class="fa-solid fa-check"></i>' : 'Lanjut <i class="fa-solid fa-arrow-right"></i>';
 }
-function finishOnboarding() {
-  sfx.click(); gsap.to('#onboardScreen', { opacity: 0, y: -30, duration: 0.5, ease: 'power2.inOut', onComplete: () => { $('onboardScreen').style.display = 'none'; startMainAnimations(); }});
-}
+function finishOnboarding() { sfx.click(); gsap.to('#onboardScreen', { opacity: 0, y: -30, duration: 0.5, ease: 'power2.inOut', onComplete: () => { $('onboardScreen').style.display = 'none'; startMainAnimations(); }}); }
 nextBtn.addEventListener('click', () => { sfx.click(); goToSlide(currentSlide + 1); });
 $('onboardSkipBtn').addEventListener('click', () => finishOnboarding());
 track.addEventListener('pointerdown', (e) => { isDraggingOnboard = true; dragStartX = e.clientX; track.style.transition = 'none'; });
@@ -632,9 +507,7 @@ function startMainAnimations() {
     .to("#sysInfo", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 20 }, ease: "power2.out" }, "-=0.4")
     .call(() => { if (localStorage.getItem('waPopupShown') !== 'true') setTimeout(() => showWaPopup(), 800); });
 }
-function animateScreenOut(el, callback) {
-  gsap.to(el, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in", onComplete: () => { el.classList.add("hidden"); gsap.set(el, { clearProps: "all" }); if (callback) callback(); } });
-}
+function animateScreenOut(el, callback) { gsap.to(el, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in", onComplete: () => { el.classList.add("hidden"); gsap.set(el, { clearProps: "all" }); if (callback) callback(); } }); }
 function animateScreenIn(el) { el.classList.remove("hidden"); gsap.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", delay: 0.1 }); }
 
 function showWaPopup() { const popup = $('waPopup'); popup.classList.remove('hidden'); void popup.offsetWidth; popup.classList.add('show'); sfx.click(); }
@@ -647,7 +520,6 @@ $('waPopup').addEventListener('click', (e) => { if (e.target.id === 'waPopup') h
 // SETTINGS
 let settingsOpen = false; let currentView = 'menu';
 const VIEW_TITLES = { menu: 'Pengaturan', findpreset: 'Find Preset', prefs: 'Preferensi', about: 'Tentang' };
-
 function switchView(name, instant = false) {
   const views = document.querySelectorAll('.settings-view');
   const current = document.querySelector('.settings-view.active');
@@ -662,7 +534,6 @@ function switchView(name, instant = false) {
   if (current) current.classList.remove('active');
   target.classList.add('active');
 }
-
 function openSettings() {
   if (settingsOpen) return; settingsOpen = true; sfx.click(); initAudio();
   document.body.style.overflow = 'hidden';
@@ -682,18 +553,11 @@ function closeSettings() {
   gsap.to('#settingsBtn span:nth-child(3)', { rotation: 0, y: 0, duration: 0.3, ease: 'back.out(2)' });
   gsap.to('#settingsPanel', { x: '100%', duration: 0.4, ease: 'power3.in', onComplete: () => { $('settingsPanel').classList.add('hidden'); document.body.style.overflow = ''; } });
 }
-
 document.querySelectorAll('.settings-menu-item').forEach(item => {
-  item.addEventListener('click', () => {
-    const target = item.dataset.target;
-    if (!target) return; sfx.click(); switchView(target);
-  });
+  item.addEventListener('click', () => { const target = item.dataset.target; if (!target) return; sfx.click(); switchView(target); });
 });
 $('settingsBtn').addEventListener('click', () => { if (settingsOpen) closeSettings(); else openSettings(); });
-$('settingsBackBtn').addEventListener('click', () => {
-  if (currentView === 'menu') closeSettings();
-  else { sfx.click(); switchView('menu'); }
-});
+$('settingsBackBtn').addEventListener('click', () => { if (currentView === 'menu') closeSettings(); else { sfx.click(); switchView('menu'); } });
 $('closeSettings').addEventListener('click', closeSettings);
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
@@ -701,14 +565,47 @@ document.addEventListener('keydown', (e) => {
     if (settingsOpen) { if (currentView === 'menu') closeSettings(); else switchView('menu'); }
   }
 });
-$('soundPrefItem').addEventListener('click', () => {
-  soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled);
-  updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); }
-});
+$('soundPrefItem').addEventListener('click', () => { soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled); updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); } });
 
-// FIND PRESET
+// ============================================================
+// FIND PRESET — MULTI-ATTEMPT (Direct + CORS Proxy)
+// ============================================================
 const presetForm = $('presetForm'); const presetBtn = $('presetBtn');
 const presetUrlInput = $('presetUrl'); const presetResult = $('presetResult');
+
+async function fetchPresetMultiAttempt(url) {
+  const apiUrl = `${PRESET_API}?url=${encodeURIComponent(url)}`;
+  const strategies = [
+    { label: 'Direct',    url: apiUrl },
+    { label: 'Proxy A',   url: `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}` },
+    { label: 'Proxy B',   url: `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(apiUrl)}` },
+  ];
+  const errors = [];
+
+  for (const s of strategies) {
+    try {
+      console.log(`[Preset] Try ${s.label}: ${s.url}`);
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), PRESET_TIMEOUT);
+      const res = await fetch(s.url, { signal: ctrl.signal, mode: 'cors', cache: 'no-store' });
+      clearTimeout(tid);
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      let json;
+      try { json = JSON.parse(text); } catch { throw new Error('Non-JSON response'); }
+      console.log(`[Preset] ${s.label} success`);
+      return json;
+    } catch (err) {
+      const msg = err.name === 'AbortError' ? `Timeout ${PRESET_TIMEOUT/1000}s` : (err.message || String(err));
+      errors.push(`${s.label}: ${msg}`);
+      console.warn(`[Preset] ${s.label} failed:`, msg);
+    }
+  }
+  const err = new Error('All attempts failed');
+  err.attempts = errors;
+  throw err;
+}
 
 presetForm.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -718,25 +615,43 @@ presetForm.addEventListener('submit', async (e) => {
   sfx.click(); initAudio();
   const original = presetBtn.innerHTML;
   presetBtn.disabled = true;
-  presetBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mencari...';
+  presetBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mencari... (bisa 30-90s)';
   presetResult.innerHTML = `
     <div class="preset-skeleton">
       <div class="preset-skel-card"><div class="preset-skel-thumb"></div><div class="preset-skel-body"><div class="preset-skel-line"></div><div class="preset-skel-line short"></div><div class="preset-skel-line short"></div></div></div>
       <div class="preset-skel-card"><div class="preset-skel-thumb"></div><div class="preset-skel-body"><div class="preset-skel-line"></div><div class="preset-skel-line short"></div></div></div>
     </div>`;
+
   try {
-    const res = await fetch(`${PRESET_API}?url=${encodeURIComponent(url)}`);
-    const json = await res.json();
-    if (!json.status || !json.found) { sfx.error(); renderPresetNotFound(json.message || 'Preset tidak ditemukan pada video/komentar ini.'); }
-    else { sfx.success(); renderPresetResult(json.result); }
-  } catch (err) { sfx.error(); renderPresetError('Gagal mengambil data. Periksa koneksi internet Anda.'); }
-  finally { presetBtn.disabled = false; presetBtn.innerHTML = original; }
+    const json = await fetchPresetMultiAttempt(url);
+    if (!json.status || !json.found) {
+      sfx.error();
+      renderPresetNotFound(json.message || 'Preset tidak ditemukan pada video/komentar ini.');
+    } else {
+      sfx.success();
+      renderPresetResult(json.result);
+    }
+  } catch (err) {
+    sfx.error();
+    const detail = (err.attempts || ['Unknown']).join('\n');
+    renderPresetError(
+      'Gagal Menghubungi Server',
+      `${detail}\n\nKemungkinan penyebab:\n• API sedang down/lambat\n• CORS block (karena file dibuka via file:// / content://)\n\nSolusi: buka file ini via hosting online (Netlify, Vercel, GitHub Pages) atau coba lagi nanti.`
+    );
+  } finally {
+    presetBtn.disabled = false;
+    presetBtn.innerHTML = original;
+  }
 });
 
 function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function fmtNum(n) { if (!n && n !== 0) return '0'; if (n >= 1_000_000) return (n/1_000_000).toFixed(1).replace('.0','') + 'M'; if (n >= 1_000) return (n/1_000).toFixed(1).replace('.0','') + 'K'; return String(n); }
-function renderPresetNotFound(msg) { presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">Preset Tidak Ditemukan</b><span style="color:rgba(255,255,255,0.6);">${escapeHtml(msg)}</span></div></div>`; }
-function renderPresetError(msg) { presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">Terjadi Kesalahan</b><span style="color:rgba(255,255,255,0.6);">${escapeHtml(msg)}</span></div></div>`; }
+function renderPresetNotFound(msg) {
+  presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">Preset Tidak Ditemukan</b><span style="color:rgba(255,255,255,0.6);">${escapeHtml(msg)}</span></div></div>`;
+}
+function renderPresetError(title, detail) {
+  presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">${escapeHtml(title)}</b><span style="color:rgba(255,255,255,0.6);">Sudah dicoba 3 cara (direct + 2 proxy).</span><div class="detail">${escapeHtml(detail)}</div></div></div>`;
+}
 
 function renderPresetResult(result) {
   const vid = result.video || {}; const user = result.user || {};
