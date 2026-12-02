@@ -153,7 +153,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 #presetResult{margin-top:4px;}
 .preset-empty{display:flex;align-items:flex-start;gap:10px;padding:14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:14px;font-size:11px;color:#fff;margin-top:12px;line-height:1.5;}
 .preset-empty i{color:#ef4444;font-size:14px;margin-top:1px;flex-shrink:0;}
-.preset-empty .detail{margin-top:6px;font-size:10px;color:rgba(255,255,255,0.45);white-space:pre-line;font-family:'Share Tech Mono',monospace;line-height:1.5;}
+.preset-empty .detail{margin-top:6px;font-size:10px;color:rgba(255,255,255,0.45);white-space:pre-line;font-family:'Share Tech Mono',monospace;line-height:1.5;word-break:break-word;}
 .preset-skeleton{margin-top:12px;display:flex;flex-direction:column;gap:10px;}
 .preset-skel-card{display:flex;gap:12px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:12px;}
 .preset-skel-thumb{width:64px;height:64px;border-radius:10px;background:linear-gradient(90deg,rgba(0,0,0,0.3),rgba(255,255,255,0.1),rgba(0,0,0,0.3));background-size:200% 100%;animation:shimmer 1.4s ease-in-out infinite;flex-shrink:0;}
@@ -314,7 +314,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
       <div class="privacy"><i class="fa-solid fa-lock" style="margin-right:4px;"></i>Data Anda diproses secara aman. Jangan bagikan tautan autentikasi kepada siapa pun.</div>
     </div>
 
-    <div class="footer">AM PREMIUM by Ryuu • v2.0</div>
+    <div class="footer">AM PREMIUM by Ryuu • v2.1</div>
   </main>
 </div>
 
@@ -358,7 +358,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
         <div class="section-head"><div class="section-icon"><i class="fa-solid fa-circle-info"></i></div><div><h3>Tentang</h3><p>Informasi aplikasi</p></div></div>
         <div class="about-info">
           <div class="about-row"><span>Aplikasi</span><span>AM PREMIUM</span></div>
-          <div class="about-row"><span>Versi</span><span>v2.0</span></div>
+          <div class="about-row"><span>Versi</span><span>v2.1</span></div>
           <div class="about-row"><span>Developer</span><span>@ryuutampan</span></div>
         </div>
       </div>
@@ -388,7 +388,8 @@ const WA_CHANNEL_URL = "https://whatsapp.com/channel/0029Vb9BlgJFHWq5WF6Z3y1u";
 const API_BASE = "https://api.zyvor.my.id/api/am";
 const PRESET_API = "https://api.zyvor.my.id/api/am/presetv2";
 const TIMEOUT = 20000;
-const PRESET_TIMEOUT = 45000; // 45 detik per attempt
+const PRESET_TIMEOUT = 180000;
+const PRESET_MAX_RETRY = 2;
 const $ = id => document.getElementById(id);
 let toastTimer, currentEmail = "", currentOrderId = "", presetUrls = [];
 
@@ -517,7 +518,6 @@ $('waCloseBtn').addEventListener('click', () => { sfx.click(); hideWaPopup(true)
 $('waSkipBtn').addEventListener('click', () => { sfx.click(); hideWaPopup(true); });
 $('waPopup').addEventListener('click', (e) => { if (e.target.id === 'waPopup') hideWaPopup(true); });
 
-// SETTINGS
 let settingsOpen = false; let currentView = 'menu';
 const VIEW_TITLES = { menu: 'Pengaturan', findpreset: 'Find Preset', prefs: 'Preferensi', about: 'Tentang' };
 function switchView(name, instant = false) {
@@ -568,7 +568,7 @@ document.addEventListener('keydown', (e) => {
 $('soundPrefItem').addEventListener('click', () => { soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled); updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); } });
 
 // ============================================================
-// FIND PRESET — MULTI-ATTEMPT (Direct + CORS Proxy)
+// FIND PRESET — MULTI-ATTEMPT + RETRY (sabar untuk API lemot)
 // ============================================================
 const presetForm = $('presetForm'); const presetBtn = $('presetBtn');
 const presetUrlInput = $('presetUrl'); const presetResult = $('presetResult');
@@ -576,35 +576,45 @@ const presetUrlInput = $('presetUrl'); const presetResult = $('presetResult');
 async function fetchPresetMultiAttempt(url) {
   const apiUrl = `${PRESET_API}?url=${encodeURIComponent(url)}`;
   const strategies = [
-    { label: 'Direct',    url: apiUrl },
-    { label: 'Proxy A',   url: `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}` },
-    { label: 'Proxy B',   url: `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(apiUrl)}` },
+    { label: 'Direct',  url: apiUrl },
+    { label: 'Proxy A', url: `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}` },
+    { label: 'Proxy B', url: `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(apiUrl)}` },
+    { label: 'Proxy C', url: `https://corsproxy.io/?${encodeURIComponent(apiUrl)}` }
   ];
   const errors = [];
 
   for (const s of strategies) {
-    try {
-      console.log(`[Preset] Try ${s.label}: ${s.url}`);
-      const ctrl = new AbortController();
-      const tid = setTimeout(() => ctrl.abort(), PRESET_TIMEOUT);
-      const res = await fetch(s.url, { signal: ctrl.signal, mode: 'cors', cache: 'no-store' });
-      clearTimeout(tid);
+    for (let attempt = 1; attempt <= PRESET_MAX_RETRY; attempt++) {
+      try {
+        console.log(`[Preset] ${s.label} attempt ${attempt}/${PRESET_MAX_RETRY}: ${s.url}`);
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), PRESET_TIMEOUT);
+        const res = await fetch(s.url, {
+          signal: ctrl.signal,
+          mode: 'cors',
+          cache: 'no-store',
+          headers: { 'Accept': 'application/json' }
+        });
+        clearTimeout(tid);
 
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
-      let json;
-      try { json = JSON.parse(text); } catch { throw new Error('Non-JSON response'); }
-      console.log(`[Preset] ${s.label} success`);
-      return json;
-    } catch (err) {
-      const msg = err.name === 'AbortError' ? `Timeout ${PRESET_TIMEOUT/1000}s` : (err.message || String(err));
-      errors.push(`${s.label}: ${msg}`);
-      console.warn(`[Preset] ${s.label} failed:`, msg);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        let json;
+        try { json = JSON.parse(text); } catch { throw new Error('Response bukan JSON'); }
+        console.log(`[Preset] ${s.label} ✅ success`);
+        return json;
+      } catch (err) {
+        const isTimeout = err.name === 'AbortError';
+        const msg = isTimeout ? `Timeout ${PRESET_TIMEOUT / 1000}s` : (err.message || String(err));
+        console.warn(`[Preset] ${s.label} attempt ${attempt} ❌ ${msg}`);
+        errors.push(`${s.label} #${attempt}: ${msg}`);
+        if (attempt < PRESET_MAX_RETRY) continue;
+      }
     }
   }
-  const err = new Error('All attempts failed');
-  err.attempts = errors;
-  throw err;
+  const e = new Error('All attempts failed');
+  e.attempts = errors;
+  throw e;
 }
 
 presetForm.addEventListener('submit', async (e) => {
@@ -615,7 +625,7 @@ presetForm.addEventListener('submit', async (e) => {
   sfx.click(); initAudio();
   const original = presetBtn.innerHTML;
   presetBtn.disabled = true;
-  presetBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mencari... (bisa 30-90s)';
+  presetBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mencari... (sabar, API lemot)';
   presetResult.innerHTML = `
     <div class="preset-skeleton">
       <div class="preset-skel-card"><div class="preset-skel-thumb"></div><div class="preset-skel-body"><div class="preset-skel-line"></div><div class="preset-skel-line short"></div><div class="preset-skel-line short"></div></div></div>
@@ -634,9 +644,14 @@ presetForm.addEventListener('submit', async (e) => {
   } catch (err) {
     sfx.error();
     const detail = (err.attempts || ['Unknown']).join('\n');
+    const isContentUri = location.protocol === 'content:' || location.protocol === 'file:';
+    let extra = '';
+    if (isContentUri) {
+      extra = `⚠️ File ini dibuka dari ${location.protocol}// (bukan hosting online).\nBrowser blokir akses API dari file lokal.\n\n`;
+    }
     renderPresetError(
       'Gagal Menghubungi Server',
-      `${detail}\n\nKemungkinan penyebab:\n• API sedang down/lambat\n• CORS block (karena file dibuka via file:// / content://)\n\nSolusi: buka file ini via hosting online (Netlify, Vercel, GitHub Pages) atau coba lagi nanti.`
+      `${extra}Sudah dicoba ${err.attempts ? err.attempts.length : 0}x (direct + proxy + retry).\n\nDetail:\n${detail}`
     );
   } finally {
     presetBtn.disabled = false;
@@ -650,7 +665,7 @@ function renderPresetNotFound(msg) {
   presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">Preset Tidak Ditemukan</b><span style="color:rgba(255,255,255,0.6);">${escapeHtml(msg)}</span></div></div>`;
 }
 function renderPresetError(title, detail) {
-  presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">${escapeHtml(title)}</b><span style="color:rgba(255,255,255,0.6);">Sudah dicoba 3 cara (direct + 2 proxy).</span><div class="detail">${escapeHtml(detail)}</div></div></div>`;
+  presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">${escapeHtml(title)}</b><div class="detail">${escapeHtml(detail)}</div></div></div>`;
 }
 
 function renderPresetResult(result) {
@@ -679,7 +694,6 @@ function renderPresetResult(result) {
   gsap.fromTo('.preset-link-item', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.06, delay: 0.1, ease: 'power2.out' });
 }
 
-// APP
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3000); }
 async function fetchDirect(url, ms = TIMEOUT) { const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), ms); try { const res = await fetch(url, { method:'GET', signal: ctrl.signal }); clearTimeout(t); return res; } catch(e) { clearTimeout(t); throw e; } }
 function openGmail() { window.open('https://mail.google.com/mail/u/0/#spam','_blank','noopener'); }
