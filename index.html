@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent!important;outline:none;user-select:none;-webkit-user-select:none;}
-:root{--text:#fff;--muted:rgba(255,255,255,0.6);--glass-bg:linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));--glass-border:rgba(255,255,255,0.15);--glass-highlight:rgba(255,255,255,0.4);--input-bg:rgba(0,0,0,0.3);--green:#4ade80;--orange:#FFB84D;--orange-deep:#FF9500;}
+:root{--text:#fff;--muted:rgba(255,255,255,0.6);--glass-bg:linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));--glass-border:rgba(255,255,255,0.15);--glass-highlight:rgba(255,255,255,0.4);--input-bg:rgba(0,0,0,0.3);--green:#4ade80;--orange:#FFB84D;--orange-deep:#FF9500;--red:#ef4444;}
 body{background-color:#050505;color:var(--text);font-family:Inter,sans-serif;min-height:100vh;overflow-x:hidden;}
 
 .shooting-star{position:fixed;width:2px;height:2px;background:#fff;border-radius:50%;box-shadow:0 0 10px 2px rgba(255,255,255,0.8);z-index:9998;pointer-events:none;opacity:0;}
@@ -39,13 +39,14 @@ body{background-color:#050505;color:var(--text);font-family:Inter,sans-serif;min
 #appWrapper{opacity:0;pointer-events:none;}
 header{max-width:440px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;opacity:0;}
 .brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,0.5);}
-.logo{width:34px;height:34px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(10px);color:#fff;border-radius:12px;display:grid;place-items:center;font-size:14px;box-shadow:inset 0 1px 1px var(--glass-highlight);}
+.logo{width:34px;height:34px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(10px);color:#fff;border-radius:12px;display:grid;place-items:center;font-size:14px;box-shadow:inset 0 1px 1px var(--glass-highlight);cursor:pointer;touch-action:manipulation;transition:transform .15s;}
+.logo:active{transform:scale(.92);}
 .header-right{display:flex;align-items:center;gap:10px;}
 .clock-box{text-align:right;font-family:'Share Tech Mono',monospace;}
 .clock-time{font-size:13px;color:#fff;font-weight:600;text-shadow:0 2px 5px rgba(0,0,0,0.5);}
 .clock-date{font-size:9px;color:var(--muted);text-transform:uppercase;}
 .sound-btn{width:34px;height:34px;border-radius:10px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(10px);color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:12px;box-shadow:inset 0 1px 1px var(--glass-highlight);}
-.sound-btn.muted{color:#ef4444;}
+.sound-btn.muted{color:var(--red);}
 
 .hamburger{width:34px;height:34px;border-radius:10px;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(10px);cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;box-shadow:inset 0 1px 1px var(--glass-highlight);transition:transform .25s ease;position:relative;z-index:9999;}
 .hamburger:active{transform:scale(.9);}
@@ -63,9 +64,17 @@ h1 span{color:var(--muted);font-size:20px;font-weight:500;}
 
 .card{background:var(--glass-bg);backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);border:1px solid var(--glass-border);border-radius:28px;padding:28px;box-shadow:0 20px 40px rgba(0,0,0,0.6),inset 0 1px 2px var(--glass-highlight),inset 0 -1px 2px rgba(0,0,0,0.3);opacity:0;position:relative;z-index:10;}
 .card-head{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.1);}
-.icon{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);display:grid;place-items:center;font-size:16px;color:#fff;box-shadow:inset 0 1px 1px var(--glass-highlight);}
+.icon{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);display:grid;place-items:center;font-size:16px;color:#fff;box-shadow:inset 0 1px 1px var(--glass-highlight);flex-shrink:0;}
 .card-head h2{font-size:16px;margin-bottom:2px;font-weight:600;}
 .card-head p{font-size:11px;color:var(--muted);}
+
+/* LIMIT BADGE */
+.limit-badge{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:100px;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;transition:all .3s;}
+.limit-badge i{font-size:10px;color:var(--green);}
+.limit-badge.low{color:var(--red);border-color:rgba(239,68,68,0.35);background:rgba(239,68,68,0.08);}
+.limit-badge.low i{color:var(--red);}
+.limit-badge.infinity{color:var(--orange);border-color:rgba(255,184,77,0.4);background:rgba(255,184,77,0.1);}
+.limit-badge.infinity i{color:var(--orange);animation:pulseDot 1.5s infinite;}
 
 .step{display:flex;gap:8px;margin-bottom:22px;}
 .step-item{height:4px;flex:1;background:rgba(255,255,255,0.1);border-radius:4px;transition:.4s;box-shadow:inset 0 1px 1px rgba(0,0,0,0.3);}
@@ -118,7 +127,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 
 .footer{text-align:center;font-size:11px;color:rgba(255,255,255,0.3);margin-top:30px;padding-bottom:20px;text-shadow:0 2px 5px rgba(0,0,0,0.8);}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:rgba(255,255,255,0.95);color:#000;padding:14px 22px;border-radius:16px;font-size:12px;font-weight:700;transition:.3s cubic-bezier(0.175,0.885,0.32,1.275);z-index:10001;width:max-content;max-width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.6);pointer-events:none;}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:rgba(255,255,255,0.95);color:#000;padding:14px 22px;border-radius:16px;font-size:12px;font-weight:700;transition:.3s cubic-bezier(0.175,0.885,0.32,1.275);z-index:10010;width:max-content;max-width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.6);pointer-events:none;}
 .toast.show{opacity:1;transform:translate(-50%,0);}
 
 #settingsPanel{position:fixed;inset:0;z-index:9997;background-color:#050505;background-image:linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.75) 100%),url('https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1632&auto=format&fit=crop');background-size:cover;background-position:center;background-repeat:no-repeat;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:78px 20px 40px 20px;}
@@ -152,7 +161,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .preset-form .action{padding:15px;font-size:13px;}
 #presetResult{margin-top:4px;}
 .preset-empty{display:flex;align-items:flex-start;gap:10px;padding:14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:14px;font-size:11px;color:#fff;margin-top:12px;line-height:1.5;}
-.preset-empty i{color:#ef4444;font-size:14px;margin-top:1px;flex-shrink:0;}
+.preset-empty i{color:var(--red);font-size:14px;margin-top:1px;flex-shrink:0;}
 .preset-empty .detail{margin-top:6px;font-size:10px;color:rgba(255,255,255,0.45);white-space:pre-line;font-family:'Share Tech Mono',monospace;line-height:1.5;word-break:break-word;}
 .preset-skeleton{margin-top:12px;display:flex;flex-direction:column;gap:10px;}
 .preset-skel-card{display:flex;gap:12px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:12px;}
@@ -204,6 +213,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .about-row span:first-child{color:var(--muted);}
 .about-row span:last-child{color:#fff;font-weight:600;}
 
+/* WA POPUP */
 #waPopup{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .35s ease;}
 #waPopup.show{opacity:1;pointer-events:auto;}
 #waPopup.hidden{display:none;}
@@ -221,6 +231,25 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .wa-btn:active{transform:scale(.96);}
 .wa-skip{width:100%;margin-top:10px;padding:12px;background:transparent;border:0;color:rgba(255,255,255,0.4);font-size:11px;cursor:pointer;font-family:inherit;font-weight:500;}
 .wa-skip:active{color:#fff;}
+
+/* LIMIT POPUP */
+#limitPopup{position:fixed;inset:0;z-index:10003;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s ease;}
+#limitPopup.show{opacity:1;pointer-events:auto;}
+#limitPopup.hidden{display:none;}
+.limit-card{position:relative;width:100%;max-width:340px;background:linear-gradient(180deg,rgba(30,20,15,0.99) 0%,rgba(18,12,10,0.99) 100%);border:1px solid rgba(255,150,50,0.25);border-radius:26px;padding:32px 22px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,0.75),inset 0 1px 1px rgba(255,200,120,0.15);transform:scale(0.9) translateY(20px);transition:transform .35s cubic-bezier(.16,1,.3,1);overflow:hidden;}
+#limitPopup.show .limit-card{transform:scale(1) translateY(0);}
+.limit-card::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,150,50,0.25) 0%,transparent 70%);pointer-events:none;filter:blur(20px);}
+.limit-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);cursor:pointer;display:grid;place-items:center;font-size:12px;transition:all .2s;z-index:2;}
+.limit-close:active{transform:scale(.9);background:rgba(255,255,255,0.12);}
+.limit-icon{position:relative;width:84px;height:84px;border-radius:26px;background:linear-gradient(180deg,#FF7B3D 0%,#D93B0F 100%);display:grid;place-items:center;font-size:38px;color:#fff;margin:0 auto 18px;box-shadow:0 15px 40px rgba(255,90,30,0.4),inset 0 1px 1px rgba(255,255,255,0.3);animation:limitPulse 2.5s ease-in-out infinite;}
+@keyframes limitPulse{0%,100%{box-shadow:0 15px 40px rgba(255,90,30,0.4),inset 0 1px 1px rgba(255,255,255,0.3);}50%{box-shadow:0 15px 50px rgba(255,90,30,0.65),0 0 0 8px rgba(255,90,30,0.1),inset 0 1px 1px rgba(255,255,255,0.3);}}
+.limit-title{font-size:19px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-0.3px;}
+.limit-desc{font-size:12px;color:rgba(255,255,255,0.7);line-height:1.6;margin-bottom:22px;padding:0 6px;}
+.limit-desc b{color:var(--orange);font-weight:800;}
+.limit-btn{width:100%;padding:15px;border-radius:16px;background:linear-gradient(180deg,#FF9C4D 0%,#D9620F 100%);border:1px solid rgba(255,255,255,0.15);color:#fff;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;box-shadow:0 10px 25px rgba(255,120,40,0.4),inset 0 1px 1px rgba(255,255,255,0.25);transition:transform .2s;}
+.limit-btn:active{transform:scale(.96);}
+.limit-skip{width:100%;margin-top:10px;padding:12px;background:transparent;border:0;color:rgba(255,255,255,0.45);font-size:11px;cursor:pointer;font-family:inherit;font-weight:500;}
+.limit-skip:active{color:#fff;}
 </style>
 </head>
 
@@ -248,7 +277,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 
 <div id="appWrapper">
   <header id="header">
-    <div class="brand"><div class="logo"><i class="fa-solid fa-bolt"></i></div>AM PREMIUM</div>
+    <div class="brand"><div class="logo" id="logoBtn"><i class="fa-solid fa-bolt"></i></div>AM PREMIUM</div>
     <div class="header-right">
       <div class="clock-box"><div class="clock-time" id="clockTime">00:00:00</div><div class="clock-date" id="clockDate">-</div></div>
       <button class="sound-btn" id="soundBtn"><i class="fa-solid fa-volume-high" id="soundIcon"></i></button>
@@ -267,7 +296,11 @@ input::placeholder{color:rgba(255,255,255,0.3);}
       <div class="step" id="progress"><div class="step-item active"></div><div class="step-item" id="step2"></div></div>
 
       <section id="sendScreen">
-        <div class="card-head"><div class="icon"><i class="fa-regular fa-paper-plane"></i></div><div><h2>Request Access Link</h2><p>Masukkan email terdaftar</p></div></div>
+        <div class="card-head">
+          <div class="icon"><i class="fa-regular fa-paper-plane"></i></div>
+          <div style="flex:1;"><h2>Request Access Link</h2><p>Masukkan email terdaftar</p></div>
+          <div class="limit-badge" id="limitBadge"><i class="fa-solid fa-bolt"></i><span id="limitText">5/5</span></div>
+        </div>
         <form id="sendForm">
           <div class="field"><label>Email Address</label><div class="input-box"><i class="fa-regular fa-envelope"></i><input type="email" id="email" placeholder="name@domain.com" required autocomplete="email"></div></div>
           <button class="action" id="sendBtn" type="submit">Kirim MagicLink <i class="fa-solid fa-arrow-right"></i></button>
@@ -314,7 +347,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
       <div class="privacy"><i class="fa-solid fa-lock" style="margin-right:4px;"></i>Data Anda diproses secara aman. Jangan bagikan tautan autentikasi kepada siapa pun.</div>
     </div>
 
-    <div class="footer">AM PREMIUM by Ryuu • v2.1</div>
+    <div class="footer">AM PREMIUM by Ryuu • v2.2</div>
   </main>
 </div>
 
@@ -324,20 +357,15 @@ input::placeholder{color:rgba(255,255,255,0.3);}
     <h2 id="settingsTitle">Pengaturan</h2>
     <button class="settings-close" id="closeSettings"><i class="fa-solid fa-xmark"></i></button>
   </div>
-
   <div class="settings-body">
     <div class="settings-view active" data-view="menu">
       <button class="settings-menu-item" data-target="findpreset"><div class="settings-menu-icon"><i class="fa-solid fa-magnifying-glass"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Find Preset</div><div class="settings-menu-desc">Cari preset Alight Motion dari link TikTok</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
       <button class="settings-menu-item" data-target="prefs"><div class="settings-menu-icon"><i class="fa-solid fa-sliders"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Preferensi</div><div class="settings-menu-desc">Pengaturan aplikasi</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
       <button class="settings-menu-item" data-target="about"><div class="settings-menu-icon"><i class="fa-solid fa-circle-info"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Tentang</div><div class="settings-menu-desc">Informasi aplikasi & versi</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
     </div>
-
     <div class="settings-view" data-view="findpreset">
       <div class="setting-section">
-        <div class="section-head">
-          <div class="section-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
-          <div><h3>Find Preset</h3><p>Cari preset Alight Motion dari link TikTok</p></div>
-        </div>
+        <div class="section-head"><div class="section-icon"><i class="fa-solid fa-magnifying-glass"></i></div><div><h3>Find Preset</h3><p>Cari preset Alight Motion dari link TikTok</p></div></div>
         <form class="preset-form" id="presetForm">
           <div class="input-box"><i class="fa-brands fa-tiktok"></i><input type="url" id="presetUrl" placeholder="https://vt.tiktok.com/..." required autocomplete="off"></div>
           <button class="action" id="presetBtn" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Cari Preset</button>
@@ -345,20 +373,18 @@ input::placeholder{color:rgba(255,255,255,0.3);}
         <div id="presetResult"></div>
       </div>
     </div>
-
     <div class="settings-view" data-view="prefs">
       <div class="setting-section">
         <div class="section-head"><div class="section-icon"><i class="fa-solid fa-sliders"></i></div><div><h3>Preferensi</h3><p>Pengaturan aplikasi</p></div></div>
         <div class="pref-item" id="soundPrefItem"><div><div class="pref-label">Suara Aplikasi</div><div class="pref-desc">Efek suara saat interaksi</div></div><div class="pref-toggle" id="soundToggle"></div></div>
       </div>
     </div>
-
     <div class="settings-view" data-view="about">
       <div class="setting-section">
         <div class="section-head"><div class="section-icon"><i class="fa-solid fa-circle-info"></i></div><div><h3>Tentang</h3><p>Informasi aplikasi</p></div></div>
         <div class="about-info">
           <div class="about-row"><span>Aplikasi</span><span>AM PREMIUM</span></div>
-          <div class="about-row"><span>Versi</span><span>v2.1</span></div>
+          <div class="about-row"><span>Versi</span><span>v2.2</span></div>
           <div class="about-row"><span>Developer</span><span>@ryuutampan</span></div>
         </div>
       </div>
@@ -374,6 +400,17 @@ input::placeholder{color:rgba(255,255,255,0.3);}
     <div class="wa-desc">Ikuti saluran <b>WhatsApp</b> ini untuk mendapatkan <b>informasi terbaru</b> seputar web ini, update fitur, dan pengumuman penting lainnya.</div>
     <button class="wa-btn" id="waFollowBtn"><i class="fa-brands fa-whatsapp"></i> Ikuti Saluran Sekarang</button>
     <button class="wa-skip" id="waSkipBtn">Nanti Saja</button>
+  </div>
+</div>
+
+<div id="limitPopup" class="hidden">
+  <div class="limit-card">
+    <button class="limit-close" id="limitCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+    <div class="limit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+    <div class="limit-title">Limit Habis</div>
+    <div class="limit-desc" id="limitDesc">Kuota verifikasi Anda telah habis. Silakan chat owner untuk membeli limit tambahan.</div>
+    <button class="limit-btn" id="limitChatBtn"><i class="fa-brands fa-telegram"></i> Chat Owner</button>
+    <button class="limit-skip" id="limitSkipBtn">Tutup</button>
   </div>
 </div>
 
@@ -393,6 +430,110 @@ const PRESET_MAX_RETRY = 2;
 const $ = id => document.getElementById(id);
 let toastTimer, currentEmail = "", currentOrderId = "", presetUrls = [];
 
+// ============ LIMIT SYSTEM ============
+const LIMIT_KEY = 'verifyLimit';
+const INFINITY_KEY = 'infinityMode';
+const DEFAULT_LIMIT = 5;
+let sessionCharged = false;
+
+function getLimit() {
+  const v = localStorage.getItem(LIMIT_KEY);
+  if (v === null) { localStorage.setItem(LIMIT_KEY, DEFAULT_LIMIT); return DEFAULT_LIMIT; }
+  return Math.max(0, parseInt(v) || 0);
+}
+function setLimit(n) {
+  localStorage.setItem(LIMIT_KEY, n);
+  updateLimitUI();
+}
+function isInfinity() {
+  return localStorage.getItem(INFINITY_KEY) === 'true';
+}
+function setIsInfinity(v) {
+  localStorage.setItem(INFINITY_KEY, v ? 'true' : 'false');
+  updateLimitUI();
+}
+function updateLimitUI() {
+  const badge = $('limitBadge');
+  const text = $('limitText');
+  if (!badge || !text) return;
+  if (isInfinity()) {
+    text.textContent = '∞ Unlimited';
+    badge.classList.add('infinity');
+    badge.classList.remove('low');
+  } else {
+    const n = getLimit();
+    text.textContent = `${n}/${DEFAULT_LIMIT}`;
+    badge.classList.toggle('low', n === 0);
+    badge.classList.remove('infinity');
+  }
+}
+
+// ============ LIMIT POPUP ============
+function showLimitPopup() {
+  const popup = $('limitPopup');
+  // Kalau popup sudah terbuka, pulse card biar keliatan "muncul ulang"
+  if (popup.classList.contains('show')) {
+    const card = popup.querySelector('.limit-card');
+    if (card) gsap.fromTo(card, { scale: 1 }, { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1, ease: 'power2.inOut' });
+    return;
+  }
+  const n = getLimit();
+  $('limitDesc').innerHTML = `Kuota verifikasi Anda telah habis (<b>${n}/${DEFAULT_LIMIT}</b>). Silakan chat owner untuk membeli limit tambahan.`;
+  popup.classList.remove('hidden');
+  void popup.offsetWidth;
+  popup.classList.add('show');
+  sfx.error();
+}
+function hideLimitPopup() {
+  const popup = $('limitPopup');
+  popup.classList.remove('show');
+  setTimeout(() => { popup.classList.add('hidden'); }, 400);
+}
+
+$('limitChatBtn').addEventListener('click', () => {
+  sfx.click();
+  window.open(SUPPORT_URL, '_blank', 'noopener');
+});
+$('limitCloseBtn').addEventListener('click', () => { sfx.click(); hideLimitPopup(); });
+$('limitSkipBtn').addEventListener('click', () => { sfx.click(); hideLimitPopup(); });
+$('limitPopup').addEventListener('click', (e) => {
+  if (e.target.id === 'limitPopup') hideLimitPopup();
+});
+
+// ============ LONG PRESS LOGO → TOGGLE INFINITY ============
+let logoTimer = null;
+const logoBtn = $('logoBtn');
+
+function startLogoPress(e) {
+  e.preventDefault();
+  if (logoTimer) clearTimeout(logoTimer);
+  logoTimer = setTimeout(() => {
+    logoTimer = null;
+    const newMode = !isInfinity();
+    setIsInfinity(newMode);
+    initAudio();
+    if (newMode) {
+      sfx.success();
+      toast('👑 Infinity Mode ON — Limit tidak akan berkurang');
+      triggerStarBurst();
+      fireConfetti();
+    } else {
+      sfx.click();
+      toast('Infinity Mode OFF');
+    }
+    if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+  }, 2000);
+}
+function cancelLogoPress() {
+  if (logoTimer) { clearTimeout(logoTimer); logoTimer = null; }
+}
+logoBtn.addEventListener('pointerdown', startLogoPress);
+logoBtn.addEventListener('pointerup', cancelLogoPress);
+logoBtn.addEventListener('pointerleave', cancelLogoPress);
+logoBtn.addEventListener('pointercancel', cancelLogoPress);
+logoBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+// ============ GENERATE ORDER ID ============
 function generateOrderID() {
   const r = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
   return `RYU.${r(1000,9999)}.${r(1000,9999)}.${r(1000,9999)}.${r(10000,99999)}`;
@@ -400,6 +541,7 @@ function generateOrderID() {
 function copyOrderId() { if(!currentOrderId) return; navigator.clipboard.writeText(currentOrderId).then(() => { sfx.click(); toast('Order ID disalin!'); }).catch(() => toast('Gagal menyalin.')); }
 function copyPresetUrl(url) { if(!url) return; navigator.clipboard.writeText(url).then(() => { sfx.click(); toast('Link preset disalin!'); }).catch(() => toast('Gagal menyalin.')); }
 
+// ============ AUDIO ============
 let audioCtx = null;
 let soundEnabled = localStorage.getItem('soundEnabled') !== 'false';
 function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
@@ -427,6 +569,7 @@ updateSoundUI();
 $('soundBtn').addEventListener('click', () => { soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled); updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); } });
 document.addEventListener('pointerdown', initAudio, { once: true });
 
+// ============ BINTANG & CONFETTI ============
 function createStar(isBurst = false) {
   const star = document.createElement('div'); star.classList.add('shooting-star');
   let startX, startY;
@@ -440,7 +583,6 @@ function createStar(isBurst = false) {
 }
 setInterval(() => createStar(false), 1500);
 function triggerStarBurst() { for(let i=0; i<25; i++) setTimeout(() => createStar(true), i * 80); }
-
 function fireConfetti() {
   var duration = 3 * 1000; var animationEnd = Date.now() + duration;
   var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
@@ -498,6 +640,7 @@ window.addEventListener('pointermove', (e) => { if (!isDraggingOnboard) return; 
 window.addEventListener('pointerup', () => { if (!isDraggingOnboard) return; isDraggingOnboard = false; const deltaX = dragCurrentX - dragStartX; if (deltaX < -50) goToSlide(currentSlide + 1); else if (deltaX > 50) goToSlide(currentSlide - 1); else goToSlide(currentSlide); });
 
 function startMainAnimations() {
+  updateLimitUI();
   const tl = gsap.timeline();
   tl.to("#appWrapper", { opacity: 1, pointerEvents: "auto", duration: 0.1 })
     .to("#header", { opacity: 1, y: 0, duration: 0.8, startAt: { y: -20 }, ease: "power3.out" })
@@ -561,6 +704,7 @@ $('settingsBackBtn').addEventListener('click', () => { if (currentView === 'menu
 $('closeSettings').addEventListener('click', closeSettings);
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    if ($('limitPopup').classList.contains('show')) { hideLimitPopup(); return; }
     if ($('waPopup').classList.contains('show')) { hideWaPopup(true); return; }
     if (settingsOpen) { if (currentView === 'menu') closeSettings(); else switchView('menu'); }
   }
@@ -568,7 +712,7 @@ document.addEventListener('keydown', (e) => {
 $('soundPrefItem').addEventListener('click', () => { soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled); updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); } });
 
 // ============================================================
-// FIND PRESET — MULTI-ATTEMPT + RETRY (sabar untuk API lemot)
+// FIND PRESET — MULTI-ATTEMPT + RETRY
 // ============================================================
 const presetForm = $('presetForm'); const presetBtn = $('presetBtn');
 const presetUrlInput = $('presetUrl'); const presetResult = $('presetResult');
@@ -582,31 +726,22 @@ async function fetchPresetMultiAttempt(url) {
     { label: 'Proxy C', url: `https://corsproxy.io/?${encodeURIComponent(apiUrl)}` }
   ];
   const errors = [];
-
   for (const s of strategies) {
     for (let attempt = 1; attempt <= PRESET_MAX_RETRY; attempt++) {
       try {
-        console.log(`[Preset] ${s.label} attempt ${attempt}/${PRESET_MAX_RETRY}: ${s.url}`);
+        console.log(`[Preset] ${s.label} attempt ${attempt}/${PRESET_MAX_RETRY}`);
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), PRESET_TIMEOUT);
-        const res = await fetch(s.url, {
-          signal: ctrl.signal,
-          mode: 'cors',
-          cache: 'no-store',
-          headers: { 'Accept': 'application/json' }
-        });
+        const res = await fetch(s.url, { signal: ctrl.signal, mode: 'cors', cache: 'no-store', headers: { 'Accept': 'application/json' } });
         clearTimeout(tid);
-
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const text = await res.text();
         let json;
         try { json = JSON.parse(text); } catch { throw new Error('Response bukan JSON'); }
-        console.log(`[Preset] ${s.label} ✅ success`);
         return json;
       } catch (err) {
         const isTimeout = err.name === 'AbortError';
         const msg = isTimeout ? `Timeout ${PRESET_TIMEOUT / 1000}s` : (err.message || String(err));
-        console.warn(`[Preset] ${s.label} attempt ${attempt} ❌ ${msg}`);
         errors.push(`${s.label} #${attempt}: ${msg}`);
         if (attempt < PRESET_MAX_RETRY) continue;
       }
@@ -631,28 +766,14 @@ presetForm.addEventListener('submit', async (e) => {
       <div class="preset-skel-card"><div class="preset-skel-thumb"></div><div class="preset-skel-body"><div class="preset-skel-line"></div><div class="preset-skel-line short"></div><div class="preset-skel-line short"></div></div></div>
       <div class="preset-skel-card"><div class="preset-skel-thumb"></div><div class="preset-skel-body"><div class="preset-skel-line"></div><div class="preset-skel-line short"></div></div></div>
     </div>`;
-
   try {
     const json = await fetchPresetMultiAttempt(url);
-    if (!json.status || !json.found) {
-      sfx.error();
-      renderPresetNotFound(json.message || 'Preset tidak ditemukan pada video/komentar ini.');
-    } else {
-      sfx.success();
-      renderPresetResult(json.result);
-    }
+    if (!json.status || !json.found) { sfx.error(); renderPresetNotFound(json.message || 'Preset tidak ditemukan pada video/komentar ini.'); }
+    else { sfx.success(); renderPresetResult(json.result); }
   } catch (err) {
     sfx.error();
     const detail = (err.attempts || ['Unknown']).join('\n');
-    const isContentUri = location.protocol === 'content:' || location.protocol === 'file:';
-    let extra = '';
-    if (isContentUri) {
-      extra = `⚠️ File ini dibuka dari ${location.protocol}// (bukan hosting online).\nBrowser blokir akses API dari file lokal.\n\n`;
-    }
-    renderPresetError(
-      'Gagal Menghubungi Server',
-      `${extra}Sudah dicoba ${err.attempts ? err.attempts.length : 0}x (direct + proxy + retry).\n\nDetail:\n${detail}`
-    );
+    renderPresetError('Gagal Menghubungi Server', `Sudah dicoba ${err.attempts ? err.attempts.length : 0}x.\n\nDetail:\n${detail}`);
   } finally {
     presetBtn.disabled = false;
     presetBtn.innerHTML = original;
@@ -661,12 +782,8 @@ presetForm.addEventListener('submit', async (e) => {
 
 function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function fmtNum(n) { if (!n && n !== 0) return '0'; if (n >= 1_000_000) return (n/1_000_000).toFixed(1).replace('.0','') + 'M'; if (n >= 1_000) return (n/1_000).toFixed(1).replace('.0','') + 'K'; return String(n); }
-function renderPresetNotFound(msg) {
-  presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">Preset Tidak Ditemukan</b><span style="color:rgba(255,255,255,0.6);">${escapeHtml(msg)}</span></div></div>`;
-}
-function renderPresetError(title, detail) {
-  presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">${escapeHtml(title)}</b><div class="detail">${escapeHtml(detail)}</div></div></div>`;
-}
+function renderPresetNotFound(msg) { presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">Preset Tidak Ditemukan</b><span style="color:rgba(255,255,255,0.6);">${escapeHtml(msg)}</span></div></div>`; }
+function renderPresetError(title, detail) { presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">${escapeHtml(title)}</b><div class="detail">${escapeHtml(detail)}</div></div></div>`; }
 
 function renderPresetResult(result) {
   const vid = result.video || {}; const user = result.user || {};
@@ -694,6 +811,7 @@ function renderPresetResult(result) {
   gsap.fromTo('.preset-link-item', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.06, delay: 0.1, ease: 'power2.out' });
 }
 
+// ============ APP LOGIC ============
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3000); }
 async function fetchDirect(url, ms = TIMEOUT) { const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), ms); try { const res = await fetch(url, { method:'GET', signal: ctrl.signal }); clearTimeout(t); return res; } catch(e) { clearTimeout(t); throw e; } }
 function openGmail() { window.open('https://mail.google.com/mail/u/0/#spam','_blank','noopener'); }
@@ -711,18 +829,72 @@ function showPremium(data) {
     gsap.fromTo("#premiumInfo .row", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.1, delay: 0.8 });
   });
 }
-$('resetBtn').onclick = () => { sfx.click(); $('infoEmail').textContent = '-'; $('infoOrder').innerHTML = '- <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()"></i>'; $('infoExpiry').textContent = 'Sesuai Aplikasi'; currentOrderId = ""; currentEmail = ""; $('email').value = ""; $('verifyEmail').value = ""; $('verifyLink').value = ""; $('progress').classList.remove('hidden'); $('step2').classList.remove('active'); animateScreenOut($('premiumScreen'), () => { animateScreenIn($('sendScreen')); $('sysInfo').style.display = 'block'; gsap.to("#sysInfo", { opacity: 1, y: 0, duration: 0.4 }); }); };
+$('resetBtn').onclick = () => {
+  sfx.click();
+  sessionCharged = false;
+  $('infoEmail').textContent = '-';
+  $('infoOrder').innerHTML = '- <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()"></i>';
+  $('infoExpiry').textContent = 'Sesuai Aplikasi';
+  currentOrderId = ""; currentEmail = "";
+  $('email').value = ""; $('verifyEmail').value = ""; $('verifyLink').value = "";
+  $('progress').classList.remove('hidden'); $('step2').classList.remove('active');
+  animateScreenOut($('premiumScreen'), () => { animateScreenIn($('sendScreen')); $('sysInfo').style.display = 'block'; gsap.to("#sysInfo", { opacity: 1, y: 0, duration: 0.4 }); });
+};
 $('backBtn').onclick = () => { sfx.click(); showSend(); };
-$('skipBtn').onclick = () => { sfx.click(); showVerification(null); };
+
+// SKIP BUTTON — cek limit
+$('skipBtn').onclick = () => {
+  if (!isInfinity() && getLimit() <= 0) {
+    showLimitPopup();
+    return;
+  }
+  sfx.click();
+  if (!isInfinity() && !sessionCharged) {
+    setLimit(getLimit() - 1);
+    sessionCharged = true;
+  }
+  showVerification(null);
+};
+
 document.querySelectorAll('input').forEach(input => { input.addEventListener('focus', () => { setTimeout(() => input.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300); }); });
 
+// SEND FORM — cek limit + decrement on success
 $('sendForm').addEventListener('submit', async e => {
-  e.preventDefault(); const email = $('email').value.trim(); if(!email) return;
-  sfx.click(); const btn = $('sendBtn'); const original = 'Kirim MagicLink <i class="fa-solid fa-arrow-right"></i>';
+  e.preventDefault();
+  const email = $('email').value.trim();
+  if (!email) return;
+
+  if (!isInfinity() && getLimit() <= 0) {
+    showLimitPopup();
+    return;
+  }
+
+  sfx.click();
+  const btn = $('sendBtn');
+  const original = 'Kirim MagicLink <i class="fa-solid fa-arrow-right"></i>';
   btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses...';
-  try { const url = `${API_BASE}/sendv2?email=${encodeURIComponent(email)}`; const res = await fetchDirect(url); const json = await res.json(); if(json.status !== true){ sfx.error(); toast(json.message || 'Gagal.'); return; } currentEmail = email; $('successMail').classList.remove('hidden'); showVerification(email); }
-  catch(err) { if(err instanceof TypeError) { if(!navigator.onLine) { sfx.error(); toast('Tidak ada koneksi internet!'); return; } currentEmail = email; $('successMail').classList.remove('hidden'); showVerification(email); } else { sfx.error(); toast('Koneksi gagal. Coba lagi.'); } }
-  finally { btn.disabled = false; btn.innerHTML = original; }
+
+  try {
+    const url = `${API_BASE}/sendv2?email=${encodeURIComponent(email)}`;
+    const res = await fetchDirect(url);
+    const json = await res.json();
+    if (json.status !== true) { sfx.error(); toast(json.message || 'Gagal.'); return; }
+    currentEmail = email;
+    if (!isInfinity() && !sessionCharged) { setLimit(getLimit() - 1); sessionCharged = true; }
+    $('successMail').classList.remove('hidden');
+    showVerification(email);
+  } catch (err) {
+    if (err instanceof TypeError) {
+      if (!navigator.onLine) { sfx.error(); toast('Tidak ada koneksi internet!'); return; }
+      currentEmail = email;
+      if (!isInfinity() && !sessionCharged) { setLimit(getLimit() - 1); sessionCharged = true; }
+      $('successMail').classList.remove('hidden');
+      showVerification(email);
+    } else { sfx.error(); toast('Koneksi gagal. Coba lagi.'); }
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = original;
+  }
 });
 
 $('verifyForm').addEventListener('submit', async e => {
@@ -738,6 +910,9 @@ $('verifyForm').addEventListener('submit', async e => {
 });
 
 $('supportBtn').onclick = () => { sfx.click(); window.open(SUPPORT_URL, '_blank', 'noopener'); };
+
+// Init limit display on load
+updateLimitUI();
 </script>
 </body>
 </html>
