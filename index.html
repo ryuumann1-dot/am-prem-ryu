@@ -69,7 +69,7 @@ h1 span{color:var(--muted);font-size:20px;font-weight:500;}
 .card-head p{font-size:11px;color:var(--muted);}
 
 /* LIMIT BADGE */
-.limit-badge{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:100px;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;transition:all .3s;}
+.limit-badge{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:100px;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;transition:all .3s;cursor:pointer;}
 .limit-badge i{font-size:10px;color:var(--green);}
 .limit-badge.low{color:var(--red);border-color:rgba(239,68,68,0.35);background:rgba(239,68,68,0.08);}
 .limit-badge.low i{color:var(--red);}
@@ -148,6 +148,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .settings-menu-title{font-size:14px;font-weight:700;margin-bottom:3px;}
 .settings-menu-desc{font-size:11px;color:var(--muted);line-height:1.4;}
 .settings-menu-arrow{font-size:11px;color:var(--muted);flex-shrink:0;}
+.settings-menu-badge{font-size:9px;font-weight:800;padding:3px 7px;background:var(--orange);color:#000;border-radius:100px;margin-left:auto;margin-right:6px;min-width:22px;text-align:center;}
 
 .setting-section{background:rgba(15,15,18,0.72);border:1px solid rgba(255,255,255,0.12);border-radius:22px;padding:20px;box-shadow:0 12px 36px rgba(0,0,0,0.55),inset 0 1px 1px rgba(255,255,255,0.12);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);margin-bottom:14px;}
 .setting-section:last-child{margin-bottom:0;}
@@ -155,6 +156,22 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .section-icon{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-size:15px;color:#fff;box-shadow:inset 0 1px 1px var(--glass-highlight);flex-shrink:0;}
 .section-head h3{font-size:14px;font-weight:700;margin-bottom:3px;}
 .section-head p{font-size:11px;color:var(--muted);}
+
+/* HISTORY */
+.history-empty{text-align:center;padding:40px 20px;}
+.history-empty i{font-size:42px;color:var(--muted);margin-bottom:14px;display:block;opacity:0.4;}
+.history-empty p{font-size:12px;color:var(--muted);line-height:1.6;}
+.history-list{display:flex;flex-direction:column;gap:10px;}
+.history-card{background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px;position:relative;animation:presetSlideUp .4s cubic-bezier(.16,1,.3,1);}
+.history-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+.history-icon{width:36px;height:36px;border-radius:10px;background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.3);display:grid;place-items:center;color:var(--green);font-size:14px;flex-shrink:0;}
+.history-info{flex:1;min-width:0;}
+.history-email{font-size:12px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px;}
+.history-order{font-family:'Share Tech Mono',monospace;font-size:9.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.history-meta{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px dashed rgba(255,255,255,0.08);font-size:9.5px;color:var(--muted);}
+.history-status{padding:2px 8px;background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.25);color:var(--green);border-radius:100px;font-weight:700;font-size:9px;}
+.history-clear-btn{width:100%;margin-top:12px;padding:12px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:12px;color:var(--red);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.history-clear-btn:active{transform:scale(.97);background:rgba(239,68,68,0.15);}
 
 .preset-form{display:flex;flex-direction:column;gap:10px;}
 .preset-form .input-box input{padding:15px 16px 15px 44px;}
@@ -213,7 +230,6 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .about-row span:first-child{color:var(--muted);}
 .about-row span:last-child{color:#fff;font-weight:600;}
 
-/* WA POPUP */
 #waPopup{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .35s ease;}
 #waPopup.show{opacity:1;pointer-events:auto;}
 #waPopup.hidden{display:none;}
@@ -232,7 +248,6 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .wa-skip{width:100%;margin-top:10px;padding:12px;background:transparent;border:0;color:rgba(255,255,255,0.4);font-size:11px;cursor:pointer;font-family:inherit;font-weight:500;}
 .wa-skip:active{color:#fff;}
 
-/* LIMIT POPUP */
 #limitPopup{position:fixed;inset:0;z-index:10003;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s ease;}
 #limitPopup.show{opacity:1;pointer-events:auto;}
 #limitPopup.hidden{display:none;}
@@ -299,7 +314,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
         <div class="card-head">
           <div class="icon"><i class="fa-regular fa-paper-plane"></i></div>
           <div style="flex:1;"><h2>Request Access Link</h2><p>Masukkan email terdaftar</p></div>
-          <div class="limit-badge" id="limitBadge"><i class="fa-solid fa-bolt"></i><span id="limitText">5/5</span></div>
+          <div class="limit-badge" id="limitBadge" title="Sisa limit Anda"><i class="fa-solid fa-bolt"></i><span id="limitText">5/5</span></div>
         </div>
         <form id="sendForm">
           <div class="field"><label>Email Address</label><div class="input-box"><i class="fa-regular fa-envelope"></i><input type="email" id="email" placeholder="name@domain.com" required autocomplete="email"></div></div>
@@ -347,7 +362,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
       <div class="privacy"><i class="fa-solid fa-lock" style="margin-right:4px;"></i>Data Anda diproses secara aman. Jangan bagikan tautan autentikasi kepada siapa pun.</div>
     </div>
 
-    <div class="footer">AM PREMIUM by Ryuu • v2.2</div>
+    <div class="footer">AM PREMIUM by Ryuu • v2.3</div>
   </main>
 </div>
 
@@ -359,10 +374,19 @@ input::placeholder{color:rgba(255,255,255,0.3);}
   </div>
   <div class="settings-body">
     <div class="settings-view active" data-view="menu">
+      <button class="settings-menu-item" data-target="history"><div class="settings-menu-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Riwayat</div><div class="settings-menu-desc">Daftar verifikasi yang pernah dilakukan</div></div><span class="settings-menu-badge" id="historyCountBadge">0</span><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
       <button class="settings-menu-item" data-target="findpreset"><div class="settings-menu-icon"><i class="fa-solid fa-magnifying-glass"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Find Preset</div><div class="settings-menu-desc">Cari preset Alight Motion dari link TikTok</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
       <button class="settings-menu-item" data-target="prefs"><div class="settings-menu-icon"><i class="fa-solid fa-sliders"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Preferensi</div><div class="settings-menu-desc">Pengaturan aplikasi</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
       <button class="settings-menu-item" data-target="about"><div class="settings-menu-icon"><i class="fa-solid fa-circle-info"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Tentang</div><div class="settings-menu-desc">Informasi aplikasi & versi</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
     </div>
+
+    <div class="settings-view" data-view="history">
+      <div class="setting-section">
+        <div class="section-head"><div class="section-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div><h3>Riwayat Verifikasi</h3><p id="historySubtitle">Belum ada riwayat</p></div></div>
+        <div id="historyListContainer"></div>
+      </div>
+    </div>
+
     <div class="settings-view" data-view="findpreset">
       <div class="setting-section">
         <div class="section-head"><div class="section-icon"><i class="fa-solid fa-magnifying-glass"></i></div><div><h3>Find Preset</h3><p>Cari preset Alight Motion dari link TikTok</p></div></div>
@@ -373,18 +397,20 @@ input::placeholder{color:rgba(255,255,255,0.3);}
         <div id="presetResult"></div>
       </div>
     </div>
+
     <div class="settings-view" data-view="prefs">
       <div class="setting-section">
         <div class="section-head"><div class="section-icon"><i class="fa-solid fa-sliders"></i></div><div><h3>Preferensi</h3><p>Pengaturan aplikasi</p></div></div>
         <div class="pref-item" id="soundPrefItem"><div><div class="pref-label">Suara Aplikasi</div><div class="pref-desc">Efek suara saat interaksi</div></div><div class="pref-toggle" id="soundToggle"></div></div>
       </div>
     </div>
+
     <div class="settings-view" data-view="about">
       <div class="setting-section">
         <div class="section-head"><div class="section-icon"><i class="fa-solid fa-circle-info"></i></div><div><h3>Tentang</h3><p>Informasi aplikasi</p></div></div>
         <div class="about-info">
           <div class="about-row"><span>Aplikasi</span><span>AM PREMIUM</span></div>
-          <div class="about-row"><span>Versi</span><span>v2.2</span></div>
+          <div class="about-row"><span>Versi</span><span>v2.3</span></div>
           <div class="about-row"><span>Developer</span><span>@ryuutampan</span></div>
         </div>
       </div>
@@ -430,13 +456,27 @@ const PRESET_MAX_RETRY = 2;
 const $ = id => document.getElementById(id);
 let toastTimer, currentEmail = "", currentOrderId = "", presetUrls = [];
 
-// ============ LIMIT SYSTEM ============
+// ============ LIMIT SYSTEM (RESET 24 JAM) ============
 const LIMIT_KEY = 'verifyLimit';
+const LIMIT_RESET_KEY = 'verifyLimitResetAt';
 const INFINITY_KEY = 'infinityMode';
 const DEFAULT_LIMIT = 5;
+const LIMIT_INTERVAL = 24 * 60 * 60 * 1000; // 24 jam
 let sessionCharged = false;
 
+function checkLimitReset() {
+  const resetAt = parseInt(localStorage.getItem(LIMIT_RESET_KEY) || '0');
+  const now = Date.now();
+  if (!resetAt || now >= resetAt) {
+    // Waktu reset sudah lewat → reset ke default
+    localStorage.setItem(LIMIT_KEY, DEFAULT_LIMIT);
+    localStorage.setItem(LIMIT_RESET_KEY, now + LIMIT_INTERVAL);
+    return true;
+  }
+  return false;
+}
 function getLimit() {
+  checkLimitReset();
   const v = localStorage.getItem(LIMIT_KEY);
   if (v === null) { localStorage.setItem(LIMIT_KEY, DEFAULT_LIMIT); return DEFAULT_LIMIT; }
   return Math.max(0, parseInt(v) || 0);
@@ -445,12 +485,17 @@ function setLimit(n) {
   localStorage.setItem(LIMIT_KEY, n);
   updateLimitUI();
 }
-function isInfinity() {
-  return localStorage.getItem(INFINITY_KEY) === 'true';
+function isInfinity() { return localStorage.getItem(INFINITY_KEY) === 'true'; }
+function setIsInfinity(v) { localStorage.setItem(INFINITY_KEY, v ? 'true' : 'false'); updateLimitUI(); }
+function getResetTimeLeft() {
+  const resetAt = parseInt(localStorage.getItem(LIMIT_RESET_KEY) || '0');
+  if (!resetAt) return 0;
+  return Math.max(0, resetAt - Date.now());
 }
-function setIsInfinity(v) {
-  localStorage.setItem(INFINITY_KEY, v ? 'true' : 'false');
-  updateLimitUI();
+function formatTimeLeft(ms) {
+  const h = Math.floor(ms / (60*60*1000));
+  const m = Math.floor((ms % (60*60*1000)) / (60*1000));
+  return `${h}j ${m}m`;
 }
 function updateLimitUI() {
   const badge = $('limitBadge');
@@ -460,50 +505,111 @@ function updateLimitUI() {
     text.textContent = '∞ Unlimited';
     badge.classList.add('infinity');
     badge.classList.remove('low');
+    badge.title = 'Infinity Mode aktif';
   } else {
     const n = getLimit();
     text.textContent = `${n}/${DEFAULT_LIMIT}`;
     badge.classList.toggle('low', n === 0);
     badge.classList.remove('infinity');
+    const t = getResetTimeLeft();
+    badge.title = t > 0 ? `Reset dalam ${formatTimeLeft(t)}` : 'Limit penuh';
   }
 }
 
-// ============ LIMIT POPUP ============
-function showLimitPopup() {
-  const popup = $('limitPopup');
-  // Kalau popup sudah terbuka, pulse card biar keliatan "muncul ulang"
-  if (popup.classList.contains('show')) {
-    const card = popup.querySelector('.limit-card');
-    if (card) gsap.fromTo(card, { scale: 1 }, { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1, ease: 'power2.inOut' });
+// ============ HISTORY SYSTEM ============
+const HISTORY_KEY = 'verifyHistory';
+const HISTORY_MAX = 50;
+
+function getHistory() {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return [];
+    return arr;
+  } catch { return []; }
+}
+function saveHistoryEntry(entry) {
+  const list = getHistory();
+  list.unshift(entry);
+  if (list.length > HISTORY_MAX) list.length = HISTORY_MAX;
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+  updateHistoryBadge();
+}
+function clearHistory() {
+  localStorage.removeItem(HISTORY_KEY);
+  updateHistoryBadge();
+  renderHistory();
+}
+function updateHistoryBadge() {
+  const badge = $('historyCountBadge');
+  if (!badge) return;
+  const count = getHistory().length;
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'inline-block' : 'none';
+}
+function formatDate(ts) {
+  const d = new Date(ts);
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const yyyy = d.getFullYear();
+  const hh = String(d.getHours()).padStart(2, '0');
+  const min = String(d.getMinutes()).padStart(2, '0');
+  return `${dd}/${mm}/${yyyy} • ${hh}:${min}`;
+}
+function renderHistory() {
+  const container = $('historyListContainer');
+  const subtitle = $('historySubtitle');
+  if (!container) return;
+  const list = getHistory();
+
+  if (list.length === 0) {
+    subtitle.textContent = 'Belum ada riwayat';
+    container.innerHTML = `
+      <div class="history-empty">
+        <i class="fa-solid fa-inbox"></i>
+        <p>Belum ada riwayat verifikasi.<br>Riwayat akan muncul setelah Anda berhasil verifikasi.</p>
+      </div>
+    `;
     return;
   }
-  const n = getLimit();
-  $('limitDesc').innerHTML = `Kuota verifikasi Anda telah habis (<b>${n}/${DEFAULT_LIMIT}</b>). Silakan chat owner untuk membeli limit tambahan.`;
-  popup.classList.remove('hidden');
-  void popup.offsetWidth;
-  popup.classList.add('show');
-  sfx.error();
-}
-function hideLimitPopup() {
-  const popup = $('limitPopup');
-  popup.classList.remove('show');
-  setTimeout(() => { popup.classList.add('hidden'); }, 400);
+
+  subtitle.textContent = `${list.length} verifikasi tercatat`;
+  const itemsHTML = list.map(item => `
+    <div class="history-card">
+      <div class="history-top">
+        <div class="history-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="history-info">
+          <div class="history-email">${escapeHtml(item.email || '-')}</div>
+          <div class="history-order">${escapeHtml(item.orderId || '-')}</div>
+        </div>
+      </div>
+      <div class="history-meta">
+        <span>${formatDate(item.timestamp || Date.now())}</span>
+        <span class="history-status">${escapeHtml(item.status || 'Aktif')}</span>
+      </div>
+    </div>
+  `).join('');
+
+  container.innerHTML = `
+    <div class="history-list">${itemsHTML}</div>
+    <button class="history-clear-btn" id="clearHistoryBtn"><i class="fa-solid fa-trash"></i> Hapus Semua Riwayat</button>
+  `;
+
+  $('clearHistoryBtn').addEventListener('click', () => {
+    sfx.click();
+    if (confirm('Hapus semua riwayat verifikasi?')) {
+      clearHistory();
+      toast('Riwayat dihapus');
+    }
+  });
+
+  gsap.fromTo('.history-card', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.05, ease: 'power2.out' });
 }
 
-$('limitChatBtn').addEventListener('click', () => {
-  sfx.click();
-  window.open(SUPPORT_URL, '_blank', 'noopener');
-});
-$('limitCloseBtn').addEventListener('click', () => { sfx.click(); hideLimitPopup(); });
-$('limitSkipBtn').addEventListener('click', () => { sfx.click(); hideLimitPopup(); });
-$('limitPopup').addEventListener('click', (e) => {
-  if (e.target.id === 'limitPopup') hideLimitPopup();
-});
-
-// ============ LONG PRESS LOGO → TOGGLE INFINITY ============
+// ============ LONG PRESS LOGO → INFINITY ============
 let logoTimer = null;
 const logoBtn = $('logoBtn');
-
 function startLogoPress(e) {
   e.preventDefault();
   if (logoTimer) clearTimeout(logoTimer);
@@ -524,9 +630,7 @@ function startLogoPress(e) {
     if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
   }, 2000);
 }
-function cancelLogoPress() {
-  if (logoTimer) { clearTimeout(logoTimer); logoTimer = null; }
-}
+function cancelLogoPress() { if (logoTimer) { clearTimeout(logoTimer); logoTimer = null; } }
 logoBtn.addEventListener('pointerdown', startLogoPress);
 logoBtn.addEventListener('pointerup', cancelLogoPress);
 logoBtn.addEventListener('pointerleave', cancelLogoPress);
@@ -640,7 +744,9 @@ window.addEventListener('pointermove', (e) => { if (!isDraggingOnboard) return; 
 window.addEventListener('pointerup', () => { if (!isDraggingOnboard) return; isDraggingOnboard = false; const deltaX = dragCurrentX - dragStartX; if (deltaX < -50) goToSlide(currentSlide + 1); else if (deltaX > 50) goToSlide(currentSlide - 1); else goToSlide(currentSlide); });
 
 function startMainAnimations() {
+  checkLimitReset();
   updateLimitUI();
+  updateHistoryBadge();
   const tl = gsap.timeline();
   tl.to("#appWrapper", { opacity: 1, pointerEvents: "auto", duration: 0.1 })
     .to("#header", { opacity: 1, y: 0, duration: 0.8, startAt: { y: -20 }, ease: "power3.out" })
@@ -661,8 +767,31 @@ $('waCloseBtn').addEventListener('click', () => { sfx.click(); hideWaPopup(true)
 $('waSkipBtn').addEventListener('click', () => { sfx.click(); hideWaPopup(true); });
 $('waPopup').addEventListener('click', (e) => { if (e.target.id === 'waPopup') hideWaPopup(true); });
 
+// ============ LIMIT POPUP ============
+function showLimitPopup() {
+  const popup = $('limitPopup');
+  if (popup.classList.contains('show')) {
+    const card = popup.querySelector('.limit-card');
+    if (card) gsap.fromTo(card, { scale: 1 }, { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1, ease: 'power2.inOut' });
+    return;
+  }
+  const n = getLimit();
+  const t = getResetTimeLeft();
+  $('limitDesc').innerHTML = `Kuota verifikasi Anda telah habis (<b>${n}/${DEFAULT_LIMIT}</b>).<br>Limit akan reset otomatis dalam <b>${formatTimeLeft(t)}</b>.<br>Atau chat owner untuk membeli limit tambahan.`;
+  popup.classList.remove('hidden');
+  void popup.offsetWidth;
+  popup.classList.add('show');
+  sfx.error();
+}
+function hideLimitPopup() { const popup = $('limitPopup'); popup.classList.remove('show'); setTimeout(() => { popup.classList.add('hidden'); }, 400); }
+$('limitChatBtn').addEventListener('click', () => { sfx.click(); window.open(SUPPORT_URL, '_blank', 'noopener'); });
+$('limitCloseBtn').addEventListener('click', () => { sfx.click(); hideLimitPopup(); });
+$('limitSkipBtn').addEventListener('click', () => { sfx.click(); hideLimitPopup(); });
+$('limitPopup').addEventListener('click', (e) => { if (e.target.id === 'limitPopup') hideLimitPopup(); });
+
+// ============ SETTINGS ============
 let settingsOpen = false; let currentView = 'menu';
-const VIEW_TITLES = { menu: 'Pengaturan', findpreset: 'Find Preset', prefs: 'Preferensi', about: 'Tentang' };
+const VIEW_TITLES = { menu: 'Pengaturan', history: 'Riwayat', findpreset: 'Find Preset', prefs: 'Preferensi', about: 'Tentang' };
 function switchView(name, instant = false) {
   const views = document.querySelectorAll('.settings-view');
   const current = document.querySelector('.settings-view.active');
@@ -673,15 +802,17 @@ function switchView(name, instant = false) {
   const backBtn = $('settingsBackBtn');
   if (name === 'menu') backBtn.classList.add('is-hidden'); else backBtn.classList.remove('is-hidden');
   $('settingsPanel').scrollTop = 0;
-  if (instant) { views.forEach(v => v.classList.toggle('active', v === target)); return; }
-  if (current) current.classList.remove('active');
-  target.classList.add('active');
+  if (instant) { views.forEach(v => v.classList.toggle('active', v === target)); }
+  else { if (current) current.classList.remove('active'); target.classList.add('active'); }
+  // Refresh history on view open
+  if (name === 'history') renderHistory();
 }
 function openSettings() {
   if (settingsOpen) return; settingsOpen = true; sfx.click(); initAudio();
   document.body.style.overflow = 'hidden';
   const panel = $('settingsPanel'); panel.classList.remove('hidden'); panel.scrollTop = 0;
   switchView('menu', true);
+  updateHistoryBadge();
   gsap.fromTo(panel, { x: '100%' }, { x: '0%', duration: 0.55, ease: 'power3.out' });
   gsap.to('#settingsBtn span:nth-child(1)', { rotation: 45, y: 6, duration: 0.3, ease: 'back.out(2)' });
   gsap.to('#settingsBtn span:nth-child(2)', { scaleX: 0, opacity: 0, duration: 0.2 });
@@ -711,9 +842,7 @@ document.addEventListener('keydown', (e) => {
 });
 $('soundPrefItem').addEventListener('click', () => { soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled); updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); } });
 
-// ============================================================
-// FIND PRESET — MULTI-ATTEMPT + RETRY
-// ============================================================
+// ============ FIND PRESET ============
 const presetForm = $('presetForm'); const presetBtn = $('presetBtn');
 const presetUrlInput = $('presetUrl'); const presetResult = $('presetResult');
 
@@ -822,6 +951,15 @@ function showPremium(data) {
   $('infoEmail').textContent = data.email || currentEmail || '-';
   $('infoOrder').innerHTML = `${currentOrderId} <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()"></i>`;
   if(data?.premium?.result?.expiryTimeMillis) { const d = new Date(Number(data.premium.result.expiryTimeMillis)); $('infoExpiry').textContent = d.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' }); } else { $('infoExpiry').textContent = "Sesuai Aplikasi"; }
+
+  // Save to history
+  saveHistoryEntry({
+    email: data.email || currentEmail || '-',
+    orderId: currentOrderId,
+    status: 'Aktif (Premium)',
+    timestamp: Date.now()
+  });
+
   animateScreenOut($('verifyScreen'), () => {
     $('progress').classList.add('hidden'); animateScreenIn($('premiumScreen'));
     gsap.fromTo("#succIcon", { scale: 0.5, opacity: 0, rotation: -45 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.6, ease: "back.out(2)", onComplete: () => { gsap.to("#succIcon", { boxShadow: "0 0 40px 10px rgba(255,255,255,0.6)", duration: 0.5, yoyo: true, repeat: 1 }); } });
@@ -842,32 +980,20 @@ $('resetBtn').onclick = () => {
 };
 $('backBtn').onclick = () => { sfx.click(); showSend(); };
 
-// SKIP BUTTON — cek limit
 $('skipBtn').onclick = () => {
-  if (!isInfinity() && getLimit() <= 0) {
-    showLimitPopup();
-    return;
-  }
+  if (!isInfinity() && getLimit() <= 0) { showLimitPopup(); return; }
   sfx.click();
-  if (!isInfinity() && !sessionCharged) {
-    setLimit(getLimit() - 1);
-    sessionCharged = true;
-  }
+  if (!isInfinity() && !sessionCharged) { setLimit(getLimit() - 1); sessionCharged = true; }
   showVerification(null);
 };
 
 document.querySelectorAll('input').forEach(input => { input.addEventListener('focus', () => { setTimeout(() => input.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300); }); });
 
-// SEND FORM — cek limit + decrement on success
 $('sendForm').addEventListener('submit', async e => {
   e.preventDefault();
   const email = $('email').value.trim();
   if (!email) return;
-
-  if (!isInfinity() && getLimit() <= 0) {
-    showLimitPopup();
-    return;
-  }
+  if (!isInfinity() && getLimit() <= 0) { showLimitPopup(); return; }
 
   sfx.click();
   const btn = $('sendBtn');
@@ -911,8 +1037,10 @@ $('verifyForm').addEventListener('submit', async e => {
 
 $('supportBtn').onclick = () => { sfx.click(); window.open(SUPPORT_URL, '_blank', 'noopener'); };
 
-// Init limit display on load
+// Init
+checkLimitReset();
 updateLimitUI();
+updateHistoryBadge();
 </script>
 </body>
 </html>
