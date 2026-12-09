@@ -68,7 +68,6 @@ h1 span{color:var(--muted);font-size:20px;font-weight:500;}
 .card-head h2{font-size:16px;margin-bottom:2px;font-weight:600;}
 .card-head p{font-size:11px;color:var(--muted);}
 
-/* LIMIT BADGE */
 .limit-badge{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:100px;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;transition:all .3s;cursor:pointer;}
 .limit-badge i{font-size:10px;color:var(--green);}
 .limit-badge.low{color:var(--red);border-color:rgba(239,68,68,0.35);background:rgba(239,68,68,0.08);}
@@ -157,7 +156,6 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .section-head h3{font-size:14px;font-weight:700;margin-bottom:3px;}
 .section-head p{font-size:11px;color:var(--muted);}
 
-/* HISTORY */
 .history-empty{text-align:center;padding:40px 20px;}
 .history-empty i{font-size:42px;color:var(--muted);margin-bottom:14px;display:block;opacity:0.4;}
 .history-empty p{font-size:12px;color:var(--muted);line-height:1.6;}
@@ -210,7 +208,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .preset-found-tag{margin-left:auto;font-size:8.5px;color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.06);padding:3px 7px;border-radius:100px;font-weight:600;text-transform:lowercase;letter-spacing:0;}
 .preset-list{display:flex;flex-direction:column;gap:8px;}
 .preset-link-item{display:flex;align-items:center;gap:8px;padding:10px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.08);border-radius:11px;}
-.preset-label{padding:4px 8px;background:linear-gradient(180deg,#FFB84D,#FF9500);color:#000;font-size:8.5px;font-weight:800;border-radius:5px;flex-shrink:0;min-width:38px;text-align:center;letter-spacing:0.3px;}
+.preset-label{padding:4px 8px;background:linear-gradient(180deg,#FFB84D,#FF9500);color:#000;font-size:8.5px;font-weight:800;border-radius:5px;flex-shrink:0;min-width:38px;text-align:center;letter-spacing:0.3px;text-transform:uppercase;}
 .preset-url{flex:1;font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(255,255,255,0.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
 .preset-btn{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#fff;font-size:10px;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:all .2s;}
 .preset-btn:active{transform:scale(.88);}
@@ -449,8 +447,10 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 const SUPPORT_URL = "https://t.me/ryuutampan";
 const WA_CHANNEL_URL = "https://whatsapp.com/channel/0029Vb9BlgJFHWq5WF6Z3y1u";
 const API_BASE = "https://api.zyvor.my.id/api/am";
-const PRESET_API = "https://api.zyvor.my.id/api/am/presetv2";
-const TIMEOUT = 20000;
+
+// ✅ API Find Preset baru
+const PRESET_API = "https://api.nexadev.my.id/api/ampreset";
+
 const PRESET_TIMEOUT = 180000;
 const PRESET_MAX_RETRY = 2;
 const $ = id => document.getElementById(id);
@@ -461,14 +461,13 @@ const LIMIT_KEY = 'verifyLimit';
 const LIMIT_RESET_KEY = 'verifyLimitResetAt';
 const INFINITY_KEY = 'infinityMode';
 const DEFAULT_LIMIT = 5;
-const LIMIT_INTERVAL = 24 * 60 * 60 * 1000; // 24 jam
+const LIMIT_INTERVAL = 24 * 60 * 60 * 1000;
 let sessionCharged = false;
 
 function checkLimitReset() {
   const resetAt = parseInt(localStorage.getItem(LIMIT_RESET_KEY) || '0');
   const now = Date.now();
   if (!resetAt || now >= resetAt) {
-    // Waktu reset sudah lewat → reset ke default
     localStorage.setItem(LIMIT_KEY, DEFAULT_LIMIT);
     localStorage.setItem(LIMIT_RESET_KEY, now + LIMIT_INTERVAL);
     return true;
@@ -481,30 +480,17 @@ function getLimit() {
   if (v === null) { localStorage.setItem(LIMIT_KEY, DEFAULT_LIMIT); return DEFAULT_LIMIT; }
   return Math.max(0, parseInt(v) || 0);
 }
-function setLimit(n) {
-  localStorage.setItem(LIMIT_KEY, n);
-  updateLimitUI();
-}
+function setLimit(n) { localStorage.setItem(LIMIT_KEY, n); updateLimitUI(); }
 function isInfinity() { return localStorage.getItem(INFINITY_KEY) === 'true'; }
 function setIsInfinity(v) { localStorage.setItem(INFINITY_KEY, v ? 'true' : 'false'); updateLimitUI(); }
-function getResetTimeLeft() {
-  const resetAt = parseInt(localStorage.getItem(LIMIT_RESET_KEY) || '0');
-  if (!resetAt) return 0;
-  return Math.max(0, resetAt - Date.now());
-}
-function formatTimeLeft(ms) {
-  const h = Math.floor(ms / (60*60*1000));
-  const m = Math.floor((ms % (60*60*1000)) / (60*1000));
-  return `${h}j ${m}m`;
-}
+function getResetTimeLeft() { const resetAt = parseInt(localStorage.getItem(LIMIT_RESET_KEY) || '0'); if (!resetAt) return 0; return Math.max(0, resetAt - Date.now()); }
+function formatTimeLeft(ms) { const h = Math.floor(ms / (60*60*1000)); const m = Math.floor((ms % (60*60*1000)) / (60*1000)); return `${h}j ${m}m`; }
 function updateLimitUI() {
-  const badge = $('limitBadge');
-  const text = $('limitText');
+  const badge = $('limitBadge'); const text = $('limitText');
   if (!badge || !text) return;
   if (isInfinity()) {
     text.textContent = '∞ Unlimited';
-    badge.classList.add('infinity');
-    badge.classList.remove('low');
+    badge.classList.add('infinity'); badge.classList.remove('low');
     badge.title = 'Infinity Mode aktif';
   } else {
     const n = getLimit();
@@ -521,29 +507,17 @@ const HISTORY_KEY = 'verifyHistory';
 const HISTORY_MAX = 50;
 
 function getHistory() {
-  try {
-    const raw = localStorage.getItem(HISTORY_KEY);
-    if (!raw) return [];
-    const arr = JSON.parse(raw);
-    if (!Array.isArray(arr)) return [];
-    return arr;
-  } catch { return []; }
+  try { const raw = localStorage.getItem(HISTORY_KEY); if (!raw) return []; const arr = JSON.parse(raw); if (!Array.isArray(arr)) return []; return arr; } catch { return []; }
 }
 function saveHistoryEntry(entry) {
-  const list = getHistory();
-  list.unshift(entry);
+  const list = getHistory(); list.unshift(entry);
   if (list.length > HISTORY_MAX) list.length = HISTORY_MAX;
   localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
   updateHistoryBadge();
 }
-function clearHistory() {
-  localStorage.removeItem(HISTORY_KEY);
-  updateHistoryBadge();
-  renderHistory();
-}
+function clearHistory() { localStorage.removeItem(HISTORY_KEY); updateHistoryBadge(); renderHistory(); }
 function updateHistoryBadge() {
-  const badge = $('historyCountBadge');
-  if (!badge) return;
+  const badge = $('historyCountBadge'); if (!badge) return;
   const count = getHistory().length;
   badge.textContent = count;
   badge.style.display = count > 0 ? 'inline-block' : 'none';
@@ -558,22 +532,14 @@ function formatDate(ts) {
   return `${dd}/${mm}/${yyyy} • ${hh}:${min}`;
 }
 function renderHistory() {
-  const container = $('historyListContainer');
-  const subtitle = $('historySubtitle');
+  const container = $('historyListContainer'); const subtitle = $('historySubtitle');
   if (!container) return;
   const list = getHistory();
-
   if (list.length === 0) {
     subtitle.textContent = 'Belum ada riwayat';
-    container.innerHTML = `
-      <div class="history-empty">
-        <i class="fa-solid fa-inbox"></i>
-        <p>Belum ada riwayat verifikasi.<br>Riwayat akan muncul setelah Anda berhasil verifikasi.</p>
-      </div>
-    `;
+    container.innerHTML = `<div class="history-empty"><i class="fa-solid fa-inbox"></i><p>Belum ada riwayat verifikasi.<br>Riwayat akan muncul setelah Anda berhasil verifikasi.</p></div>`;
     return;
   }
-
   subtitle.textContent = `${list.length} verifikasi tercatat`;
   const itemsHTML = list.map(item => `
     <div class="history-card">
@@ -588,22 +554,9 @@ function renderHistory() {
         <span>${formatDate(item.timestamp || Date.now())}</span>
         <span class="history-status">${escapeHtml(item.status || 'Aktif')}</span>
       </div>
-    </div>
-  `).join('');
-
-  container.innerHTML = `
-    <div class="history-list">${itemsHTML}</div>
-    <button class="history-clear-btn" id="clearHistoryBtn"><i class="fa-solid fa-trash"></i> Hapus Semua Riwayat</button>
-  `;
-
-  $('clearHistoryBtn').addEventListener('click', () => {
-    sfx.click();
-    if (confirm('Hapus semua riwayat verifikasi?')) {
-      clearHistory();
-      toast('Riwayat dihapus');
-    }
-  });
-
+    </div>`).join('');
+  container.innerHTML = `<div class="history-list">${itemsHTML}</div><button class="history-clear-btn" id="clearHistoryBtn"><i class="fa-solid fa-trash"></i> Hapus Semua Riwayat</button>`;
+  $('clearHistoryBtn').addEventListener('click', () => { sfx.click(); if (confirm('Hapus semua riwayat verifikasi?')) { clearHistory(); toast('Riwayat dihapus'); } });
   gsap.fromTo('.history-card', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.05, ease: 'power2.out' });
 }
 
@@ -618,15 +571,8 @@ function startLogoPress(e) {
     const newMode = !isInfinity();
     setIsInfinity(newMode);
     initAudio();
-    if (newMode) {
-      sfx.success();
-      toast('👑 Infinity Mode ON — Limit tidak akan berkurang');
-      triggerStarBurst();
-      fireConfetti();
-    } else {
-      sfx.click();
-      toast('Infinity Mode OFF');
-    }
+    if (newMode) { sfx.success(); toast('👑 Infinity Mode ON — Limit tidak akan berkurang'); triggerStarBurst(); fireConfetti(); }
+    else { sfx.click(); toast('Infinity Mode OFF'); }
     if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
   }, 2000);
 }
@@ -775,13 +721,9 @@ function showLimitPopup() {
     if (card) gsap.fromTo(card, { scale: 1 }, { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1, ease: 'power2.inOut' });
     return;
   }
-  const n = getLimit();
-  const t = getResetTimeLeft();
+  const n = getLimit(); const t = getResetTimeLeft();
   $('limitDesc').innerHTML = `Kuota verifikasi Anda telah habis (<b>${n}/${DEFAULT_LIMIT}</b>).<br>Limit akan reset otomatis dalam <b>${formatTimeLeft(t)}</b>.<br>Atau chat owner untuk membeli limit tambahan.`;
-  popup.classList.remove('hidden');
-  void popup.offsetWidth;
-  popup.classList.add('show');
-  sfx.error();
+  popup.classList.remove('hidden'); void popup.offsetWidth; popup.classList.add('show'); sfx.error();
 }
 function hideLimitPopup() { const popup = $('limitPopup'); popup.classList.remove('show'); setTimeout(() => { popup.classList.add('hidden'); }, 400); }
 $('limitChatBtn').addEventListener('click', () => { sfx.click(); window.open(SUPPORT_URL, '_blank', 'noopener'); });
@@ -793,9 +735,7 @@ $('limitPopup').addEventListener('click', (e) => { if (e.target.id === 'limitPop
 let settingsOpen = false; let currentView = 'menu';
 const VIEW_TITLES = { menu: 'Pengaturan', history: 'Riwayat', findpreset: 'Find Preset', prefs: 'Preferensi', about: 'Tentang' };
 function switchView(name, instant = false) {
-  const views = document.querySelectorAll('.settings-view');
-  const current = document.querySelector('.settings-view.active');
-  const target = document.querySelector(`.settings-view[data-view="${name}"]`);
+  const views = document.querySelectorAll('.settings-view'); const current = document.querySelector('.settings-view.active'); const target = document.querySelector(`.settings-view[data-view="${name}"]`);
   if (!target) return; if (current === target && !instant) return;
   currentView = name;
   $('settingsTitle').textContent = VIEW_TITLES[name] || 'Pengaturan';
@@ -804,15 +744,13 @@ function switchView(name, instant = false) {
   $('settingsPanel').scrollTop = 0;
   if (instant) { views.forEach(v => v.classList.toggle('active', v === target)); }
   else { if (current) current.classList.remove('active'); target.classList.add('active'); }
-  // Refresh history on view open
   if (name === 'history') renderHistory();
 }
 function openSettings() {
   if (settingsOpen) return; settingsOpen = true; sfx.click(); initAudio();
   document.body.style.overflow = 'hidden';
   const panel = $('settingsPanel'); panel.classList.remove('hidden'); panel.scrollTop = 0;
-  switchView('menu', true);
-  updateHistoryBadge();
+  switchView('menu', true); updateHistoryBadge();
   gsap.fromTo(panel, { x: '100%' }, { x: '0%', duration: 0.55, ease: 'power3.out' });
   gsap.to('#settingsBtn span:nth-child(1)', { rotation: 45, y: 6, duration: 0.3, ease: 'back.out(2)' });
   gsap.to('#settingsBtn span:nth-child(2)', { scaleX: 0, opacity: 0, duration: 0.2 });
@@ -842,7 +780,9 @@ document.addEventListener('keydown', (e) => {
 });
 $('soundPrefItem').addEventListener('click', () => { soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled); updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); } });
 
-// ============ FIND PRESET ============
+// ============================================================
+// FIND PRESET — API NEXADEV (JSON baru)
+// ============================================================
 const presetForm = $('presetForm'); const presetBtn = $('presetBtn');
 const presetUrlInput = $('presetUrl'); const presetResult = $('presetResult');
 
@@ -886,6 +826,7 @@ presetForm.addEventListener('submit', async (e) => {
   const url = presetUrlInput.value.trim();
   if (!url) { toast('Masukkan link TikTok'); presetUrlInput.focus(); return; }
   if (!/^https?:\/\//.test(url)) { toast('Link tidak valid'); return; }
+
   sfx.click(); initAudio();
   const original = presetBtn.innerHTML;
   presetBtn.disabled = true;
@@ -895,10 +836,24 @@ presetForm.addEventListener('submit', async (e) => {
       <div class="preset-skel-card"><div class="preset-skel-thumb"></div><div class="preset-skel-body"><div class="preset-skel-line"></div><div class="preset-skel-line short"></div><div class="preset-skel-line short"></div></div></div>
       <div class="preset-skel-card"><div class="preset-skel-thumb"></div><div class="preset-skel-body"><div class="preset-skel-line"></div><div class="preset-skel-line short"></div></div></div>
     </div>`;
+
   try {
     const json = await fetchPresetMultiAttempt(url);
-    if (!json.status || !json.found) { sfx.error(); renderPresetNotFound(json.message || 'Preset tidak ditemukan pada video/komentar ini.'); }
-    else { sfx.success(); renderPresetResult(json.result); }
+
+    // ✅ API nexadev: cek json.ok DAN ada preset
+    if (!json || !json.ok) {
+      sfx.error();
+      renderPresetNotFound(json?.message || 'Preset tidak ditemukan pada video/komentar ini.');
+      return;
+    }
+    if (!json.presets || !json.presets.length) {
+      sfx.error();
+      renderPresetNotFound('Tidak ada preset di video ini.');
+      return;
+    }
+    sfx.success();
+    renderPresetResult(json);
+
   } catch (err) {
     sfx.error();
     const detail = (err.attempts || ['Unknown']).join('\n');
@@ -914,29 +869,69 @@ function fmtNum(n) { if (!n && n !== 0) return '0'; if (n >= 1_000_000) return (
 function renderPresetNotFound(msg) { presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">Preset Tidak Ditemukan</b><span style="color:rgba(255,255,255,0.6);">${escapeHtml(msg)}</span></div></div>`; }
 function renderPresetError(title, detail) { presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">${escapeHtml(title)}</b><div class="detail">${escapeHtml(detail)}</div></div></div>`; }
 
+// ✅ Render sesuai JSON nexadev
 function renderPresetResult(result) {
-  const vid = result.video || {}; const user = result.user || {};
-  const presets = (result.presets && result.presets.length) ? result.presets : (result.preset_info && result.preset_info.items) || [];
-  const thumb = result.thumbnail || ''; const foundIn = result.found_in || 'unknown';
+  const vid = result.video || {};
+  const author = result.author || {};
+  const presets = result.presets || [];
+  const thumb = vid.cover || '';
+  const total = result.total || presets.length;
+
   if (!presets.length) { renderPresetNotFound('Tidak ada preset di video ini.'); return; }
-  presetUrls = presets.map(p => p.url || '');
-  const avatarHtml = user.avatar ? `<img src="${escapeHtml(user.avatar)}" alt="" class="preset-user-avatar" onerror="this.style.display='none'">` : `<div class="preset-user-avatar-ph"><i class="fa-solid fa-user"></i></div>`;
-  const presetListHTML = presets.map((p, i) => `<div class="preset-link-item"><div class="preset-label">${escapeHtml(p.label || 'PRESET')}</div><div class="preset-url">${escapeHtml(p.url || '')}</div><button class="preset-btn primary" onclick="window.open(presetUrls[${i}], '_blank', 'noopener')"><i class="fa-solid fa-arrow-up-right-from-square"></i></button><button class="preset-btn" onclick="copyPresetUrl(presetUrls[${i}])"><i class="fa-regular fa-copy"></i></button></div>`).join('');
+
+  // simpan URL untuk handler onclick
+  presetUrls = presets.map(p => p.download || p.url || '');
+
+  const avatarHtml = author.avatar
+    ? `<img src="${escapeHtml(author.avatar)}" alt="" class="preset-user-avatar" onerror="this.style.display='none'">`
+    : `<div class="preset-user-avatar-ph"><i class="fa-solid fa-user"></i></div>`;
+
+  const presetListHTML = presets.map((p, i) => {
+    const label = String(p.type || 'PRESET').toUpperCase();
+    const openUrl = p.download || p.url || '';
+    return `
+      <div class="preset-link-item">
+        <div class="preset-label">${escapeHtml(label)}</div>
+        <div class="preset-url">${escapeHtml(p.url || '')}</div>
+        <button class="preset-btn primary" onclick="window.open(presetUrls[${i}], '_blank', 'noopener')" title="Buka / Download">
+          <i class="fa-solid ${p.download ? 'fa-download' : 'fa-arrow-up-right-from-square'}"></i>
+        </button>
+        <button class="preset-btn" onclick="copyPresetUrl(presetUrls[${i}])" title="Salin Link">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+    `;
+  }).join('');
+
   presetResult.innerHTML = `
     <div class="preset-result-card">
       <div class="preset-video-header">
-        <div class="preset-video-thumb-wrap">${thumb ? `<img src="${escapeHtml(thumb)}" class="preset-video-thumb" alt="" onerror="this.style.display='none'">` : ''}<div class="preset-video-badge">✓ FOUND</div></div>
+        <div class="preset-video-thumb-wrap">
+          ${thumb ? `<img src="${escapeHtml(thumb)}" class="preset-video-thumb" alt="" onerror="this.style.display='none'">` : ''}
+          <div class="preset-video-badge">✓ FOUND</div>
+        </div>
         <div class="preset-video-info">
-          <div class="preset-user-row">${avatarHtml}<div class="preset-user-name">@${escapeHtml(user.username || 'unknown')}<i class="fa-solid fa-circle-check"></i></div></div>
-          <div class="preset-caption">${escapeHtml((vid.caption || 'Tidak ada deskripsi').replace(/\n+/g, ' '))}</div>
-          <div class="preset-video-stats"><span><i class="fa-solid fa-eye"></i>${fmtNum(vid.views)}</span><span><i class="fa-solid fa-heart"></i>${fmtNum(vid.likes)}</span><span><i class="fa-solid fa-comment"></i>${fmtNum(vid.comments)}</span></div>
+          <div class="preset-user-row">
+            ${avatarHtml}
+            <div class="preset-user-name">@${escapeHtml(author.username || 'unknown')}<i class="fa-solid fa-circle-check"></i></div>
+          </div>
+          <div class="preset-caption">${escapeHtml((vid.description || 'Tidak ada deskripsi').replace(/\n+/g, ' '))}</div>
+          <div class="preset-video-stats">
+            <span><i class="fa-solid fa-eye"></i>${fmtNum(vid.views)}</span>
+            <span><i class="fa-solid fa-heart"></i>${fmtNum(vid.likes)}</span>
+            <span><i class="fa-solid fa-comment"></i>${fmtNum(vid.comments)}</span>
+          </div>
         </div>
       </div>
       <div class="preset-list-section">
-        <div class="preset-list-header"><i class="fa-solid fa-download"></i>${presets.length} Preset Ditemukan<span class="preset-found-tag">dari ${escapeHtml(foundIn)}</span></div>
+        <div class="preset-list-header">
+          <i class="fa-solid fa-download"></i>${total} Preset Ditemukan
+          <span class="preset-found-tag">nexadev</span>
+        </div>
         <div class="preset-list">${presetListHTML}</div>
       </div>
     </div>`;
+
   gsap.fromTo('.preset-link-item', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.06, delay: 0.1, ease: 'power2.out' });
 }
 
@@ -952,7 +947,6 @@ function showPremium(data) {
   $('infoOrder').innerHTML = `${currentOrderId} <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()"></i>`;
   if(data?.premium?.result?.expiryTimeMillis) { const d = new Date(Number(data.premium.result.expiryTimeMillis)); $('infoExpiry').textContent = d.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' }); } else { $('infoExpiry').textContent = "Sesuai Aplikasi"; }
 
-  // Save to history
   saveHistoryEntry({
     email: data.email || currentEmail || '-',
     orderId: currentOrderId,
