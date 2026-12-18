@@ -232,6 +232,24 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .trace-preview{width:100%;aspect-ratio:1/1;background:repeating-conic-gradient(#222 0% 25%, #111 0% 50%) 50% / 20px 20px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);margin-top:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
 .trace-preview svg, .trace-preview img {max-width:100%;max-height:100%;object-fit:contain;}
 
+/* TRACE UPLOAD */
+.trace-tabs{display:flex;gap:8px;margin-bottom:14px;}
+.trace-tab{flex:1;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;}
+.trace-tab.active{background:linear-gradient(180deg,#FFB84D,#FF9500);color:#000;border-color:transparent;box-shadow:0 4px 12px rgba(255,149,0,0.3);}
+.trace-tab:active{transform:scale(.96);}
+.trace-file-zone{padding:26px 16px;border:2px dashed rgba(255,255,255,0.15);border-radius:14px;background:rgba(0,0,0,0.25);text-align:center;cursor:pointer;transition:all .2s;}
+.trace-file-zone:hover,.trace-file-zone.dragover{border-color:var(--orange);background:rgba(255,149,0,0.06);}
+.trace-file-zone i{font-size:26px;color:var(--orange);margin-bottom:10px;display:block;}
+.trace-file-zone p{font-size:11px;color:var(--muted);line-height:1.6;}
+.trace-file-zone p b{color:#fff;}
+.trace-file-preview-card{display:flex;gap:10px;padding:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.1);border-radius:12px;margin-top:10px;align-items:center;}
+.trace-file-preview-card img{width:56px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#111;}
+.trace-file-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;}
+.trace-file-name{font-size:11px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.trace-file-size{font-size:9px;color:var(--muted);}
+.trace-file-remove{width:28px;height:28px;border-radius:8px;border:1px solid rgba(239,68,68,0.3);background:rgba(239,68,68,0.1);color:var(--red);cursor:pointer;display:grid;place-items:center;flex-shrink:0;font-size:10px;transition:all .2s;}
+.trace-file-remove:active{transform:scale(.88);}
+
 #waPopup{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .35s ease;}
 #waPopup.show{opacity:1;pointer-events:auto;}
 #waPopup.hidden{display:none;}
@@ -378,10 +396,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
     <div class="settings-view active" data-view="menu">
       <button class="settings-menu-item" data-target="history"><div class="settings-menu-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Riwayat</div><div class="settings-menu-desc">Daftar verifikasi yang pernah dilakukan</div></div><span class="settings-menu-badge" id="historyCountBadge">0</span><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
       <button class="settings-menu-item" data-target="findpreset"><div class="settings-menu-icon"><i class="fa-solid fa-magnifying-glass"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Find Preset</div><div class="settings-menu-desc">Cari preset Alight Motion dari link TikTok</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
-      
-      <!-- MENU AUTO TRACE -->
       <button class="settings-menu-item" data-target="autotrace"><div class="settings-menu-icon"><i class="fa-solid fa-bezier-curve"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Auto Trace</div><div class="settings-menu-desc">Convert gambar jadi Vector/SVG otomatis</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
-
       <button class="settings-menu-item" data-target="prefs"><div class="settings-menu-icon"><i class="fa-solid fa-sliders"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Preferensi</div><div class="settings-menu-desc">Pengaturan aplikasi</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
       <button class="settings-menu-item" data-target="about"><div class="settings-menu-icon"><i class="fa-solid fa-circle-info"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Tentang</div><div class="settings-menu-desc">Informasi aplikasi & versi</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
     </div>
@@ -404,12 +419,30 @@ input::placeholder{color:rgba(255,255,255,0.3);}
       </div>
     </div>
 
-    <!-- VIEW AUTO TRACE -->
     <div class="settings-view" data-view="autotrace">
       <div class="setting-section">
         <div class="section-head"><div class="section-icon"><i class="fa-solid fa-bezier-curve"></i></div><div><h3>Auto Trace</h3><p>Convert gambar ke Vector (SVG)</p></div></div>
+        
+        <div class="trace-tabs">
+          <button type="button" class="trace-tab active" data-mode="url"><i class="fa-solid fa-link"></i> URL</button>
+          <button type="button" class="trace-tab" data-mode="file"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</button>
+        </div>
+
         <form class="preset-form" id="traceForm">
-          <div class="input-box"><i class="fa-regular fa-image"></i><input type="url" id="traceUrl" placeholder="https://contoh.com/logo.png" required autocomplete="off"></div>
+          <div class="input-box trace-url-mode">
+            <i class="fa-regular fa-image"></i>
+            <input type="url" id="traceUrl" placeholder="https://contoh.com/logo.png" autocomplete="off">
+          </div>
+          
+          <div class="trace-file-mode hidden">
+            <input type="file" id="traceFile" accept="image/*" hidden>
+            <div class="trace-file-zone" id="traceFileZone">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <p><b>Klik</b> atau <b>seret gambar</b> ke sini<br><span style="font-size:10px;">PNG, JPG, WEBP • Maks 10MB</span></p>
+            </div>
+            <div id="traceFilePreview"></div>
+          </div>
+
           <button class="action" id="traceBtn" type="submit"><i class="fa-solid fa-wand-magic-sparkles"></i> Proses Trace</button>
         </form>
         <div id="traceResult"></div>
@@ -762,48 +795,147 @@ function renderPresetResult(result) {
 }
 
 // ============================================================
-// AUTO TRACE (API NEXADEV)
+// AUTO TRACE (API NEXADEV) - WITH UPLOAD
 // ============================================================
 const traceForm = $('traceForm'); const traceBtn = $('traceBtn');
 const traceUrlInput = $('traceUrl'); const traceResult = $('traceResult');
+const traceFileInput = $('traceFile');
+const traceFileZone = $('traceFileZone');
+const traceFilePreview = $('traceFilePreview');
 let isFetchingTrace = false;
+let traceMode = 'url';
+let traceUploadedFile = null;
+let traceUploadedUrl = null;
+
+document.querySelectorAll('.trace-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const mode = tab.dataset.mode;
+    if (mode === traceMode) return;
+    traceMode = mode;
+    document.querySelectorAll('.trace-tab').forEach(t => t.classList.toggle('active', t === tab));
+    document.querySelector('.trace-url-mode').classList.toggle('hidden', mode !== 'url');
+    document.querySelector('.trace-file-mode').classList.toggle('hidden', mode !== 'file');
+    sfx.click();
+  });
+});
+
+function handleTraceFile(file) {
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { toast('File harus berupa gambar!'); sfx.error(); return; }
+  if (file.size > 10 * 1024 * 1024) { toast('Ukuran maksimal 10MB'); sfx.error(); return; }
+  traceUploadedFile = file;
+  traceUploadedUrl = null;
+  const previewUrl = URL.createObjectURL(file);
+  traceFileZone.classList.add('hidden');
+  traceFilePreview.innerHTML = `
+    <div class="trace-file-preview-card">
+      <img src="${previewUrl}" alt="Preview" />
+      <div class="trace-file-info">
+        <div class="trace-file-name">${escapeHtml(file.name)}</div>
+        <div class="trace-file-size">${(file.size / 1024).toFixed(1)} KB</div>
+      </div>
+      <button type="button" class="trace-file-remove" onclick="clearTraceFile()" title="Hapus">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>`;
+  sfx.click();
+}
+
+function clearTraceFile() {
+  traceUploadedFile = null;
+  traceUploadedUrl = null;
+  if (traceFileInput) traceFileInput.value = '';
+  if (traceFilePreview) traceFilePreview.innerHTML = '';
+  if (traceFileZone) traceFileZone.classList.remove('hidden');
+  sfx.click();
+}
+
+if (traceFileZone) {
+  traceFileZone.addEventListener('click', () => traceFileInput.click());
+  traceFileZone.addEventListener('dragover', (e) => { e.preventDefault(); traceFileZone.classList.add('dragover'); });
+  traceFileZone.addEventListener('dragleave', () => traceFileZone.classList.remove('dragover'));
+  traceFileZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    traceFileZone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) handleTraceFile(file);
+  });
+}
+if (traceFileInput) {
+  traceFileInput.addEventListener('change', () => {
+    const file = traceFileInput.files[0];
+    if (file) handleTraceFile(file);
+  });
+}
+
+async function uploadToCatbox(file) {
+  const fd = new FormData();
+  fd.append('reqtype', 'fileupload');
+  fd.append('fileToUpload', file);
+  const res = await fetch('https://catbox.moe/user/api.php', { method: 'POST', body: fd });
+  if (!res.ok) throw new Error('Upload gagal');
+  const url = (await res.text()).trim();
+  if (!url.startsWith('http')) throw new Error('Upload gagal');
+  return url;
+}
+async function uploadToLitterbox(file) {
+  const fd = new FormData();
+  fd.append('reqtype', 'fileupload');
+  fd.append('time', '1h');
+  fd.append('fileToUpload', file);
+  const res = await fetch('https://litterbox.catbox.moe/resources/internals/api.php', { method: 'POST', body: fd });
+  if (!res.ok) throw new Error('Upload gagal');
+  const url = (await res.text()).trim();
+  if (!url.startsWith('http')) throw new Error('Upload gagal');
+  return url;
+}
+async function uploadImageFile(file) {
+  try { return await uploadToCatbox(file); }
+  catch (e) { return await uploadToLitterbox(file); }
+}
 
 traceForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (isFetchingTrace) { toast('Sabar, masih memproses...'); return; }
 
-  const url = traceUrlInput.value.trim();
-  if (!url) { toast('Masukkan link gambar'); traceUrlInput.focus(); return; }
-  if (!/^https?:\/\//.test(url)) { toast('Link tidak valid'); return; }
+  let finalUrl = '';
+  if (traceMode === 'url') {
+    finalUrl = traceUrlInput.value.trim();
+    if (!finalUrl) { toast('Masukkan link gambar'); traceUrlInput.focus(); return; }
+    if (!/^https?:\/\//.test(finalUrl)) { toast('Link tidak valid'); return; }
+  } else {
+    if (!traceUploadedFile) { toast('Pilih gambar dulu'); return; }
+  }
 
   sfx.click(); initAudio();
   isFetchingTrace = true;
   const original = traceBtn.innerHTML;
   traceBtn.disabled = true;
-  traceBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses Vector...';
+  traceBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses...';
   
   traceResult.innerHTML = `
     <div class="preset-skeleton">
       <div class="trace-preview" style="display:flex;flex-direction:column;gap:10px;background:rgba(0,0,0,0.3);">
         <i class="fa-solid fa-circle-notch fa-spin" style="font-size:24px;color:var(--orange);"></i>
-        <span style="font-size:11px;color:var(--muted);">Menunggu API...</span>
+        <span style="font-size:11px;color:var(--muted);" id="traceStatus">${traceMode === 'file' ? 'Mengupload gambar...' : 'Menunggu API...'}</span>
       </div>
     </div>`;
 
   try {
-    const apiUrl = `${TRACE_API}?url=${encodeURIComponent(url)}`;
-    // Menggunakan proxy sebagai fallback jika CORS
-    let res;
-    try {
-      res = await fetch(apiUrl);
-    } catch (e) {
-      // Fallback CORS Proxy
-      res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`);
+    if (traceMode === 'file') {
+      if (!traceUploadedUrl) traceUploadedUrl = await uploadImageFile(traceUploadedFile);
+      finalUrl = traceUploadedUrl;
+      const statusEl = $('traceStatus');
+      if (statusEl) statusEl.textContent = 'Menunggu API...';
     }
+
+    const apiUrl = `${TRACE_API}?url=${encodeURIComponent(finalUrl)}`;
+    let res;
+    try { res = await fetch(apiUrl); }
+    catch (e) { res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`); }
 
     const json = await res.json();
 
-    // Handle 502 Bad Gateway / Error dari Cloudflare sesuai JSON yang lu kasih
     if (json.cloudflare_error || json.error_code || (!res.ok && json.title)) {
       sfx.error();
       traceResult.innerHTML = `
@@ -818,13 +950,8 @@ traceForm.addEventListener('submit', async (e) => {
       return;
     }
 
-    // Jika API Berhasil, cek hasilnya
-    // Asumsi API mengembalikan URL gambar SVG/Vector (json.result atau json.svg_url atau json.data.url)
     const svgUrl = json.result || json.svg_url || json.url || json.data?.url;
-
-    if (!svgUrl) {
-      throw new Error('Respons API tidak valid (URL Vector tidak ditemukan)');
-    }
+    if (!svgUrl) throw new Error('Respons API tidak valid (URL Vector tidak ditemukan)');
 
     sfx.success();
     traceResult.innerHTML = `
