@@ -174,7 +174,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .preset-form{display:flex;flex-direction:column;gap:10px;}
 .preset-form .input-box input{padding:15px 16px 15px 44px;}
 .preset-form .action{padding:15px;font-size:13px;}
-#presetResult{margin-top:4px;}
+#presetResult, #traceResult{margin-top:4px;}
 .preset-empty{display:flex;align-items:flex-start;gap:10px;padding:14px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:14px;font-size:11px;color:#fff;margin-top:12px;line-height:1.5;}
 .preset-empty i{color:var(--red);font-size:14px;margin-top:1px;flex-shrink:0;}
 .preset-empty .detail{margin-top:6px;font-size:10px;color:rgba(255,255,255,0.45);white-space:pre-line;font-family:'Share Tech Mono',monospace;line-height:1.5;word-break:break-word;}
@@ -227,6 +227,10 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 .about-row:last-child{border-bottom:0;padding-bottom:0;}
 .about-row span:first-child{color:var(--muted);}
 .about-row span:last-child{color:#fff;font-weight:600;}
+
+/* TRACE PREVIEW */
+.trace-preview{width:100%;aspect-ratio:1/1;background:repeating-conic-gradient(#222 0% 25%, #111 0% 50%) 50% / 20px 20px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);margin-top:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+.trace-preview svg, .trace-preview img {max-width:100%;max-height:100%;object-fit:contain;}
 
 #waPopup{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .35s ease;}
 #waPopup.show{opacity:1;pointer-events:auto;}
@@ -360,7 +364,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
       <div class="privacy"><i class="fa-solid fa-lock" style="margin-right:4px;"></i>Data Anda diproses secara aman. Jangan bagikan tautan autentikasi kepada siapa pun.</div>
     </div>
 
-    <div class="footer">AM PREMIUM by Ryuu • v2.3</div>
+    <div class="footer">AM PREMIUM by Ryuu • v2.5</div>
   </main>
 </div>
 
@@ -374,6 +378,10 @@ input::placeholder{color:rgba(255,255,255,0.3);}
     <div class="settings-view active" data-view="menu">
       <button class="settings-menu-item" data-target="history"><div class="settings-menu-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Riwayat</div><div class="settings-menu-desc">Daftar verifikasi yang pernah dilakukan</div></div><span class="settings-menu-badge" id="historyCountBadge">0</span><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
       <button class="settings-menu-item" data-target="findpreset"><div class="settings-menu-icon"><i class="fa-solid fa-magnifying-glass"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Find Preset</div><div class="settings-menu-desc">Cari preset Alight Motion dari link TikTok</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
+      
+      <!-- MENU AUTO TRACE -->
+      <button class="settings-menu-item" data-target="autotrace"><div class="settings-menu-icon"><i class="fa-solid fa-bezier-curve"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Auto Trace</div><div class="settings-menu-desc">Convert gambar jadi Vector/SVG otomatis</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
+
       <button class="settings-menu-item" data-target="prefs"><div class="settings-menu-icon"><i class="fa-solid fa-sliders"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Preferensi</div><div class="settings-menu-desc">Pengaturan aplikasi</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
       <button class="settings-menu-item" data-target="about"><div class="settings-menu-icon"><i class="fa-solid fa-circle-info"></i></div><div class="settings-menu-text"><div class="settings-menu-title">Tentang</div><div class="settings-menu-desc">Informasi aplikasi & versi</div></div><i class="fa-solid fa-chevron-right settings-menu-arrow"></i></button>
     </div>
@@ -396,6 +404,18 @@ input::placeholder{color:rgba(255,255,255,0.3);}
       </div>
     </div>
 
+    <!-- VIEW AUTO TRACE -->
+    <div class="settings-view" data-view="autotrace">
+      <div class="setting-section">
+        <div class="section-head"><div class="section-icon"><i class="fa-solid fa-bezier-curve"></i></div><div><h3>Auto Trace</h3><p>Convert gambar ke Vector (SVG)</p></div></div>
+        <form class="preset-form" id="traceForm">
+          <div class="input-box"><i class="fa-regular fa-image"></i><input type="url" id="traceUrl" placeholder="https://contoh.com/logo.png" required autocomplete="off"></div>
+          <button class="action" id="traceBtn" type="submit"><i class="fa-solid fa-wand-magic-sparkles"></i> Proses Trace</button>
+        </form>
+        <div id="traceResult"></div>
+      </div>
+    </div>
+
     <div class="settings-view" data-view="prefs">
       <div class="setting-section">
         <div class="section-head"><div class="section-icon"><i class="fa-solid fa-sliders"></i></div><div><h3>Preferensi</h3><p>Pengaturan aplikasi</p></div></div>
@@ -408,7 +428,7 @@ input::placeholder{color:rgba(255,255,255,0.3);}
         <div class="section-head"><div class="section-icon"><i class="fa-solid fa-circle-info"></i></div><div><h3>Tentang</h3><p>Informasi aplikasi</p></div></div>
         <div class="about-info">
           <div class="about-row"><span>Aplikasi</span><span>AM PREMIUM</span></div>
-          <div class="about-row"><span>Versi</span><span>v2.3</span></div>
+          <div class="about-row"><span>Versi</span><span>v2.5</span></div>
           <div class="about-row"><span>Developer</span><span>@ryuutampan</span></div>
         </div>
       </div>
@@ -447,16 +467,13 @@ input::placeholder{color:rgba(255,255,255,0.3);}
 const SUPPORT_URL = "https://t.me/ryuutampan";
 const WA_CHANNEL_URL = "https://whatsapp.com/channel/0029Vb9BlgJFHWq5WF6Z3y1u";
 const API_BASE = "https://api.zyvor.my.id/api/am";
-
-// ✅ API Find Preset baru
 const PRESET_API = "https://api.nexadev.my.id/api/ampreset";
-
-const PRESET_TIMEOUT = 180000;
-const PRESET_MAX_RETRY = 2;
+const TRACE_API = "https://api.nexadev.my.id/api/autotrace/";
+const PRESET_TIMEOUT = 60000;
 const $ = id => document.getElementById(id);
 let toastTimer, currentEmail = "", currentOrderId = "", presetUrls = [];
 
-// ============ LIMIT SYSTEM (RESET 24 JAM) ============
+// ============ LIMIT SYSTEM ============
 const LIMIT_KEY = 'verifyLimit';
 const LIMIT_RESET_KEY = 'verifyLimitResetAt';
 const INFINITY_KEY = 'infinityMode';
@@ -474,12 +491,7 @@ function checkLimitReset() {
   }
   return false;
 }
-function getLimit() {
-  checkLimitReset();
-  const v = localStorage.getItem(LIMIT_KEY);
-  if (v === null) { localStorage.setItem(LIMIT_KEY, DEFAULT_LIMIT); return DEFAULT_LIMIT; }
-  return Math.max(0, parseInt(v) || 0);
-}
+function getLimit() { checkLimitReset(); const v = localStorage.getItem(LIMIT_KEY); if (v === null) { localStorage.setItem(LIMIT_KEY, DEFAULT_LIMIT); return DEFAULT_LIMIT; } return Math.max(0, parseInt(v) || 0); }
 function setLimit(n) { localStorage.setItem(LIMIT_KEY, n); updateLimitUI(); }
 function isInfinity() { return localStorage.getItem(INFINITY_KEY) === 'true'; }
 function setIsInfinity(v) { localStorage.setItem(INFINITY_KEY, v ? 'true' : 'false'); updateLimitUI(); }
@@ -488,200 +500,74 @@ function formatTimeLeft(ms) { const h = Math.floor(ms / (60*60*1000)); const m =
 function updateLimitUI() {
   const badge = $('limitBadge'); const text = $('limitText');
   if (!badge || !text) return;
-  if (isInfinity()) {
-    text.textContent = '∞ Unlimited';
-    badge.classList.add('infinity'); badge.classList.remove('low');
-    badge.title = 'Infinity Mode aktif';
-  } else {
-    const n = getLimit();
-    text.textContent = `${n}/${DEFAULT_LIMIT}`;
-    badge.classList.toggle('low', n === 0);
-    badge.classList.remove('infinity');
-    const t = getResetTimeLeft();
-    badge.title = t > 0 ? `Reset dalam ${formatTimeLeft(t)}` : 'Limit penuh';
+  if (isInfinity()) { text.textContent = '∞ Unlimited'; badge.classList.add('infinity'); badge.classList.remove('low'); badge.title = 'Infinity Mode aktif'; }
+  else {
+    const n = getLimit(); text.textContent = `${n}/${DEFAULT_LIMIT}`; badge.classList.toggle('low', n === 0); badge.classList.remove('infinity');
+    const t = getResetTimeLeft(); badge.title = t > 0 ? `Reset dalam ${formatTimeLeft(t)}` : 'Limit penuh';
   }
 }
 
-// ============ HISTORY SYSTEM ============
+// ============ HISTORY ============
 const HISTORY_KEY = 'verifyHistory';
 const HISTORY_MAX = 50;
-
-function getHistory() {
-  try { const raw = localStorage.getItem(HISTORY_KEY); if (!raw) return []; const arr = JSON.parse(raw); if (!Array.isArray(arr)) return []; return arr; } catch { return []; }
-}
-function saveHistoryEntry(entry) {
-  const list = getHistory(); list.unshift(entry);
-  if (list.length > HISTORY_MAX) list.length = HISTORY_MAX;
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
-  updateHistoryBadge();
-}
+function getHistory() { try { const raw = localStorage.getItem(HISTORY_KEY); if (!raw) return []; const arr = JSON.parse(raw); if (!Array.isArray(arr)) return []; return arr; } catch { return []; } }
+function saveHistoryEntry(entry) { const list = getHistory(); list.unshift(entry); if (list.length > HISTORY_MAX) list.length = HISTORY_MAX; localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); updateHistoryBadge(); }
 function clearHistory() { localStorage.removeItem(HISTORY_KEY); updateHistoryBadge(); renderHistory(); }
-function updateHistoryBadge() {
-  const badge = $('historyCountBadge'); if (!badge) return;
-  const count = getHistory().length;
-  badge.textContent = count;
-  badge.style.display = count > 0 ? 'inline-block' : 'none';
-}
-function formatDate(ts) {
-  const d = new Date(ts);
-  const dd = String(d.getDate()).padStart(2, '0');
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  const yyyy = d.getFullYear();
-  const hh = String(d.getHours()).padStart(2, '0');
-  const min = String(d.getMinutes()).padStart(2, '0');
-  return `${dd}/${mm}/${yyyy} • ${hh}:${min}`;
-}
+function updateHistoryBadge() { const badge = $('historyCountBadge'); if (!badge) return; const count = getHistory().length; badge.textContent = count; badge.style.display = count > 0 ? 'inline-block' : 'none'; }
+function formatDate(ts) { const d = new Date(ts); const dd = String(d.getDate()).padStart(2, '0'); const mm = String(d.getMonth() + 1).padStart(2, '0'); const yyyy = d.getFullYear(); const hh = String(d.getHours()).padStart(2, '0'); const min = String(d.getMinutes()).padStart(2, '0'); return `${dd}/${mm}/${yyyy} • ${hh}:${min}`; }
 function renderHistory() {
-  const container = $('historyListContainer'); const subtitle = $('historySubtitle');
-  if (!container) return;
+  const container = $('historyListContainer'); const subtitle = $('historySubtitle'); if (!container) return;
   const list = getHistory();
-  if (list.length === 0) {
-    subtitle.textContent = 'Belum ada riwayat';
-    container.innerHTML = `<div class="history-empty"><i class="fa-solid fa-inbox"></i><p>Belum ada riwayat verifikasi.<br>Riwayat akan muncul setelah Anda berhasil verifikasi.</p></div>`;
-    return;
-  }
+  if (list.length === 0) { subtitle.textContent = 'Belum ada riwayat'; container.innerHTML = `<div class="history-empty"><i class="fa-solid fa-inbox"></i><p>Belum ada riwayat verifikasi.<br>Riwayat akan muncul setelah Anda berhasil verifikasi.</p></div>`; return; }
   subtitle.textContent = `${list.length} verifikasi tercatat`;
-  const itemsHTML = list.map(item => `
-    <div class="history-card">
-      <div class="history-top">
-        <div class="history-icon"><i class="fa-solid fa-circle-check"></i></div>
-        <div class="history-info">
-          <div class="history-email">${escapeHtml(item.email || '-')}</div>
-          <div class="history-order">${escapeHtml(item.orderId || '-')}</div>
-        </div>
-      </div>
-      <div class="history-meta">
-        <span>${formatDate(item.timestamp || Date.now())}</span>
-        <span class="history-status">${escapeHtml(item.status || 'Aktif')}</span>
-      </div>
-    </div>`).join('');
+  const itemsHTML = list.map(item => `<div class="history-card"><div class="history-top"><div class="history-icon"><i class="fa-solid fa-circle-check"></i></div><div class="history-info"><div class="history-email">${escapeHtml(item.email || '-')}</div><div class="history-order">${escapeHtml(item.orderId || '-')}</div></div></div><div class="history-meta"><span>${formatDate(item.timestamp || Date.now())}</span><span class="history-status">${escapeHtml(item.status || 'Aktif')}</span></div></div>`).join('');
   container.innerHTML = `<div class="history-list">${itemsHTML}</div><button class="history-clear-btn" id="clearHistoryBtn"><i class="fa-solid fa-trash"></i> Hapus Semua Riwayat</button>`;
   $('clearHistoryBtn').addEventListener('click', () => { sfx.click(); if (confirm('Hapus semua riwayat verifikasi?')) { clearHistory(); toast('Riwayat dihapus'); } });
   gsap.fromTo('.history-card', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.05, ease: 'power2.out' });
 }
 
-// ============ LONG PRESS LOGO → INFINITY ============
+// ============ LONG PRESS LOGO ============
 let logoTimer = null;
 const logoBtn = $('logoBtn');
-function startLogoPress(e) {
-  e.preventDefault();
-  if (logoTimer) clearTimeout(logoTimer);
-  logoTimer = setTimeout(() => {
-    logoTimer = null;
-    const newMode = !isInfinity();
-    setIsInfinity(newMode);
-    initAudio();
-    if (newMode) { sfx.success(); toast('👑 Infinity Mode ON — Limit tidak akan berkurang'); triggerStarBurst(); fireConfetti(); }
-    else { sfx.click(); toast('Infinity Mode OFF'); }
-    if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
-  }, 2000);
-}
+function startLogoPress(e) { e.preventDefault(); if (logoTimer) clearTimeout(logoTimer); logoTimer = setTimeout(() => { logoTimer = null; const newMode = !isInfinity(); setIsInfinity(newMode); initAudio(); if (newMode) { sfx.success(); toast('👑 Infinity Mode ON'); triggerStarBurst(); fireConfetti(); } else { sfx.click(); toast('Infinity Mode OFF'); } if (navigator.vibrate) navigator.vibrate([80, 40, 80]); }, 2000); }
 function cancelLogoPress() { if (logoTimer) { clearTimeout(logoTimer); logoTimer = null; } }
-logoBtn.addEventListener('pointerdown', startLogoPress);
-logoBtn.addEventListener('pointerup', cancelLogoPress);
-logoBtn.addEventListener('pointerleave', cancelLogoPress);
-logoBtn.addEventListener('pointercancel', cancelLogoPress);
-logoBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+logoBtn.addEventListener('pointerdown', startLogoPress); logoBtn.addEventListener('pointerup', cancelLogoPress); logoBtn.addEventListener('pointerleave', cancelLogoPress); logoBtn.addEventListener('pointercancel', cancelLogoPress); logoBtn.addEventListener('contextmenu', (e) => e.preventDefault());
 
-// ============ GENERATE ORDER ID ============
-function generateOrderID() {
-  const r = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-  return `RYU.${r(1000,9999)}.${r(1000,9999)}.${r(1000,9999)}.${r(10000,99999)}`;
-}
+// ============ GENERATE & COPY ============
+function generateOrderID() { const r = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min; return `RYU.${r(1000,9999)}.${r(1000,9999)}.${r(1000,9999)}.${r(10000,99999)}`; }
 function copyOrderId() { if(!currentOrderId) return; navigator.clipboard.writeText(currentOrderId).then(() => { sfx.click(); toast('Order ID disalin!'); }).catch(() => toast('Gagal menyalin.')); }
-function copyPresetUrl(url) { if(!url) return; navigator.clipboard.writeText(url).then(() => { sfx.click(); toast('Link preset disalin!'); }).catch(() => toast('Gagal menyalin.')); }
+function copyPresetUrl(url) { if(!url) return; navigator.clipboard.writeText(url).then(() => { sfx.click(); toast('Link disalin!'); }).catch(() => toast('Gagal menyalin.')); }
 
 // ============ AUDIO ============
 let audioCtx = null;
 let soundEnabled = localStorage.getItem('soundEnabled') !== 'false';
 function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
-function playTone(freq, duration = 0.08, type = 'sine', vol = 0.08) {
-  if (!soundEnabled || !audioCtx) return;
-  const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-  osc.type = type; osc.frequency.value = freq;
-  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-  osc.connect(gain); gain.connect(audioCtx.destination);
-  osc.start(); osc.stop(audioCtx.currentTime + duration);
-}
-const sfx = {
-  click: () => playTone(1200, 0.04, 'square', 0.03),
-  error: () => playTone(150, 0.25, 'sawtooth', 0.08),
-  boot: () => playTone(2000, 0.02, 'square', 0.02),
-  success: () => { playTone(261.63, 0.6, 'sine', 0.1); setTimeout(()=>playTone(329.63, 0.6, 'sine', 0.1), 100); setTimeout(()=>playTone(392.00, 0.6, 'sine', 0.1), 200); setTimeout(()=>playTone(523.25, 1.0, 'sine', 0.12), 300); setTimeout(()=>playTone(1046.50, 0.8, 'triangle', 0.06), 450); }
-};
-function updateSoundUI() {
-  $('soundIcon').className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
-  $('soundBtn').classList.toggle('muted', !soundEnabled);
-  const st = $('soundToggle'); if(st) st.classList.toggle('on', soundEnabled);
-}
+function playTone(freq, duration = 0.08, type = 'sine', vol = 0.08) { if (!soundEnabled || !audioCtx) return; const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.type = type; osc.frequency.value = freq; gain.gain.setValueAtTime(vol, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + duration); }
+const sfx = { click: () => playTone(1200, 0.04, 'square', 0.03), error: () => playTone(150, 0.25, 'sawtooth', 0.08), boot: () => playTone(2000, 0.02, 'square', 0.02), success: () => { playTone(261.63, 0.6, 'sine', 0.1); setTimeout(()=>playTone(329.63, 0.6, 'sine', 0.1), 100); setTimeout(()=>playTone(392.00, 0.6, 'sine', 0.1), 200); setTimeout(()=>playTone(523.25, 1.0, 'sine', 0.12), 300); setTimeout(()=>playTone(1046.50, 0.8, 'triangle', 0.06), 450); } };
+function updateSoundUI() { $('soundIcon').className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'; $('soundBtn').classList.toggle('muted', !soundEnabled); const st = $('soundToggle'); if(st) st.classList.toggle('on', soundEnabled); }
 updateSoundUI();
 $('soundBtn').addEventListener('click', () => { soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled); updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); } });
 document.addEventListener('pointerdown', initAudio, { once: true });
 
 // ============ BINTANG & CONFETTI ============
-function createStar(isBurst = false) {
-  const star = document.createElement('div'); star.classList.add('shooting-star');
-  let startX, startY;
-  if (isBurst) { startX = Math.random() * window.innerWidth; startY = -50; }
-  else { startX = Math.random() * window.innerWidth; startY = Math.random() * (window.innerHeight / 2); }
-  star.style.left = startX + 'px'; star.style.top = startY + 'px';
-  document.getElementById('starContainer').appendChild(star);
-  const dist = isBurst ? 600 : 400; const dur = isBurst ? (1 + Math.random()) : (2 + Math.random() * 2);
-  gsap.set(star, { opacity: 1 });
-  gsap.to(star, { x: -dist, y: dist, opacity: 0, duration: dur, ease: "power1.in", onComplete: () => star.remove() });
-}
+function createStar(isBurst = false) { const star = document.createElement('div'); star.classList.add('shooting-star'); let startX, startY; if (isBurst) { startX = Math.random() * window.innerWidth; startY = -50; } else { startX = Math.random() * window.innerWidth; startY = Math.random() * (window.innerHeight / 2); } star.style.left = startX + 'px'; star.style.top = startY + 'px'; document.getElementById('starContainer').appendChild(star); const dist = isBurst ? 600 : 400; const dur = isBurst ? (1 + Math.random()) : (2 + Math.random() * 2); gsap.set(star, { opacity: 1 }); gsap.to(star, { x: -dist, y: dist, opacity: 0, duration: dur, ease: "power1.in", onComplete: () => star.remove() }); }
 setInterval(() => createStar(false), 1500);
 function triggerStarBurst() { for(let i=0; i<25; i++) setTimeout(() => createStar(true), i * 80); }
-function fireConfetti() {
-  var duration = 3 * 1000; var animationEnd = Date.now() + duration;
-  var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
-  var colors = ['#ffffff', '#cccccc', '#4ade80', '#a1a1aa'];
-  confetti({ particleCount: 150, spread: 100, origin: { y: 0.5 }, colors: colors, zIndex: 9999 });
-  var interval = setInterval(function() {
-    var timeLeft = animationEnd - Date.now();
-    if (timeLeft <= 0) return clearInterval(interval);
-    var particleCount = 40 * (timeLeft / duration);
-    confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 }, colors: colors }));
-  }, 250);
-}
+function fireConfetti() { var duration = 3 * 1000; var animationEnd = Date.now() + duration; var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 }; var colors = ['#ffffff', '#cccccc', '#4ade80', '#a1a1aa']; confetti({ particleCount: 150, spread: 100, origin: { y: 0.5 }, colors: colors, zIndex: 9999 }); var interval = setInterval(function() { var timeLeft = animationEnd - Date.now(); if (timeLeft <= 0) return clearInterval(interval); var particleCount = 40 * (timeLeft / duration); confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 }, colors: colors })); }, 250); }
 
-function updateClock() {
-  const now = new Date();
-  const time = now.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit', second:'2-digit', hour12: false});
-  const date = now.toLocaleDateString('id-ID', {day:'2-digit', month:'short', year:'numeric'});
-  $('clockTime').textContent = time.replace(/\./g, ':'); $('clockDate').textContent = date.toUpperCase();
-}
+function updateClock() { const now = new Date(); const time = now.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit', second:'2-digit', hour12: false}); const date = now.toLocaleDateString('id-ID', {day:'2-digit', month:'short', year:'numeric'}); $('clockTime').textContent = time.replace(/\./g, ':'); $('clockDate').textContent = date.toUpperCase(); }
 setInterval(updateClock, 1000); updateClock();
 
-const bootLines = [
-  { cmd: 'INIT_SECURE_PROTOCOL', status: '[OK]' }, { cmd: 'CHECK_ENV_INTEGRITY', status: '[OK]' },
-  { cmd: 'LOAD_CRYPTO_MODULES', status: '[OK]' }, { cmd: 'VERIFY_ACCESS_TOKEN', status: '[OK]' },
-  { cmd: 'SYSTEM_READY', status: '' }
-];
-async function runBootSequence() {
-  const terminal = $('bootTerminal'); const delay = ms => new Promise(r => setTimeout(r, ms));
-  for (let i = 0; i < bootLines.length; i++) {
-    await delay(300); const line = bootLines[i];
-    const div = document.createElement('div'); div.className = 'boot-line';
-    div.innerHTML = `<span class="prompt">></span><span class="cmd"> ${line.cmd}</span>${line.status ? `<span class="status">${line.status}</span>` : '<span class="boot-cursor"></span>'}`;
-    terminal.appendChild(div); gsap.to(div, { opacity: 1, duration: 0.15 }); sfx.boot();
-  }
-  await delay(700);
-  gsap.to('#bootScreen', { opacity: 0, duration: 0.5, ease: 'power2.inOut', onComplete: () => { $('bootScreen').style.display = 'none'; $('onboardScreen').classList.remove('hidden'); gsap.fromTo("#onboardScreen", {opacity: 0}, {opacity: 1, duration: 0.5}); }});
-}
+// ============ BOOT ============
+const bootLines = [{ cmd: 'INIT_SECURE_PROTOCOL', status: '[OK]' }, { cmd: 'CHECK_ENV_INTEGRITY', status: '[OK]' }, { cmd: 'LOAD_CRYPTO_MODULES', status: '[OK]' }, { cmd: 'VERIFY_ACCESS_TOKEN', status: '[OK]' }, { cmd: 'SYSTEM_READY', status: '' }];
+async function runBootSequence() { const terminal = $('bootTerminal'); const delay = ms => new Promise(r => setTimeout(r, ms)); for (let i = 0; i < bootLines.length; i++) { await delay(300); const line = bootLines[i]; const div = document.createElement('div'); div.className = 'boot-line'; div.innerHTML = `<span class="prompt">></span><span class="cmd"> ${line.cmd}</span>${line.status ? `<span class="status">${line.status}</span>` : '<span class="boot-cursor"></span>'}`; terminal.appendChild(div); gsap.to(div, { opacity: 1, duration: 0.15 }); sfx.boot(); } await delay(700); gsap.to('#bootScreen', { opacity: 0, duration: 0.5, ease: 'power2.inOut', onComplete: () => { $('bootScreen').style.display = 'none'; $('onboardScreen').classList.remove('hidden'); gsap.fromTo("#onboardScreen", {opacity: 0}, {opacity: 1, duration: 0.5}); }}); }
 window.addEventListener('load', runBootSequence);
 
+// ============ ONBOARDING ============
 let currentSlide = 0; const totalSlides = 4;
 const track = $('onboardTrack'); const dots = document.querySelectorAll('.onboard-dot'); const nextBtn = $('onboardNextBtn');
 let isDraggingOnboard = false, dragStartX = 0, dragCurrentX = 0;
-function goToSlide(index) {
-  if (index < 0) index = 0; if (index >= totalSlides) { finishOnboarding(); return; }
-  currentSlide = index;
-  gsap.to(track, { xPercent: -100 * currentSlide, duration: 0.5, ease: "power3.out" });
-  dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
-  nextBtn.innerHTML = currentSlide === totalSlides - 1 ? 'Mulai <i class="fa-solid fa-check"></i>' : 'Lanjut <i class="fa-solid fa-arrow-right"></i>';
-}
+function goToSlide(index) { if (index < 0) index = 0; if (index >= totalSlides) { finishOnboarding(); return; } currentSlide = index; gsap.to(track, { xPercent: -100 * currentSlide, duration: 0.5, ease: "power3.out" }); dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide)); nextBtn.innerHTML = currentSlide === totalSlides - 1 ? 'Mulai <i class="fa-solid fa-check"></i>' : 'Lanjut <i class="fa-solid fa-arrow-right"></i>'; }
 function finishOnboarding() { sfx.click(); gsap.to('#onboardScreen', { opacity: 0, y: -30, duration: 0.5, ease: 'power2.inOut', onComplete: () => { $('onboardScreen').style.display = 'none'; startMainAnimations(); }}); }
 nextBtn.addEventListener('click', () => { sfx.click(); goToSlide(currentSlide + 1); });
 $('onboardSkipBtn').addEventListener('click', () => finishOnboarding());
@@ -689,20 +575,7 @@ track.addEventListener('pointerdown', (e) => { isDraggingOnboard = true; dragSta
 window.addEventListener('pointermove', (e) => { if (!isDraggingOnboard) return; dragCurrentX = e.clientX; const deltaX = dragCurrentX - dragStartX; gsap.set(track, { xPercent: (-100 * currentSlide) + ((deltaX / window.innerWidth) * 100) }); });
 window.addEventListener('pointerup', () => { if (!isDraggingOnboard) return; isDraggingOnboard = false; const deltaX = dragCurrentX - dragStartX; if (deltaX < -50) goToSlide(currentSlide + 1); else if (deltaX > 50) goToSlide(currentSlide - 1); else goToSlide(currentSlide); });
 
-function startMainAnimations() {
-  checkLimitReset();
-  updateLimitUI();
-  updateHistoryBadge();
-  const tl = gsap.timeline();
-  tl.to("#appWrapper", { opacity: 1, pointerEvents: "auto", duration: 0.1 })
-    .to("#header", { opacity: 1, y: 0, duration: 0.8, startAt: { y: -20 }, ease: "power3.out" })
-    .to("#heroTag", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 15 }, ease: "power2.out" }, "-=0.4")
-    .to("#heroTitle", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 15 }, ease: "power2.out" }, "-=0.4")
-    .to("#heroSub", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 15 }, ease: "power2.out" }, "-=0.4")
-    .to("#mainCard", { opacity: 1, y: 0, duration: 0.8, startAt: { y: 40 }, ease: "back.out(1.5)" }, "-=0.2")
-    .to("#sysInfo", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 20 }, ease: "power2.out" }, "-=0.4")
-    .call(() => { if (localStorage.getItem('waPopupShown') !== 'true') setTimeout(() => showWaPopup(), 800); });
-}
+function startMainAnimations() { checkLimitReset(); updateLimitUI(); updateHistoryBadge(); const tl = gsap.timeline(); tl.to("#appWrapper", { opacity: 1, pointerEvents: "auto", duration: 0.1 }).to("#header", { opacity: 1, y: 0, duration: 0.8, startAt: { y: -20 }, ease: "power3.out" }).to("#heroTag", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 15 }, ease: "power2.out" }, "-=0.4").to("#heroTitle", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 15 }, ease: "power2.out" }, "-=0.4").to("#heroSub", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 15 }, ease: "power2.out" }, "-=0.4").to("#mainCard", { opacity: 1, y: 0, duration: 0.8, startAt: { y: 40 }, ease: "back.out(1.5)" }, "-=0.2").to("#sysInfo", { opacity: 1, y: 0, duration: 0.6, startAt: { y: 20 }, ease: "power2.out" }, "-=0.4").call(() => { if (localStorage.getItem('waPopupShown') !== 'true') setTimeout(() => showWaPopup(), 800); }); }
 function animateScreenOut(el, callback) { gsap.to(el, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in", onComplete: () => { el.classList.add("hidden"); gsap.set(el, { clearProps: "all" }); if (callback) callback(); } }); }
 function animateScreenIn(el) { el.classList.remove("hidden"); gsap.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", delay: 0.1 }); }
 
@@ -714,17 +587,7 @@ $('waSkipBtn').addEventListener('click', () => { sfx.click(); hideWaPopup(true);
 $('waPopup').addEventListener('click', (e) => { if (e.target.id === 'waPopup') hideWaPopup(true); });
 
 // ============ LIMIT POPUP ============
-function showLimitPopup() {
-  const popup = $('limitPopup');
-  if (popup.classList.contains('show')) {
-    const card = popup.querySelector('.limit-card');
-    if (card) gsap.fromTo(card, { scale: 1 }, { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1, ease: 'power2.inOut' });
-    return;
-  }
-  const n = getLimit(); const t = getResetTimeLeft();
-  $('limitDesc').innerHTML = `Kuota verifikasi Anda telah habis (<b>${n}/${DEFAULT_LIMIT}</b>).<br>Limit akan reset otomatis dalam <b>${formatTimeLeft(t)}</b>.<br>Atau chat owner untuk membeli limit tambahan.`;
-  popup.classList.remove('hidden'); void popup.offsetWidth; popup.classList.add('show'); sfx.error();
-}
+function showLimitPopup() { const popup = $('limitPopup'); if (popup.classList.contains('show')) { const card = popup.querySelector('.limit-card'); if (card) gsap.fromTo(card, { scale: 1 }, { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1, ease: 'power2.inOut' }); return; } const n = getLimit(); const t = getResetTimeLeft(); $('limitDesc').innerHTML = `Kuota verifikasi Anda telah habis (<b>${n}/${DEFAULT_LIMIT}</b>).<br>Limit akan reset otomatis dalam <b>${formatTimeLeft(t)}</b>.<br>Atau chat owner untuk membeli limit tambahan.`; popup.classList.remove('hidden'); void popup.offsetWidth; popup.classList.add('show'); sfx.error(); }
 function hideLimitPopup() { const popup = $('limitPopup'); popup.classList.remove('show'); setTimeout(() => { popup.classList.add('hidden'); }, 400); }
 $('limitChatBtn').addEventListener('click', () => { sfx.click(); window.open(SUPPORT_URL, '_blank', 'noopener'); });
 $('limitCloseBtn').addEventListener('click', () => { sfx.click(); hideLimitPopup(); });
@@ -733,104 +596,68 @@ $('limitPopup').addEventListener('click', (e) => { if (e.target.id === 'limitPop
 
 // ============ SETTINGS ============
 let settingsOpen = false; let currentView = 'menu';
-const VIEW_TITLES = { menu: 'Pengaturan', history: 'Riwayat', findpreset: 'Find Preset', prefs: 'Preferensi', about: 'Tentang' };
-function switchView(name, instant = false) {
-  const views = document.querySelectorAll('.settings-view'); const current = document.querySelector('.settings-view.active'); const target = document.querySelector(`.settings-view[data-view="${name}"]`);
-  if (!target) return; if (current === target && !instant) return;
-  currentView = name;
-  $('settingsTitle').textContent = VIEW_TITLES[name] || 'Pengaturan';
-  const backBtn = $('settingsBackBtn');
-  if (name === 'menu') backBtn.classList.add('is-hidden'); else backBtn.classList.remove('is-hidden');
-  $('settingsPanel').scrollTop = 0;
-  if (instant) { views.forEach(v => v.classList.toggle('active', v === target)); }
-  else { if (current) current.classList.remove('active'); target.classList.add('active'); }
-  if (name === 'history') renderHistory();
-}
-function openSettings() {
-  if (settingsOpen) return; settingsOpen = true; sfx.click(); initAudio();
-  document.body.style.overflow = 'hidden';
-  const panel = $('settingsPanel'); panel.classList.remove('hidden'); panel.scrollTop = 0;
-  switchView('menu', true); updateHistoryBadge();
-  gsap.fromTo(panel, { x: '100%' }, { x: '0%', duration: 0.55, ease: 'power3.out' });
-  gsap.to('#settingsBtn span:nth-child(1)', { rotation: 45, y: 6, duration: 0.3, ease: 'back.out(2)' });
-  gsap.to('#settingsBtn span:nth-child(2)', { scaleX: 0, opacity: 0, duration: 0.2 });
-  gsap.to('#settingsBtn span:nth-child(3)', { rotation: -45, y: -6, duration: 0.3, ease: 'back.out(2)' });
-  const items = document.querySelectorAll('.settings-view[data-view="menu"] .settings-menu-item');
-  gsap.fromTo(items, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, delay: 0.2, ease: 'power2.out' });
-}
-function closeSettings() {
-  if (!settingsOpen) return; settingsOpen = false; sfx.click();
-  gsap.to('#settingsBtn span:nth-child(1)', { rotation: 0, y: 0, duration: 0.3, ease: 'back.out(2)' });
-  gsap.to('#settingsBtn span:nth-child(2)', { scaleX: 1, opacity: 1, duration: 0.25, delay: 0.05 });
-  gsap.to('#settingsBtn span:nth-child(3)', { rotation: 0, y: 0, duration: 0.3, ease: 'back.out(2)' });
-  gsap.to('#settingsPanel', { x: '100%', duration: 0.4, ease: 'power3.in', onComplete: () => { $('settingsPanel').classList.add('hidden'); document.body.style.overflow = ''; } });
-}
-document.querySelectorAll('.settings-menu-item').forEach(item => {
-  item.addEventListener('click', () => { const target = item.dataset.target; if (!target) return; sfx.click(); switchView(target); });
-});
+const VIEW_TITLES = { menu: 'Pengaturan', history: 'Riwayat', findpreset: 'Find Preset', autotrace: 'Auto Trace', prefs: 'Preferensi', about: 'Tentang' };
+function switchView(name, instant = false) { const views = document.querySelectorAll('.settings-view'); const current = document.querySelector('.settings-view.active'); const target = document.querySelector(`.settings-view[data-view="${name}"]`); if (!target) return; if (current === target && !instant) return; currentView = name; $('settingsTitle').textContent = VIEW_TITLES[name] || 'Pengaturan'; const backBtn = $('settingsBackBtn'); if (name === 'menu') backBtn.classList.add('is-hidden'); else backBtn.classList.remove('is-hidden'); $('settingsPanel').scrollTop = 0; if (instant) { views.forEach(v => v.classList.toggle('active', v === target)); } else { if (current) current.classList.remove('active'); target.classList.add('active'); } if (name === 'history') renderHistory(); }
+function openSettings() { if (settingsOpen) return; settingsOpen = true; sfx.click(); initAudio(); document.body.style.overflow = 'hidden'; const panel = $('settingsPanel'); panel.classList.remove('hidden'); panel.scrollTop = 0; switchView('menu', true); updateHistoryBadge(); gsap.fromTo(panel, { x: '100%' }, { x: '0%', duration: 0.55, ease: 'power3.out' }); gsap.to('#settingsBtn span:nth-child(1)', { rotation: 45, y: 6, duration: 0.3, ease: 'back.out(2)' }); gsap.to('#settingsBtn span:nth-child(2)', { scaleX: 0, opacity: 0, duration: 0.2 }); gsap.to('#settingsBtn span:nth-child(3)', { rotation: -45, y: -6, duration: 0.3, ease: 'back.out(2)' }); const items = document.querySelectorAll('.settings-view[data-view="menu"] .settings-menu-item'); gsap.fromTo(items, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, delay: 0.2, ease: 'power2.out' }); }
+function closeSettings() { if (!settingsOpen) return; settingsOpen = false; sfx.click(); gsap.to('#settingsBtn span:nth-child(1)', { rotation: 0, y: 0, duration: 0.3, ease: 'back.out(2)' }); gsap.to('#settingsBtn span:nth-child(2)', { scaleX: 1, opacity: 1, duration: 0.25, delay: 0.05 }); gsap.to('#settingsBtn span:nth-child(3)', { rotation: 0, y: 0, duration: 0.3, ease: 'back.out(2)' }); gsap.to('#settingsPanel', { x: '100%', duration: 0.4, ease: 'power3.in', onComplete: () => { $('settingsPanel').classList.add('hidden'); document.body.style.overflow = ''; } }); }
+document.querySelectorAll('.settings-menu-item').forEach(item => { item.addEventListener('click', () => { const target = item.dataset.target; if (!target) return; sfx.click(); switchView(target); }); });
 $('settingsBtn').addEventListener('click', () => { if (settingsOpen) closeSettings(); else openSettings(); });
 $('settingsBackBtn').addEventListener('click', () => { if (currentView === 'menu') closeSettings(); else { sfx.click(); switchView('menu'); } });
 $('closeSettings').addEventListener('click', closeSettings);
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    if ($('limitPopup').classList.contains('show')) { hideLimitPopup(); return; }
-    if ($('waPopup').classList.contains('show')) { hideWaPopup(true); return; }
-    if (settingsOpen) { if (currentView === 'menu') closeSettings(); else switchView('menu'); }
-  }
-});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if ($('limitPopup').classList.contains('show')) { hideLimitPopup(); return; } if ($('waPopup').classList.contains('show')) { hideWaPopup(true); return; } if (settingsOpen) { if (currentView === 'menu') closeSettings(); else switchView('menu'); } } });
 $('soundPrefItem').addEventListener('click', () => { soundEnabled = !soundEnabled; localStorage.setItem('soundEnabled', soundEnabled); updateSoundUI(); if (soundEnabled) { initAudio(); sfx.click(); } });
 
 // ============================================================
-// FIND PRESET — API NEXADEV (JSON baru)
+// FIND PRESET (API NEXADEV)
 // ============================================================
 const presetForm = $('presetForm'); const presetBtn = $('presetBtn');
 const presetUrlInput = $('presetUrl'); const presetResult = $('presetResult');
+let isFetchingPreset = false;
 
 async function fetchPresetMultiAttempt(url) {
   const apiUrl = `${PRESET_API}?url=${encodeURIComponent(url)}`;
   const strategies = [
     { label: 'Direct',  url: apiUrl },
     { label: 'Proxy A', url: `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}` },
-    { label: 'Proxy B', url: `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(apiUrl)}` },
-    { label: 'Proxy C', url: `https://corsproxy.io/?${encodeURIComponent(apiUrl)}` }
+    { label: 'Proxy B', url: `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(apiUrl)}` }
   ];
-  const errors = [];
+  let lastErrorMsg = "";
+
   for (const s of strategies) {
-    for (let attempt = 1; attempt <= PRESET_MAX_RETRY; attempt++) {
-      try {
-        console.log(`[Preset] ${s.label} attempt ${attempt}/${PRESET_MAX_RETRY}`);
-        const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), PRESET_TIMEOUT);
-        const res = await fetch(s.url, { signal: ctrl.signal, mode: 'cors', cache: 'no-store', headers: { 'Accept': 'application/json' } });
-        clearTimeout(tid);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const text = await res.text();
-        let json;
-        try { json = JSON.parse(text); } catch { throw new Error('Response bukan JSON'); }
-        return json;
-      } catch (err) {
-        const isTimeout = err.name === 'AbortError';
-        const msg = isTimeout ? `Timeout ${PRESET_TIMEOUT / 1000}s` : (err.message || String(err));
-        errors.push(`${s.label} #${attempt}: ${msg}`);
-        if (attempt < PRESET_MAX_RETRY) continue;
+    try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), PRESET_TIMEOUT);
+      const res = await fetch(s.url, { signal: ctrl.signal, mode: 'cors', cache: 'no-store' });
+      clearTimeout(tid);
+      
+      if (!res.ok) {
+        if (res.status === 429) throw new Error('429');
+        throw new Error(`HTTP ${res.status}`);
       }
+      
+      const text = await res.text();
+      return JSON.parse(text);
+    } catch (err) {
+      lastErrorMsg = err.message;
+      if (err.message === '429') throw err;
     }
   }
-  const e = new Error('All attempts failed');
-  e.attempts = errors;
-  throw e;
+  throw new Error(lastErrorMsg || 'Semua percobaan gagal');
 }
 
 presetForm.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (isFetchingPreset) { toast('Sabar, masih mencari...'); return; }
+
   const url = presetUrlInput.value.trim();
   if (!url) { toast('Masukkan link TikTok'); presetUrlInput.focus(); return; }
   if (!/^https?:\/\//.test(url)) { toast('Link tidak valid'); return; }
 
   sfx.click(); initAudio();
+  isFetchingPreset = true;
   const original = presetBtn.innerHTML;
   presetBtn.disabled = true;
-  presetBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mencari... (sabar, API lemot)';
+  presetBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Mencari...';
   presetResult.innerHTML = `
     <div class="preset-skeleton">
       <div class="preset-skel-card"><div class="preset-skel-thumb"></div><div class="preset-skel-body"><div class="preset-skel-line"></div><div class="preset-skel-line short"></div><div class="preset-skel-line short"></div></div></div>
@@ -840,10 +667,9 @@ presetForm.addEventListener('submit', async (e) => {
   try {
     const json = await fetchPresetMultiAttempt(url);
 
-    // ✅ API nexadev: cek json.ok DAN ada preset
     if (!json || !json.ok) {
       sfx.error();
-      renderPresetNotFound(json?.message || 'Preset tidak ditemukan pada video/komentar ini.');
+      renderPresetNotFound(json?.message || 'Preset tidak ditemukan.');
       return;
     }
     if (!json.presets || !json.presets.length) {
@@ -856,9 +682,16 @@ presetForm.addEventListener('submit', async (e) => {
 
   } catch (err) {
     sfx.error();
-    const detail = (err.attempts || ['Unknown']).join('\n');
-    renderPresetError('Gagal Menghubungi Server', `Sudah dicoba ${err.attempts ? err.attempts.length : 0}x.\n\nDetail:\n${detail}`);
+    
+    if (err.message === '429') {
+      renderPresetError('API Sedang Limit (429)', 'Anda terlalu banyak melakukan request dalam waktu singkat.\nTunggu 1-2 menit lalu coba lagi.', false);
+      toast('API limit! Tunggu 1-2 menit.', 'error');
+    } else {
+      const fallbackUrl = `${PRESET_API}?url=${encodeURIComponent(url)}`;
+      renderPresetError('Gagal Menghubungi Server', `Koneksi diblokir browser (CORS) atau proxy sedang down.\n\nCoba buka link manual di bawah ini:`, true, fallbackUrl);
+    }
   } finally {
+    isFetchingPreset = false;
     presetBtn.disabled = false;
     presetBtn.innerHTML = original;
   }
@@ -867,9 +700,20 @@ presetForm.addEventListener('submit', async (e) => {
 function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function fmtNum(n) { if (!n && n !== 0) return '0'; if (n >= 1_000_000) return (n/1_000_000).toFixed(1).replace('.0','') + 'M'; if (n >= 1_000) return (n/1_000).toFixed(1).replace('.0','') + 'K'; return String(n); }
 function renderPresetNotFound(msg) { presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">Preset Tidak Ditemukan</b><span style="color:rgba(255,255,255,0.6);">${escapeHtml(msg)}</span></div></div>`; }
-function renderPresetError(title, detail) { presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div><b style="display:block;margin-bottom:3px;">${escapeHtml(title)}</b><div class="detail">${escapeHtml(detail)}</div></div></div>`; }
 
-// ✅ Render sesuai JSON nexadev
+function renderPresetError(title, detail, showManualBtn = false, fallbackUrl = '') {
+  let manualBtnHTML = '';
+  if (showManualBtn && fallbackUrl) {
+    manualBtnHTML = `
+      <button class="action" style="margin-top:12px; padding:12px; font-size:12px;" onclick="window.open('${fallbackUrl}', '_blank')">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Link API (Manual)
+      </button>
+      <p style="font-size:9px; color:rgba(255,255,255,0.4); margin-top:8px; text-align:center;">Copy JSON yang muncul, atau minta owner untuk fix CORS.</p>
+    `;
+  }
+  presetResult.innerHTML = `<div class="preset-empty"><i class="fa-solid fa-circle-exclamation"></i><div style="width:100%"><b style="display:block;margin-bottom:3px;">${escapeHtml(title)}</b><span style="color:rgba(255,255,255,0.6); white-space:pre-line;">${escapeHtml(detail)}</span>${manualBtnHTML}</div></div>`;
+}
+
 function renderPresetResult(result) {
   const vid = result.video || {};
   const author = result.author || {};
@@ -877,30 +721,22 @@ function renderPresetResult(result) {
   const thumb = vid.cover || '';
   const total = result.total || presets.length;
 
-  if (!presets.length) { renderPresetNotFound('Tidak ada preset di video ini.'); return; }
-
-  // simpan URL untuk handler onclick
   presetUrls = presets.map(p => p.download || p.url || '');
-
-  const avatarHtml = author.avatar
-    ? `<img src="${escapeHtml(author.avatar)}" alt="" class="preset-user-avatar" onerror="this.style.display='none'">`
-    : `<div class="preset-user-avatar-ph"><i class="fa-solid fa-user"></i></div>`;
+  const avatarHtml = author.avatar ? `<img src="${escapeHtml(author.avatar)}" alt="" class="preset-user-avatar" onerror="this.style.display='none'">` : `<div class="preset-user-avatar-ph"><i class="fa-solid fa-user"></i></div>`;
 
   const presetListHTML = presets.map((p, i) => {
     const label = String(p.type || 'PRESET').toUpperCase();
-    const openUrl = p.download || p.url || '';
     return `
       <div class="preset-link-item">
         <div class="preset-label">${escapeHtml(label)}</div>
         <div class="preset-url">${escapeHtml(p.url || '')}</div>
-        <button class="preset-btn primary" onclick="window.open(presetUrls[${i}], '_blank', 'noopener')" title="Buka / Download">
+        <button class="preset-btn primary" onclick="window.open(presetUrls[${i}], '_blank', 'noopener')" title="Buka">
           <i class="fa-solid ${p.download ? 'fa-download' : 'fa-arrow-up-right-from-square'}"></i>
         </button>
-        <button class="preset-btn" onclick="copyPresetUrl(presetUrls[${i}])" title="Salin Link">
+        <button class="preset-btn" onclick="copyPresetUrl(presetUrls[${i}])" title="Copy">
           <i class="fa-regular fa-copy"></i>
         </button>
-      </div>
-    `;
+      </div>`;
   }).join('');
 
   presetResult.innerHTML = `
@@ -911,23 +747,13 @@ function renderPresetResult(result) {
           <div class="preset-video-badge">✓ FOUND</div>
         </div>
         <div class="preset-video-info">
-          <div class="preset-user-row">
-            ${avatarHtml}
-            <div class="preset-user-name">@${escapeHtml(author.username || 'unknown')}<i class="fa-solid fa-circle-check"></i></div>
-          </div>
+          <div class="preset-user-row">${avatarHtml}<div class="preset-user-name">@${escapeHtml(author.username || 'unknown')}<i class="fa-solid fa-circle-check"></i></div></div>
           <div class="preset-caption">${escapeHtml((vid.description || 'Tidak ada deskripsi').replace(/\n+/g, ' '))}</div>
-          <div class="preset-video-stats">
-            <span><i class="fa-solid fa-eye"></i>${fmtNum(vid.views)}</span>
-            <span><i class="fa-solid fa-heart"></i>${fmtNum(vid.likes)}</span>
-            <span><i class="fa-solid fa-comment"></i>${fmtNum(vid.comments)}</span>
-          </div>
+          <div class="preset-video-stats"><span><i class="fa-solid fa-eye"></i>${fmtNum(vid.views)}</span><span><i class="fa-solid fa-heart"></i>${fmtNum(vid.likes)}</span><span><i class="fa-solid fa-comment"></i>${fmtNum(vid.comments)}</span></div>
         </div>
       </div>
       <div class="preset-list-section">
-        <div class="preset-list-header">
-          <i class="fa-solid fa-download"></i>${total} Preset Ditemukan
-          <span class="preset-found-tag">nexadev</span>
-        </div>
+        <div class="preset-list-header"><i class="fa-solid fa-download"></i>${total} Preset Ditemukan<span class="preset-found-tag">nexadev</span></div>
         <div class="preset-list">${presetListHTML}</div>
       </div>
     </div>`;
@@ -935,9 +761,115 @@ function renderPresetResult(result) {
   gsap.fromTo('.preset-link-item', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.06, delay: 0.1, ease: 'power2.out' });
 }
 
-// ============ APP LOGIC ============
-function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3000); }
-async function fetchDirect(url, ms = TIMEOUT) { const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), ms); try { const res = await fetch(url, { method:'GET', signal: ctrl.signal }); clearTimeout(t); return res; } catch(e) { clearTimeout(t); throw e; } }
+// ============================================================
+// AUTO TRACE (API NEXADEV)
+// ============================================================
+const traceForm = $('traceForm'); const traceBtn = $('traceBtn');
+const traceUrlInput = $('traceUrl'); const traceResult = $('traceResult');
+let isFetchingTrace = false;
+
+traceForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (isFetchingTrace) { toast('Sabar, masih memproses...'); return; }
+
+  const url = traceUrlInput.value.trim();
+  if (!url) { toast('Masukkan link gambar'); traceUrlInput.focus(); return; }
+  if (!/^https?:\/\//.test(url)) { toast('Link tidak valid'); return; }
+
+  sfx.click(); initAudio();
+  isFetchingTrace = true;
+  const original = traceBtn.innerHTML;
+  traceBtn.disabled = true;
+  traceBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses Vector...';
+  
+  traceResult.innerHTML = `
+    <div class="preset-skeleton">
+      <div class="trace-preview" style="display:flex;flex-direction:column;gap:10px;background:rgba(0,0,0,0.3);">
+        <i class="fa-solid fa-circle-notch fa-spin" style="font-size:24px;color:var(--orange);"></i>
+        <span style="font-size:11px;color:var(--muted);">Menunggu API...</span>
+      </div>
+    </div>`;
+
+  try {
+    const apiUrl = `${TRACE_API}?url=${encodeURIComponent(url)}`;
+    // Menggunakan proxy sebagai fallback jika CORS
+    let res;
+    try {
+      res = await fetch(apiUrl);
+    } catch (e) {
+      // Fallback CORS Proxy
+      res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`);
+    }
+
+    const json = await res.json();
+
+    // Handle 502 Bad Gateway / Error dari Cloudflare sesuai JSON yang lu kasih
+    if (json.cloudflare_error || json.error_code || (!res.ok && json.title)) {
+      sfx.error();
+      traceResult.innerHTML = `
+        <div class="preset-empty">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <div style="width:100%">
+            <b style="display:block;margin-bottom:3px;">${escapeHtml(json.title || 'Error API')}</b>
+            <span style="color:rgba(255,255,255,0.6); white-space:pre-line;">${escapeHtml(json.detail || 'Terjadi kesalahan pada server API.')}</span>
+            ${json.what_you_should_do ? `<div class="detail">${escapeHtml(json.what_you_should_do)}</div>` : ''}
+          </div>
+        </div>`;
+      return;
+    }
+
+    // Jika API Berhasil, cek hasilnya
+    // Asumsi API mengembalikan URL gambar SVG/Vector (json.result atau json.svg_url atau json.data.url)
+    const svgUrl = json.result || json.svg_url || json.url || json.data?.url;
+
+    if (!svgUrl) {
+      throw new Error('Respons API tidak valid (URL Vector tidak ditemukan)');
+    }
+
+    sfx.success();
+    traceResult.innerHTML = `
+      <div class="preset-result-card">
+        <div class="preset-list-section">
+          <div class="preset-list-header">
+            <i class="fa-solid fa-check-circle" style="color:var(--green);"></i> Berhasil Di-trace
+            <span class="preset-found-tag">nexadev</span>
+          </div>
+          <div class="trace-preview">
+            <img src="${escapeHtml(svgUrl)}" alt="Vector Result" onerror="this.style.display='none';this.parentElement.innerHTML='Gagal memuat preview';">
+          </div>
+          <div class="preset-link-item" style="margin-top:12px;">
+            <div class="preset-label">SVG</div>
+            <div class="preset-url">${escapeHtml(svgUrl)}</div>
+            <button class="preset-btn primary" onclick="window.open('${escapeHtml(svgUrl)}', '_blank', 'noopener')" title="Buka / Download">
+              <i class="fa-solid fa-download"></i>
+            </button>
+            <button class="preset-btn" onclick="copyPresetUrl('${escapeHtml(svgUrl)}')" title="Copy">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+      </div>`;
+      
+  } catch (err) {
+    sfx.error();
+    traceResult.innerHTML = `
+      <div class="preset-empty">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <div style="width:100%">
+          <b style="display:block;margin-bottom:3px;">Gagal Memproses</b>
+          <span style="color:rgba(255,255,255,0.6); white-space:pre-line;">${escapeHtml(err.message || 'Koneksi gagal ke server Auto Trace.')}</span>
+        </div>
+      </div>`;
+  } finally {
+    isFetchingTrace = false;
+    traceBtn.disabled = false;
+    traceBtn.innerHTML = original;
+  }
+});
+
+// ============ APP LOGIC (VERIFIKASI) ============
+function toast(msg, type = '') { const el = $('toast'); el.textContent = msg; el.className = 'toast show' + (type ? ' ' + type : ''); clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.classList.remove('show'); }, 3500); }
+async function fetchDirect(url, ms = 20000) { const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), ms); try { const res = await fetch(url, { method:'GET', signal: ctrl.signal }); clearTimeout(t); return res; } catch(e) { clearTimeout(t); throw e; } }
 function openGmail() { window.open('https://mail.google.com/mail/u/0/#spam','_blank','noopener'); }
 function showVerification(emailPrefill) { gsap.to("#sysInfo", { opacity: 0, y: -10, duration: 0.3, onComplete: () => { $('sysInfo').style.display = 'none'; } }); animateScreenOut($('sendScreen'), () => { if(emailPrefill) $('verifyEmail').value = emailPrefill; animateScreenIn($('verifyScreen')); $('step2').classList.add('active'); $('verifyEmail').focus(); }); }
 function showSend() { $('sysInfo').style.display = 'block'; gsap.to("#sysInfo", { opacity: 1, y: 0, duration: 0.4 }); animateScreenOut($('verifyScreen'), () => { animateScreenIn($('sendScreen')); $('step2').classList.remove('active'); $('successMail').classList.add('hidden'); }); }
@@ -946,14 +878,7 @@ function showPremium(data) {
   $('infoEmail').textContent = data.email || currentEmail || '-';
   $('infoOrder').innerHTML = `${currentOrderId} <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()"></i>`;
   if(data?.premium?.result?.expiryTimeMillis) { const d = new Date(Number(data.premium.result.expiryTimeMillis)); $('infoExpiry').textContent = d.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' }); } else { $('infoExpiry').textContent = "Sesuai Aplikasi"; }
-
-  saveHistoryEntry({
-    email: data.email || currentEmail || '-',
-    orderId: currentOrderId,
-    status: 'Aktif (Premium)',
-    timestamp: Date.now()
-  });
-
+  saveHistoryEntry({ email: data.email || currentEmail || '-', orderId: currentOrderId, status: 'Aktif (Premium)', timestamp: Date.now() });
   animateScreenOut($('verifyScreen'), () => {
     $('progress').classList.add('hidden'); animateScreenIn($('premiumScreen'));
     gsap.fromTo("#succIcon", { scale: 0.5, opacity: 0, rotation: -45 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.6, ease: "back.out(2)", onComplete: () => { gsap.to("#succIcon", { boxShadow: "0 0 40px 10px rgba(255,255,255,0.6)", duration: 0.5, yoyo: true, repeat: 1 }); } });
@@ -961,60 +886,31 @@ function showPremium(data) {
     gsap.fromTo("#premiumInfo .row", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.1, delay: 0.8 });
   });
 }
-$('resetBtn').onclick = () => {
-  sfx.click();
-  sessionCharged = false;
-  $('infoEmail').textContent = '-';
-  $('infoOrder').innerHTML = '- <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()"></i>';
-  $('infoExpiry').textContent = 'Sesuai Aplikasi';
-  currentOrderId = ""; currentEmail = "";
-  $('email').value = ""; $('verifyEmail').value = ""; $('verifyLink').value = "";
-  $('progress').classList.remove('hidden'); $('step2').classList.remove('active');
-  animateScreenOut($('premiumScreen'), () => { animateScreenIn($('sendScreen')); $('sysInfo').style.display = 'block'; gsap.to("#sysInfo", { opacity: 1, y: 0, duration: 0.4 }); });
-};
+$('resetBtn').onclick = () => { sfx.click(); sessionCharged = false; $('infoEmail').textContent = '-'; $('infoOrder').innerHTML = '- <i class="fa-regular fa-copy copy-icon" onclick="copyOrderId()"></i>'; $('infoExpiry').textContent = 'Sesuai Aplikasi'; currentOrderId = ""; currentEmail = ""; $('email').value = ""; $('verifyEmail').value = ""; $('verifyLink').value = ""; $('progress').classList.remove('hidden'); $('step2').classList.remove('active'); animateScreenOut($('premiumScreen'), () => { animateScreenIn($('sendScreen')); $('sysInfo').style.display = 'block'; gsap.to("#sysInfo", { opacity: 1, y: 0, duration: 0.4 }); }); };
 $('backBtn').onclick = () => { sfx.click(); showSend(); };
 
-$('skipBtn').onclick = () => {
-  if (!isInfinity() && getLimit() <= 0) { showLimitPopup(); return; }
-  sfx.click();
-  if (!isInfinity() && !sessionCharged) { setLimit(getLimit() - 1); sessionCharged = true; }
-  showVerification(null);
-};
-
+$('skipBtn').onclick = () => { if (!isInfinity() && getLimit() <= 0) { showLimitPopup(); return; } sfx.click(); if (!isInfinity() && !sessionCharged) { setLimit(getLimit() - 1); sessionCharged = true; } showVerification(null); };
 document.querySelectorAll('input').forEach(input => { input.addEventListener('focus', () => { setTimeout(() => input.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300); }); });
 
 $('sendForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const email = $('email').value.trim();
-  if (!email) return;
+  e.preventDefault(); const email = $('email').value.trim(); if (!email) return;
   if (!isInfinity() && getLimit() <= 0) { showLimitPopup(); return; }
-
-  sfx.click();
-  const btn = $('sendBtn');
-  const original = 'Kirim MagicLink <i class="fa-solid fa-arrow-right"></i>';
+  sfx.click(); const btn = $('sendBtn'); const original = 'Kirim MagicLink <i class="fa-solid fa-arrow-right"></i>';
   btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses...';
-
   try {
     const url = `${API_BASE}/sendv2?email=${encodeURIComponent(email)}`;
-    const res = await fetchDirect(url);
-    const json = await res.json();
+    const res = await fetchDirect(url); const json = await res.json();
     if (json.status !== true) { sfx.error(); toast(json.message || 'Gagal.'); return; }
     currentEmail = email;
     if (!isInfinity() && !sessionCharged) { setLimit(getLimit() - 1); sessionCharged = true; }
-    $('successMail').classList.remove('hidden');
-    showVerification(email);
+    $('successMail').classList.remove('hidden'); showVerification(email);
   } catch (err) {
     if (err instanceof TypeError) {
       if (!navigator.onLine) { sfx.error(); toast('Tidak ada koneksi internet!'); return; }
-      currentEmail = email;
-      if (!isInfinity() && !sessionCharged) { setLimit(getLimit() - 1); sessionCharged = true; }
-      $('successMail').classList.remove('hidden');
-      showVerification(email);
+      currentEmail = email; if (!isInfinity() && !sessionCharged) { setLimit(getLimit() - 1); sessionCharged = true; }
+      $('successMail').classList.remove('hidden'); showVerification(email);
     } else { sfx.error(); toast('Koneksi gagal. Coba lagi.'); }
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = original;
-  }
+  } finally { btn.disabled = false; btn.innerHTML = original; }
 });
 
 $('verifyForm').addEventListener('submit', async e => {
@@ -1024,17 +920,22 @@ $('verifyForm').addEventListener('submit', async e => {
   sfx.click(); const btn = $('generateBtn'); const original = 'Proses Verifikasi <i class="fa-solid fa-check"></i>';
   btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memvalidasi...';
   const autoOrderId = generateOrderID();
-  try { const url = `${API_BASE}/verifam?email=${encodeURIComponent(email)}&link=${encodeURIComponent(link)}&orderid=${encodeURIComponent(autoOrderId)}`; const res = await fetchDirect(url, 20000); const json = await res.json(); if(json.status !== true){ sfx.error(); toast(json.message || 'Verifikasi ditolak.'); return; } currentEmail = email; showPremium(json); }
-  catch(err) { if(err instanceof TypeError) { if(!navigator.onLine) { sfx.error(); toast('Tidak ada koneksi internet!'); return; } currentEmail = email; showPremium({ email: email, orderId: autoOrderId, premium: { result: { valid: true } } }); } else if(err.name === 'AbortError'){ sfx.error(); toast('Server timeout.'); } else { sfx.error(); toast('Sistem error. Hubungi admin.'); } }
-  finally { btn.disabled = false; btn.innerHTML = original; }
+  try {
+    const url = `${API_BASE}/verifam?email=${encodeURIComponent(email)}&link=${encodeURIComponent(link)}&orderid=${encodeURIComponent(autoOrderId)}`;
+    const res = await fetchDirect(url, 20000); const json = await res.json();
+    if(json.status !== true){ sfx.error(); toast(json.message || 'Verifikasi ditolak.'); return; }
+    currentEmail = email; showPremium(json);
+  } catch(err) {
+    if(err instanceof TypeError) { if(!navigator.onLine) { sfx.error(); toast('Tidak ada koneksi internet!'); return; } currentEmail = email; showPremium({ email: email, orderId: autoOrderId, premium: { result: { valid: true } } }); }
+    else if(err.name === 'AbortError'){ sfx.error(); toast('Server timeout.'); }
+    else { sfx.error(); toast('Sistem error. Hubungi admin.'); }
+  } finally { btn.disabled = false; btn.innerHTML = original; }
 });
 
 $('supportBtn').onclick = () => { sfx.click(); window.open(SUPPORT_URL, '_blank', 'noopener'); };
 
 // Init
-checkLimitReset();
-updateLimitUI();
-updateHistoryBadge();
+checkLimitReset(); updateLimitUI(); updateHistoryBadge();
 </script>
 </body>
 </html>
